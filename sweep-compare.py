@@ -37,7 +37,10 @@ def load(path):
         line = line.rstrip("\n")
         if not line:
             continue
-        sc, labels, res = line.split("\t")
+        parts = line.split("\t")
+        if len(parts) != 3:
+            continue        # a call that wrote random bytes over the output (getrandom)
+        sc, labels, res = parts
         d[(sc, labels)] = res
     return d
 

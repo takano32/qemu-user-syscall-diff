@@ -43,7 +43,7 @@ int main(void)
 #endif
 #ifdef SYS_set_robust_list
     CALL("get_robust_list(0, &head, &len)", 0, 0, SYS_get_robust_list, 0, &head, &len);
-    CALL("set_robust_list(NULL, 24)", 0, 0, SYS_set_robust_list, NULL, 24);
+    CALL("set_robust_list(NULL, 3 pointers)", 0, 0, SYS_set_robust_list, NULL, 3 * sizeof(void *));
 #endif
 #ifdef SYS_futex_waitv
     CALL("futex_waitv(NULL, 0, 0, NULL, 0)", -1, EINVAL, SYS_futex_waitv, NULL, 0, 0, NULL, 0);

@@ -33,9 +33,17 @@ spec.loader.exec_module(sc)
 def main():
     tag, arch, ver, out = sys.argv[1:5]
     p = lambda a, n: os.path.join(out, f"{tag}-{a}-{n}.tsv")
-    n1, n2 = sc.load(p("aarch64", "native1")), sc.load(p("aarch64", "native2"))
-    r1, r2 = sc.load(p("aarch64", ver + "1")), sc.load(p("aarch64", ver + "2"))
-    x1, x2 = sc.load(p(arch, ver + "1")), sc.load(p(arch, ver + "2"))
+    if tag.startswith("nlio"):
+        # ioctl mode appends ":<hash of what the call wrote>", which depends on
+        # the architecture's struct layout: compare only whether it wrote
+        import re
+        def load(path):
+            return {k: re.sub(r":[0-9a-f]{8}$", "", v) for k, v in sc.load(path).items()}
+    else:
+        load = sc.load
+    n1, n2 = load(p("aarch64", "native1")), load(p("aarch64", "native2"))
+    r1, r2 = load(p("aarch64", ver + "1")), load(p("aarch64", ver + "2"))
+    x1, x2 = load(p(arch, ver + "1")), load(p(arch, ver + "2"))
     vol = ({k for k in n1 if n2.get(k) != n1[k]}
            | {k for k in r1 if r2.get(k) != r1[k]}
            | {k for k in x1 if x2.get(k) != x1[k]})

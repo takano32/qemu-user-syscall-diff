@@ -9,6 +9,10 @@ qemu-user と本物のカーネルで、syscall の境界の入力（NULL、ゼ�
 - `tools/gen-table.py`: カーネルのソース（`SYSCALL_DEFINEn`）から syscall 表と引数の種類を作る。`EXCLUDED.md` もここから出る。
 - `sweep-compare.py`: native と qemu の結果を突き合わせ、揺れる行を外し、ずれを原因で束ねる（`MANUAL` が、手で読んで原因を決めた syscall の対応表）。
 - `repro/` と `run-repro.sh`: 原因ごとの再現プログラム（aarch64、arm、x86_64 の静的リンク）。結果は `results/REPRO.md`。
+- 向きを変えた第二弾（2026-11-02）:
+  - `build-nolibc.sh`、`src/nolibc-shim.h`、`run-xarch.sh`、`xarch-compare.py`: C ライブラリのクロスコンパイラが無いアーキ（ppc64le、mips64el、mipsel、loongarch64）も含め、カーネルの `tools/include/nolibc` で `sweep.c` を clang の `--target` でビルドして qemu で回す。native が無いアーキは aarch64 の native と qemu-aarch64 を基準にする。`MODE=ioctl` で、pty、socket、通常ファイルなどの fd に対する ioctl の総当たり（`sweep.c -DIOCTL`、`tools/gen-ioctl-table.py`）。
+  - `src/multi.c`、`run-multi.sh`、`multi-compare.py`: signals（配送、siginfo、ucontext、sigaltstack、signalfd、SA_RESTART）、threads（clone と clone3 の flags、futex、robust list、leader の exit）、構造体の中のポインタとサイズ（pselect6、ppoll、epoll、msghdr と cmsg、iovec、openat2、fcntl、statx、setsockopt）を、C ライブラリ付きの静的バイナリで native と qemu に回す。
+  - `run-danger.sh`、`src/sweep-table-danger.inc`: `EXCLUDED.md` の syscall の一部を使い捨ての docker コンテナ（ネットワーク無し、読み取り専用のルート、メモリと pid の上限）の中で回す。
 - `results/`: 比較の結果（`SWEEP-*.md`、`REPRO.md`、`REPORT.md`）。生の結果（数十万行）は `build/sweep-out/` で git には入れていない。
 
 ```

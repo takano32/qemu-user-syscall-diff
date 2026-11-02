@@ -11,7 +11,7 @@ HDR_ROOT=${HDR_ROOT:-$here/build}
 CLANGINC=$(clang --print-resource-dir)/include
 case $arch in
     ppc64le)     t=powerpc64le-linux-gnu;   k=powerpc;;
-    ppc64)       t=powerpc64-linux-gnu;     k=powerpc;;
+    ppc64)       t=powerpc64-linux-gnu;     k=powerpc; ex=-mabi=elfv2;;
     riscv64)     t=riscv64-linux-gnu;       k=riscv; ex=-mno-relax;;
     s390x)       t=s390x-linux-gnu;         k=s390;;
     mips64el)    t=mips64el-linux-gnuabi64; k=mips;;

@@ -1,5 +1,6 @@
 /*
- * si_timerid of a POSIX timer signal is the id timer_create() returned.
+ * si_timerid of a POSIX timer signal is the id timer_create() returned (glibc
+ * hands the kernel's timer id back as the timer_t for SIGEV_SIGNAL).
  * qemu returns a tagged id (TIMER_MAGIC | slot, linux-user/syscall.c line
  * 14188) from timer_create() but the signal's siginfo carries the host
  * kernel's id (signal.c lines 441-445 copy _timer1/_timer2 unchanged).
@@ -17,23 +18,20 @@ int main(void)
     struct sigaction sa;
     struct sigevent ev;
     struct itimerspec its = { { 0, 0 }, { 0, 10 * 1000 * 1000 } };
-    int id = -1;
+    timer_t id;
     struct timespec nap = { 0, 100 * 1000 * 1000 };
-    long r;
 
     memset(&sa, 0, sizeof(sa)); sa.sa_sigaction = h; sa.sa_flags = SA_SIGINFO;
     sigaction(SIGUSR1, &sa, NULL);
     memset(&ev, 0, sizeof(ev)); ev.sigev_notify = SIGEV_SIGNAL; ev.sigev_signo = SIGUSR1;
     ev.sigev_value.sival_int = 7;
-    errno = 0;
-    r = syscall(SYS_timer_create, CLOCK_MONOTONIC, &ev, &id);
-    expect("timer_create", r, errno, 0, 0);
-    syscall(SYS_timer_settime_any, id, 0, &its, NULL);
+    CHECK("timer_create", timer_create(CLOCK_MONOTONIC, &ev, &id) == 0, "");
+    timer_settime(id, 0, &its, NULL);
     nanosleep(&nap, NULL);
     CHECK("timer signal delivered", n == 1, "n=%d", n);
     CHECK("si_code is SI_TIMER", got.si_code == SI_TIMER, "si_code=%d", got.si_code);
-    CHECK("si_timerid equals the id timer_create returned", got.si_timerid == id,
-          "si_timerid=%#x id=%#x", got.si_timerid, id);
+    CHECK("si_timerid equals the timer_t timer_create returned", got.si_timerid == (int)(long)id,
+          "si_timerid=%#x timer_t=%#lx", got.si_timerid, (long)id);
     CHECK("si_value passed through", got.si_value.sival_int == 7, "%d", got.si_value.sival_int);
     return g_fail;
 }
