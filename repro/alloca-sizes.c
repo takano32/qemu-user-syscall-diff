@@ -12,6 +12,10 @@
  *                                ulen > sizeof(struct sockaddr_storage): EINVAL
  *   recvmsg(.., msg_controllen = 0x40000000, MSG_DONTWAIT) on an empty
  *   socket: the kernel never needs the control buffer: EAGAIN
+ *   recvmmsg with a first header whose iovlen is 0 and a second one with a
+ *   huge msg_controllen: the kernel stops at the first header (EAGAIN); qemu
+ *   answers the first without a syscall (the zero-count shortcut), goes on to
+ *   the second, and alloca()s.
  *
  * Each case runs in a child so that a crash is reported, not fatal.
  */
@@ -66,9 +70,28 @@ static int do_recvmsg(void)
     return r == -1 ? errno : 0;
 }
 
+static int do_recvmmsg(void)
+{
+    int sv[2];
+    char data[1];
+    struct iovec iov = { data, 1 };
+    struct mmsghdr mm[2];
+    long r;
+
+    socketpair(AF_UNIX, SOCK_STREAM, 0, sv);
+    memset(mm, 0, sizeof(mm));
+    mm[1].msg_hdr.msg_iov = &iov;
+    mm[1].msg_hdr.msg_iovlen = 1;
+    mm[1].msg_hdr.msg_control = buf;
+    mm[1].msg_hdr.msg_controllen = 0x40000000UL;
+    r = syscall(SYS_recvmmsg, sv[0], mm, 2, MSG_DONTWAIT, NULL);
+    return r == -1 ? errno : 0;
+}
+
 int main(void)
 {
     in_child("bind(fd, buf, 0x7fffffff)", do_bind, EINVAL);
     in_child("recvmsg(.., msg_controllen=0x40000000, DONTWAIT)", do_recvmsg, EAGAIN);
+    in_child("recvmmsg: zero iovlen, then huge msg_controllen", do_recvmmsg, EAGAIN);
     return g_fail;
 }

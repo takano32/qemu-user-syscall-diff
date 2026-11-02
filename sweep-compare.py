@@ -65,6 +65,29 @@ def kind(nat, q):
     return "ok/ok"
 
 
+# Causes found by reading the OTHER rows by hand (see FINDINGS.md).  A row that
+# would be OTHER is filed under the cause of its syscall.
+MANUAL = {
+    "clock_getres": "N1 clock_getres ignores a bad res pointer",
+    "newfstatat": "N2 newfstatat: NULL path with AT_EMPTY_PATH",
+    "bind": "N3 alloca() of a guest-controlled length (qemu crashes)",
+    "signalfd4": "N4 size argument not validated (signalfd4 sizemask)",
+    "sched_getattr": "N4 size argument not validated (sched_getattr usize)",
+    "setsockopt": "N4 size argument not validated (setsockopt optlen)",
+    "mq_getsetattr": "N5 no-op shortcut skips the fd check",
+    "sigaltstack": "N6 sigaltstack: zero stack_t is a no-op in the kernel",
+    "mincore": "eager (len 0 at address 0)",
+    "preadv2": "old version only: ENOSYS in 10.2.1, implemented on master",
+    "pwritev2": "old version only: ENOSYS in 10.2.1, implemented on master",
+    "timer_create": "by design: qemu timer ids are tagged, not the host's",
+    "setrlimit": "artifact: RLIMIT_CPU 0 kills the (slower) qemu process",
+    "prlimit64": "artifact: RLIMIT_CPU 0 kills the (slower) qemu process",
+    "getitimer": "known: fixed in the extra build",
+    "sysinfo": "known: fixed in the extra build",
+    "recvmmsg": "N3 alloca() of a guest-controlled length (qemu crashes) "
+                "after the zero-count shortcut walks into garbage headers",
+}
+
 # syscalls that go through lock_iovec() (count == 0 returns without calling the
 # kernel) or do_sendrecvmmsg() with a zero count: the known zero-count cause
 IOVEC = {"readv", "writev", "preadv", "pwritev", "preadv2", "pwritev2",
@@ -105,17 +128,21 @@ def main():
         out[name] = (total, groups)
 
     for name, (total, groups) in out.items():
-        # syscalls that qemu does not implement: ENOSYS where native is not
-        per_sc = collections.defaultdict(lambda: [0, 0])
-        for (sc, kd, nr, qr), ls in groups.items():
-            if qr == "-ENOSYS" and nr != "-ENOSYS":
-                per_sc[sc][0] += len(ls)
-        unimpl = {sc for sc, (n, _) in per_sc.items() if n >= 3}
+        # syscalls that qemu does not implement: ENOSYS for >= 90 % of the rows
+        # while native is not ENOSYS for most of them
+        tot_sc = collections.Counter(k[0] for k in nat1 if k in q1)
+        q_enosys = collections.Counter(k[0] for k in nat1 if k in q1 and q1[k] == "-ENOSYS")
+        n_enosys = collections.Counter(k[0] for k in nat1 if k in q1 and nat1[k] == "-ENOSYS")
+        unimpl = {sc for sc in tot_sc
+                  if q_enosys[sc] >= 0.9 * tot_sc[sc] and n_enosys[sc] < 0.9 * tot_sc[sc]}
         tallies = collections.Counter()
         report = []
         for (sc, kd, nr, qr), ls in groups.items():
-            if sc in unimpl and qr == "-ENOSYS":
+            if sc in unimpl:
                 cls = "unimpl"
+            elif sc in MANUAL and (kd in ("crash", "hang")
+                                   or (kd != "err/err" and sc != "recvmmsg")):
+                cls = MANUAL[sc]
             elif kd == "err/err":
                 cls = "order"
             elif kd == "ok/err" and qr.startswith("-EFAULT") and not nr.startswith("-"):
@@ -126,7 +153,9 @@ def main():
             elif kd == "ok/err" and sc == "getgroups" and qr == "-EINVAL":
                 cls = "getgroups-cap"
             elif kd == "ok/err" and qr == "0" and sc in IOVEC:
-                cls = "iovec-zero"
+                cls = "zero-count shortcut"
+            elif sc in MANUAL:
+                cls = MANUAL[sc]
             else:
                 cls = "OTHER"
             tallies[(cls, kd)] += len(ls)
@@ -138,7 +167,15 @@ def main():
         print()
         if unimpl:
             print("qemu answers ENOSYS (native does not): " + ", ".join(sorted(unimpl)) + "\n")
-        print("### OTHER (not one of the known properties): to be triaged by hand\n")
+        by_cls = collections.OrderedDict()
+        for cls, kd, sc, nr, qr, ls in sorted(report, key=lambda r: (r[0], r[2])):
+            by_cls.setdefault(cls, collections.Counter())[sc] += len(ls)
+        print("### Syscalls per class\n")
+        for cls, cnt in by_cls.items():
+            names = ", ".join(f"{s} ({n})" for s, n in sorted(cnt.items()))
+            print(f"- **{cls}**: {names}" if cls in ("OTHER",) or cls.startswith("N") else f"- {cls}: {names}")
+        print()
+        print("### Rows not yet triaged (class OTHER)\n")
         print("| syscall | kind | native | qemu | rows | first rows |")
         print("|---|---|---|---|---|---|")
         order = {"crash": 0, "hang": 1, "ok/err": 2, "ok/ok": 3}

@@ -9,6 +9,7 @@ extra: qemu-aarch64 version 11.1.50 (v11.1.0-3228-gfa36fde7ace)
 ```
 PASS: bind(fd, buf, 0x7fffffff)                            = errno Invalid argument
 PASS: recvmsg(.., msg_controllen=0x40000000, DONTWAIT)     = errno Resource temporarily unavailable
+PASS: recvmmsg: zero iovlen, then huge msg_controllen      = errno Resource temporarily unavailable
 exit=0
 ```
 
@@ -16,6 +17,7 @@ exit=0
 ```
 FAIL: bind(fd, buf, 0x7fffffff)                            = killed by signal 11 (kernel: errno Invalid argument)
 FAIL: recvmsg(.., msg_controllen=0x40000000, DONTWAIT)     = killed by signal 11 (kernel: errno Resource temporarily unavailable)
+FAIL: recvmmsg: zero iovlen, then huge msg_controllen      = killed by signal 11 (kernel: errno Resource temporarily unavailable)
 exit=1
 ```
 
@@ -23,6 +25,7 @@ exit=1
 ```
 FAIL: bind(fd, buf, 0x7fffffff)                            = killed by signal 11 (kernel: errno Invalid argument)
 FAIL: recvmsg(.., msg_controllen=0x40000000, DONTWAIT)     = killed by signal 11 (kernel: errno Resource temporarily unavailable)
+FAIL: recvmmsg: zero iovlen, then huge msg_controllen      = killed by signal 11 (kernel: errno Resource temporarily unavailable)
 exit=1
 ```
 
