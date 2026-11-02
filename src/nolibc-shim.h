@@ -19,6 +19,10 @@
 #include <linux/sockios.h>
 #include <linux/random.h>
 #include <linux/fiemap.h>
+#include <linux/serial.h>
+
+/* some uapi headers (powerpc, mips, ...) use loff_t, which nolibc does not define */
+typedef long long loff_t;
 
 #ifndef ENOTSUP
 #define ENOTSUP EOPNOTSUPP
