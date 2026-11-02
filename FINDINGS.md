@@ -7,7 +7,8 @@
 - ホスト: Linux 7.0.0-1015-oracle aarch64（32bit EL0 も走る）
 - qemu は2つ。distro は qemu-aarch64 10.2.1（Debian 1:10.2.1+ds-1ubuntu3.3）。extra は qemu-aarch64 11.1.50（`v11.1.0-3228-gfa36fde7ace`）で、`~/GitHub/qemu/build-null/qemu-aarch64` の既存バイナリ（upstream master の `3a202dab30`（2026-10-30）に getrandom/sysinfo/getitimer の修正2本を載せたもの）。この箱では再ビルドしていない。
 - upstream master のソースは 2026-11-01 前後に raw.githubusercontent.com から取得して読んだ（実行はしていない）。カーネルのソースはローカルの `~/GitHub/linux`（`v7.3-341`、2026-10-19）。
-- 全部 `nice -n 19`、直列。1件ごとに fork、使い捨ての cwd。
+- 第三周で足した master ビルド: 同じ `fa36fde7ace` を、既存の `build-i386`、`build-powerpc`（ppc）、`build-s390x`、`build-x8664` はそのまま使い（実行しただけで触っていない）、`ppc64le`、`ppc64`、`riscv64`、`mips64el`、`mipsel`、`loongarch64`、`arm` は新しいディレクトリ `~/GitHub/qemu/build-sweepx`（`--target-list=... --disable-system --disable-docs`、`ninja -j1`、nice 19）にビルドした。第三周の「master」はどれもこの `fa36fde7ace`（2026-10-31）で、qemu のソースの行番号もこのツリーのもの（実行したバイナリと同じ版）。
+- 全部 `nice -n 19`、直列。1件ごとに fork、使い捨ての cwd。第三周の docker コンテナは `--cpus 1 --cpu-shares 128`。
 
 ## 第一周: aarch64 の syscall 表を選ばずに全部（`sweep.c`）
 
