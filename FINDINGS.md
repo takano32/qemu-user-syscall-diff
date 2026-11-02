@@ -105,7 +105,7 @@ aarch64（native と distro と extra、24630 件）と arm（native と distro�
 - **s390x、riscv64、loongarch64、ppc64le、ppc64 の `rt_sigaction` 6〜8 行**: oldact に書き込みがある。`nohup` で起動した sweep の子は SIGHUP が無視になっていて、oldact に `SIG_IGN` が書かれるため（同じバイナリを `nohup` ありとなしで回して確かめた: なし 0 行、あり 6 行）。aarch64 の基準は `nohup` なしで回した。ハーネスの差。
 - **ppc64le と ppc64 の `getcwd`、`getrandom`、`flistxattr`（DEVNULL の文字列）**: aarch64 の native は読み取り専用の `.rodata` の文字列に書こうとして EFAULT。ppc64le のバイナリ（ppc64 も同じ配置）では文字列が書き込み可能な `.data.rel.ro` に入る（`llvm-objdump -s` で確認）ので成功する。ハーネスの配置の差。
 - **mips64el、mipsel（292、561 行の X-only のうち、既知の別枠を除くと 7〜12 組）**: ABI の違いで説明がつく。`rt_sigprocmask` の `how`（MIPS は `SIG_BLOCK` = 1 で 0 は EINVAL）、sigsetsize が 16（`rt_sigaction`、`rt_sigsuspend`、`rt_sigtimedwait`、`ppoll`）、`SOL_SOCKET` = 0xffff と `SOCK_STREAM` = 2 などの定数（`getsockopt`、`setsockopt`、`socketpair`）、ioctl の request 番号、o32 の `pread64` / `pwrite64` / `fadvise64` の 64bit 引数のレジスタ対。「aarch64 の qemu とも違う」行も同じ定数の違い。本物の MIPS カーネルは持っていないので、これらは qemu のほうが正しい側だと読んだだけで、カーネルとの突き合わせは未確認。
-- **ioctl の総当たり**（1 回 10780 行。aarch64 と arm は native と、ほかの8アーキは aarch64 の native と比べた）: aarch64 と arm（native あり）で見つかったのは、未対応の ENOTTY（下の設計上の制限）と **TCGETA の書き込み内容の違い（N26）**だけ。s390x、riscv64、loongarch64、mips64el、mipsel は X-only が 0 行（ioctl の request 番号がアーキごとに違っても、qemu の変換は aarch64 と同じ結果）。ppc、ppc64、ppc64le は `TCGETA` / `TCSETA` が ENOTTY（8 行）で、N26 に書いた。
+- **ioctl の総当たり**（1 回 10780 行。aarch64 と arm は native と、ほかの7アーキは aarch64 の native と比べた）: aarch64 と arm（native あり）で見つかったのは、未対応の ENOTTY（下の設計上の制限）と **TCGETA の書き込み内容の違い（N26）**だけ。s390x、riscv64、loongarch64、mips64el、mipsel は X-only が 0 行（ioctl の request 番号がアーキごとに違っても、qemu の変換は aarch64 と同じ結果）。ppc、ppc64、ppc64le は `TCGETA` / `TCSETA` が ENOTTY（8 行）で、N26 に書いた。
 
 ### コンテナの中の除外 syscall の結果
 
