@@ -35,11 +35,11 @@ upstream master（2026-11-01 時点の `linux-user/syscall.c` を取得して読
 
 ### readv: iovec の base が NULL でも、カーネルが触らない fd では 0 を返せる
 
-`readv(/dev/null, {base=NULL, len=8}, 1)` は native 0、qemu EFAULT（3件）。qemu は iovec の各要素を先に lock するが、カーネルは `/dev/null` の read でバッファに触れない。既知の readv のずれ（ゼロ個）と同じ `lock_iovec()` の周辺で、別の入口。
+`readv(/dev/null, {base=NULL, len=8}, 1)` は native 0、qemu EFAULT（3件）。qemu は iovec の各要素を先に lock する。カーネルが `/dev/null` の read でバッファに触れないから 0 になる、というのは結果からの推測で、カーネルのソースでは確かめていない。既知の readv のずれ（ゼロ個）と同じ `lock_iovec()` の周辺で、別の入口。
 
 ## 新しくないもの
 
-- **getgroups の `gidsetsize > NGROUPS_MAX`**: 1 MiB のバッファでも `getgroups(65537, buf)` は native 成功、qemu EINVAL。ただし 2022-12 の [Michael Tokarev のパッチ](<https://lists.nongnu.org/archive/html/qemu-devel/2022-12/msg02581.html>) が alloca のスタック溢れを避けるために意図して入れた上限で、本人が「NGROUPS_MAX+1 がエラーでないのは確か」と書いている。既知の割り切り。
+- **getgroups の `gidsetsize > NGROUPS_MAX`**: 1 MiB のバッファでも `getgroups(65537, buf)` は native 成功、qemu EINVAL。ただし 2022-12 の [Michael Tokarev のパッチ](<https://lists.nongnu.org/archive/html/qemu-devel/2022-12/msg02581.html>) が alloca のスタック溢れを避けるために意図して入れた上限で、本人がパッチの説明で、上限は恣意的で NGROUPS_MAX+1 がエラーではないことは承知していると書いている。既知の割り切り。
 - **長さが実バッファより大きい、またはガードページの手前**（`big` と `edge`、計54件の成功/失敗の割れ）: qemu は要求長ぶんを先に lock して検査し、カーネルは実際に書く分だけ触る。getcwd, getrandom, readlinkat, getsockname で出た。1つの性質から来るもので、syscall ごとのバグではない。直すには syscall ごとに「実際に書く長さ」を先に知る必要があり、割に合わない。
 
 ## どちらも失敗で errno が違うもの（765件）
