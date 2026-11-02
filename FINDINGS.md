@@ -97,6 +97,23 @@ aarch64（native と distro と extra、24630 件）と arm（native と distro�
 2. **一発で終わらない系統**: ioctl の総当たり（14 種の fd × 約 70 の request × 7 種の引数、`sweep.c -DIOCTL`）と、`src/multi.c`（28 の scenario、約 750 の観測。signals の配送、siginfo、ucontext、sigaltstack、signalfd、SA_RESTART、clone と clone3 の flags、futex、robust list、leader の exit、pselect6・ppoll・epoll・msghdr と cmsg・iovec 配列・openat2・fcntl・statx・setsockopt の構造体の中のポインタとサイズ、mmap 系、`/proc`、netlink、pty・socket・ファイルの ioctl）。C ライブラリ付きの静的バイナリで、aarch64 と arm は native と比べ、ほかは aarch64 の native を基準にした。
 3. **除外していた syscall のうち 115 個を使い捨ての docker コンテナの中で回した**（`run-danger.sh`、`EXCLUDED-DANGER.md`）。`unshare -U -r` は apparmor の `kernel.apparmor_restrict_unprivileged_userns=1` で `uid_map` が書けず通らなかった（sudo は使っていない）。コンテナは `--network none`、読み取り専用のルート（バイナリは読み取り専用の bind mount）、128 MB の tmpfs だけが書ける、メモリ 768 MB（swap 同量）、pid 512、docker の既定の capability（`--privileged` ではない）。ホスト全体に効くもの 37 個（reboot、kexec、モジュール、swap、時計、sync、bpf、perf_event_open、io_uring、keyctl など）はコンテナでも回していない。
 
+### アーキを足した結果（一発の呼び出しの総当たりと ioctl）
+
+要約は `results/XARCH-SUMMARY.md`（表は下に写した）、各アーキの全文は `results/XARCH-<arch>-<distro|master>.md` と `results/IOCTL-<arch>-*.md`。**この方法では新しい原因は出なかった**。X-only の行は全部読んで、次のとおりハーネスか ABI の差と判断した。
+
+- **s390x、riscv64、loongarch64、ppc64le の `rt_sigaction` 6〜8 行**: oldact に書き込みがある。`nohup` で起動した sweep の子は SIGHUP が無視になっていて、oldact に `SIG_IGN` が書かれるため（同じバイナリを `nohup` ありとなしで回して確かめた: なし 0 行、あり 6 行）。aarch64 の基準は `nohup` なしで回した。ハーネスの差。
+- **ppc64le の `getcwd`、`getrandom`、`flistxattr`（DEVNULL の文字列）**: aarch64 の native は読み取り専用の `.rodata` の文字列に書こうとして EFAULT。ppc64le のバイナリでは文字列が書き込み可能な `.data.rel.ro` に入る（`llvm-objdump -s` で確認）ので成功する。ハーネスの配置の差。
+- **mips64el、mipsel（292、561 行の X-only のうち、既知の別枠を除くと 7〜12 組）**: ABI の違いで説明がつく。`rt_sigprocmask` の `how`（MIPS は `SIG_BLOCK` = 1 で 0 は EINVAL）、sigsetsize が 16（`rt_sigaction`、`rt_sigsuspend`、`rt_sigtimedwait`、`ppoll`）、`SOL_SOCKET` = 0xffff と `SOCK_STREAM` = 2 などの定数（`getsockopt`、`setsockopt`、`socketpair`）、ioctl の request 番号、o32 の `pread64` / `pwrite64` / `fadvise64` の 64bit 引数のレジスタ対。「aarch64 の qemu とも違う」行も同じ定数の違い。本物の MIPS カーネルは持っていないので、これらは qemu のほうが正しい側だと読んだだけで、カーネルとの突き合わせは未確認。
+- **ioctl の総当たり**: s390x では X-only が 0 行。aarch64 と arm（native あり）で見つかったのは、未対応の ENOTTY（下の設計上の制限）と **TCGETA の書き込み内容の違い（N26）**だけだった。
+
+### コンテナの中の除外 syscall の結果
+
+`run-danger.sh`（`EXCLUDED-DANGER.md` の 115 個）を、aarch64（native、distro 10.2.1、master）と arm（native、distro、master）で、fd が `/dev/null`・socketpair・ディレクトリの回（第一周、aarch64 18918 行、arm 18787 行）と、通常ファイル・pipe・epoll・eventfd と実在する path を足した回（第二周、aarch64 17538 行、arm 17404 行）に回した。結果は `results/DANGER-r<1|2>-<arch>.md`。コンテナの外の箱には何も起きなかった（コンテナは `--rm` で毎回消える。`kill(-1, SIGHUP)` はコンテナの pid 名前空間の中だけ）。
+
+- **大半は既知の別枠**: errno の検査順（order）と、qemu が ENOSYS を返すもの。ENOSYS は `landlock_*`、`listmount` / `statmount`、`lsm_set_self_attr`、`mbind` / `set_mempolicy` / `set_mempolicy_home_node`、`migrate_pages` / `move_pages`、`memfd_secret`、`mseal`、`pkey_*`、`process_madvise` / `process_mrelease`、`process_vm_readv` / `process_vm_writev`、`ptrace`、`remap_file_pages`、`seccomp`、`setxattrat` / `removexattrat`（master）。distro の 10.2.1 はこれに `fsopen` / `fsconfig` / `fsmount` / `fspick` / `move_mount` / `open_tree` / `mount_setattr` / `mlock2` が加わる（master で実装済み）。
+- **新しい原因に結びついたもの**: `connect` / `sendto` / `sendmmsg` / `sendmsg` の SIGSEGV（N3 の alloca。コンテナの中で初めて実行できた。`connect` 42 行、`sendto` 8〜9 行、`sendmmsg` / `sendmsg` 数行）、`msgsnd(.., 0x7fffffff)` 16 行の SIGSEGV（**N18**）、`mprotect(0, -1, ..)` の SIGSEGV（**N20**）、arm の `mremap` の SIGABRT 42 行と hang 3 行（**N21**）、arm の `mlock` / `munlock` / `mlock2` が穴のある範囲に成功（**N22**）。
+- **新しい原因にしなかったもの**: `madvise(.., len 0, advice -1)` は native EINVAL、qemu 0（advice の検査が長さ 0 の近道の後ろ。master にも残る。影響は小さい）。`mlockall(MCL_CURRENT)` は qemu だけ ENOMEM（qemu 自身の常駐メモリが `RLIMIT_MEMLOCK` に当たる。設計上の差）。`mq_open("reg", ..)` は qemu が EINVAL（guest の libc が必ず `/` を付けて `name + 1` を渡す前提で `arg1 - 1` を読む。生の syscall だけ）。`brk(0x7fffffff)`（32bit）は値が違う（qemu のヒープの位置）。
+
 ### 新しい原因
 
 各原因の「再現」は `repro/` の C、結果は `results/REPRO.md`（aarch64 と arm は native と並べ、ほかの guest は qemu だけ）。qemu のソースは `~/GitHub/qemu` の `fa36fde7ace`（upstream master `3a202dab30` に修正2本）の `linux-user/` の行番号。検索で出なかったことは「無い」の証拠ではない。
