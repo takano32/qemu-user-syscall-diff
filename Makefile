@@ -34,3 +34,20 @@ build/sweep2-x86_64: src/sweep.c src/sweep-table.inc
 build/sweep2-arm: src/sweep.c src/sweep-table.inc
 	mkdir -p build
 	arm-linux-gnueabihf-gcc $(CFLAGS) -DROUND2 -o $@ $<
+
+# the container sweep: the excluded syscalls (src/sweep-table-danger.inc), libc builds
+build/sweepd-aarch64: src/sweep.c src/sweep-table-danger.inc
+	mkdir -p build
+	$(CC) $(CFLAGS) -DDANGER -o $@ $<
+
+build/sweepd2-aarch64: src/sweep.c src/sweep-table-danger.inc
+	mkdir -p build
+	$(CC) $(CFLAGS) -DDANGER -DROUND2 -o $@ $<
+
+build/sweepd-arm: src/sweep.c src/sweep-table-danger.inc
+	mkdir -p build
+	arm-linux-gnueabihf-gcc $(CFLAGS) -marm -DDANGER -o $@ $<
+
+build/sweepd2-arm: src/sweep.c src/sweep-table-danger.inc
+	mkdir -p build
+	arm-linux-gnueabihf-gcc $(CFLAGS) -marm -DDANGER -DROUND2 -o $@ $<

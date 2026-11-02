@@ -1,44 +1,58 @@
 #!/bin/bash
-# Build every reproducer in repro/ (static) for aarch64, arm and x86_64 and run
-# it natively (aarch64 and arm only: there is no native x86_64 here) and under
-# qemu-user.  Output: results/REPRO.md.
-#   QEMU_EXTRA   a second qemu-aarch64 (default: none)
+# Build every reproducer in repro/ (static) for each guest architecture that has a
+# C library cross compiler here and run it natively (aarch64 and arm only: the
+# others have no native here) and under the distro qemu-user and, where one
+# exists, a master build.  Output: results/REPRO.md.
+#   ARCHS="aarch64 arm x86_64 i386 s390x riscv64 ppc"
+#   QEMU_EXTRA   an extra qemu-aarch64 binary (default: the master build)
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here"
-out=results/REPRO.md
+out=${OUT:-results/REPRO.md}
+QM=${QEMU_MASTER_DIR:-$HOME/GitHub/qemu}
 mkdir -p build results
+cc_for() {
+    case $1 in
+        aarch64) echo "cc";; arm) echo "arm-linux-gnueabihf-gcc -marm";;
+        x86_64) echo x86_64-linux-gnu-gcc;; i386) echo i686-linux-gnu-gcc;;
+        s390x) echo s390x-linux-gnu-gcc;; riscv64) echo riscv64-linux-gnu-gcc;;
+        ppc) echo powerpc-linux-gnu-gcc;;
+    esac
+}
+master_for() {
+    case $1 in
+        aarch64) echo $QM/build-null/qemu-aarch64;; s390x) echo $QM/build-s390x/qemu-s390x;;
+        x86_64) echo $QM/build-x8664/qemu-x86_64;; i386) echo $QM/build-i386/qemu-i386;;
+        ppc) echo $QM/build-powerpc/qemu-ppc;; arm) echo $QM/build-sweepx/qemu-arm;;
+        *) echo $QM/build-sweepx/qemu-$1;;
+    esac
+}
 {
   echo "# 再現プログラムの結果"
   echo
-  echo "native: $(uname -sr)。arm の native は aarch64 カーネルの 32bit 互換実行（本物の 32bit カーネルとは size_t の桁あふれなどが違う）。x86_64 の native は無い（FAIL の基準はカーネルのソースと aarch64 の native）。"
-  echo "qemu: $(qemu-aarch64 --version | head -1)"
-  [ -n "${QEMU_EXTRA:-}" ] && echo "extra: $("$QEMU_EXTRA" --version | head -1)"
+  echo "native: $(uname -sr)。arm の native は aarch64 カーネルの 32bit 互換実行（本物の 32bit カーネルとは size_t の桁あふれなどが違う）。aarch64 と arm 以外の native は無い（FAIL の基準はカーネルのソースと aarch64 の native）。"
+  echo "distro: $(qemu-aarch64 --version | head -1)"
+  echo "master: $($QM/build-null/qemu-aarch64 --version | head -1)（~/GitHub/qemu の fa36fde7ace、upstream master 3a202dab30 に修正2本）"
   for src in repro/*.c; do
       name=$(basename "$src" .c)
       echo
       echo "## $name"
-      for arch in aarch64 arm x86_64; do
-          case $arch in
-              aarch64) cc=cc;;
-              arm) cc=arm-linux-gnueabihf-gcc;;
-              x86_64) cc=x86_64-linux-gnu-gcc;;
-          esac
+      for arch in ${ARCHS:-aarch64 arm x86_64 i386 s390x riscv64 ppc}; do
           bin=build/repro-$arch-$name
-          $cc -O1 -static -o "$bin" "$src" 2>/dev/null || { echo; echo "### $arch: build failed"; continue; }
-          who="native distro extra"
-          [ $arch = x86_64 ] && who="distro"
-          [ $arch = arm ] && who="native distro"
+          $(cc_for $arch) -O1 -static -pthread -o "$bin" "$src" 2>/dev/null || { echo; echo "### $arch: build failed"; continue; }
+          who="distro master"
+          { [ $arch = aarch64 ] || [ $arch = arm ]; } && who="native distro master"
           for w in $who; do
               case $w in
                   native) cmd=();;
                   distro) cmd=("qemu-$arch");;
-                  extra) [ -n "${QEMU_EXTRA:-}" ] || continue; cmd=("$QEMU_EXTRA");;
+                  master) m=$(master_for $arch); [ -x "$m" ] || continue; cmd=("$m");;
               esac
+              [ $arch = ppc ] && [ $w = distro ] && cmd=(qemu-ppc)
               echo
               echo "### $arch $w"
               echo '```'
-              ( cd / && nice -n 19 "${cmd[@]}" "$here/$bin" 2>&1; echo "exit=$?" )
+              ( mkdir -p build/rw && cd build/rw && timeout 20 nice -n 19 "${cmd[@]}" "$here/$bin" 2>&1; echo "exit=$?" )
               echo '```'
           done
       done

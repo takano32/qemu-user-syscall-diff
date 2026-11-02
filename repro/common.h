@@ -49,3 +49,21 @@ __attribute__((unused)) static void expect(const char *what, long r, int err, lo
 #define CALL(what, want_ret, want_errno, ...) do { \
         long r_; errno = 0; r_ = syscall(__VA_ARGS__); \
         expect(what, r_, errno, want_ret, want_errno); } while (0)
+
+/* a yes/no observation: cond must hold on the Linux kernel */
+#define CHECK(what, cond, ...) do { \
+        int c_ = !!(cond); \
+        printf("%s: %-52s", c_ ? "PASS" : "FAIL", what); \
+        printf(" " __VA_ARGS__); printf("\n"); \
+        if (!c_) g_fail = 1; } while (0)
+
+/* 32-bit ABIs whose C library uses a 64-bit time_t (Ubuntu's armhf and powerpc)
+ * must call the *_time64 system calls with its struct timespec */
+#include <stdint.h>
+#if defined(__TIMESIZE) && __TIMESIZE == 64 && __WORDSIZE == 32
+# define SYS_timer_settime_any SYS_timer_settime64
+# define SYS_recvmmsg_any SYS_recvmmsg_time64
+#else
+# define SYS_timer_settime_any SYS_timer_settime
+# define SYS_recvmmsg_any SYS_recvmmsg
+#endif

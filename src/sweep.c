@@ -18,6 +18,15 @@
  * names, the numbers come from the target's <asm/unistd.h>.
  */
 #define _GNU_SOURCE
+#if defined(IOCTL) && !defined(NOLIBC)
+#error "IOCTL mode needs the freestanding build (-DNOLIBC)"
+#endif
+#ifdef NOLIBC
+/* freestanding build (kernel tools/include/nolibc plus src/nolibc-shim.h):
+ * for guests that have no C library cross compiler here (ppc64le, riscv64,
+ * s390x, mips, loongarch64) */
+#include "nolibc-shim.h"
+#else
 #include <errno.h>
 #include <fcntl.h>
 #include <signal.h>
@@ -34,7 +43,14 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#if defined(__aarch64__)
+#endif
+
+#if defined(NOLIBC)
+static long raw(long n, long a0, long a1, long a2, long a3, long a4, long a5)
+{
+    return __nolibc_syscall6(n, a0, a1, a2, a3, a4, a5);
+}
+#elif defined(__aarch64__)
 static long raw(long n, long a0, long a1, long a2, long a3, long a4, long a5)
 {
     register long x8 __asm__("x8") = n;
@@ -89,10 +105,16 @@ static long raw(long n, long a0, long a1, long a2, long a3, long a4, long a5)
 
 struct Ent { const char *name; long nr; const char *kinds; };
 static const struct Ent tab[] = {
+#ifdef DANGER
+/* the syscalls EXCLUDED.md lists, minus the ones that stay out even in a
+ * throwaway container (tools/gen-table.py --danger) */
+#include "sweep-table-danger.inc"
+#else
 #include "sweep-table.inc"
 /* names that only the 32-bit and x86_64 tables have; each is guarded by
  * #ifdef __NR_..., so the aarch64 binary does not get any of them */
 #include "sweep-table-extra.inc"
+#endif
 };
 #define NTAB ((int)(sizeof(tab) / sizeof(tab[0])))
 
@@ -104,6 +126,10 @@ static unsigned char scratch_ref[SCRATCH];
 static const char devnull_path[] = "/dev/null";   /* read-only: a write into it must fault */
 static const char dot_path[] = ".";
 static int fd_rw, fd_ro, fd_wo, fd_sock, fd_dir, fd_closed;
+#ifdef IOCTL
+#define ROUND2 1
+static int fd_ptm, fd_pts, fd_inet, fd_urandom, fd_zero;
+#endif
 #ifdef ROUND2
 static int fd_reg, fd_pipe_r, fd_pipe_w, fd_epoll, fd_event;
 static char reg_path[] = "reg";
@@ -165,6 +191,41 @@ static void open_fds(void)
         fd_event = eventfd(0, EFD_NONBLOCK);
     }
 #endif
+#ifdef IOCTL
+    {
+        /* a pty pair (unlocked master, slave opened without becoming the
+         * controlling tty), an unconnected inet stream socket, /dev/urandom
+         * and /dev/zero */
+        long r;
+        int n = 0, zero = 0, i;
+        char path[32] = "/dev/pts/";
+        char dig[12];
+
+        fd_ptm = open("/dev/ptmx", O_RDWR | O_NOCTTY);
+        r = raw(__NR_ioctl, fd_ptm, TIOCSPTLCK, (long)&zero, 0, 0, 0);
+        r = raw(__NR_ioctl, fd_ptm, TIOCGPTN, (long)&n, 0, 0, 0);
+        (void)r;
+        i = 0;
+        if (n == 0) {
+            dig[i++] = '0';
+        }
+        while (n > 0) {
+            dig[i++] = (char)('0' + n % 10);
+            n /= 10;
+        }
+        {
+            size_t l = strlen(path);
+            while (i > 0) {
+                path[l++] = dig[--i];
+            }
+            path[l] = 0;
+        }
+        fd_pts = open(path, O_RDWR | O_NOCTTY);
+        fd_inet = (int)raw(__NR_socket, 2 /* AF_INET */, SOCK_STREAM, 0, 0, 0, 0);
+        fd_urandom = open("/dev/urandom", O_RDONLY);
+        fd_zero = open("/dev/zero", O_RDONLY);
+    }
+#endif
 }
 
 static void close_fds(void)
@@ -174,6 +235,9 @@ static void close_fds(void)
 #ifdef ROUND2
     close(fd_reg); close(fd_pipe_r); close(fd_pipe_w); close(fd_epoll);
     close(fd_event);
+#endif
+#ifdef IOCTL
+    close(fd_ptm); close(fd_pts); close(fd_inet); close(fd_urandom); close(fd_zero);
 #endif
 }
 
@@ -316,8 +380,10 @@ static void fmt_result(long r, char *res, size_t cap)
     snprintf(res, cap, "%ld", r);
 }
 
+#ifndef NOLIBC
 static volatile sig_atomic_t watchdog;
 static void on_alarm(int s) { (void)s; watchdog = 1; }
+#endif
 
 static void run_case(const struct Ent *e, const unsigned long *a, const char *labels)
 {
@@ -326,7 +392,9 @@ static void run_case(const struct Ent *e, const unsigned long *a, const char *la
     struct itimerval it = { { 0, 0 }, { 1, 0 } }, off = { { 0, 0 }, { 0, 0 } };
 
     strcpy((char *)result_slot, "NORESULT");
+#ifndef NOLIBC
     watchdog = 0;
+#endif
     close_fds();
     open_fds();
     p = fork();
@@ -339,17 +407,55 @@ static void run_case(const struct Ent *e, const unsigned long *a, const char *la
         long r;
         char res[96];
 
+#ifndef NOLIBC
         signal(SIGALRM, SIG_DFL);
+#endif
         setitimer(ITIMER_REAL, &w, NULL);
         r = raw(e->nr, (long)a[0], (long)a[1], (long)a[2], (long)a[3],
                 (long)a[4], (long)a[5]);
         fmt_result(r, res, sizeof(res));
         if (memcmp(scratch, scratch_ref, SCRATCH) != 0) {
             strcat(res, "+w");
+#ifdef IOCTL
+            {
+                /* what the call wrote: a hash of the page, comparable only
+                 * between runs of the same architecture */
+                unsigned h = 2166136261u;
+                size_t k;
+                char hx[16];
+
+                for (k = 0; k < SCRATCH; k++) {
+                    h = (h ^ scratch[k]) * 16777619u;
+                }
+                snprintf(hx, sizeof(hx), ":%08x", h);
+                strcat(res, hx);
+            }
+#endif
         }
         strcpy((char *)result_slot, res);
         _exit(0);
     }
+#ifdef NOLIBC
+    /* no signal handlers in the freestanding build: poll for 1 s instead */
+    {
+        int waited = 0, ms;
+
+        (void)it; (void)off;
+        for (ms = 0; ms < 1000; ms++) {
+            waited = (int)sweep_wait4(p, &st, WNOHANG);
+            if (waited != 0) {
+                break;
+            }
+            sleep_ms(1);
+        }
+        if (waited == 0) {
+            kill(p, SIGKILL);
+            sweep_wait4(p, &st, 0);
+            printf("%s\t%s\tHANG\n", e->name, labels);
+            return;
+        }
+    }
+#else
     setitimer(ITIMER_REAL, &it, NULL);
     while (waitpid(p, &st, 0) < 0) {
         if (errno == EINTR && watchdog) {
@@ -365,6 +471,7 @@ static void run_case(const struct Ent *e, const unsigned long *a, const char *la
         }
     }
     setitimer(ITIMER_REAL, &off, NULL);
+#endif
     if (WIFSIGNALED(st)) {
         printf("%s\t%s\tSIG%d\n", e->name, labels, WTERMSIG(st));
     } else {
@@ -524,19 +631,73 @@ static void enumerate(const struct Ent *e)
     fflush(stdout);
 }
 
+#ifdef IOCTL
+struct IoctlReq { const char *name; unsigned long req; };
+static const struct IoctlReq ioctl_reqs[] = {
+#include "ioctl-table.inc"
+};
+
+static void enumerate_ioctl(void)
+{
+    static const struct Ent e = { "ioctl", __NR_ioctl, "FIP" };
+    struct V fds[14], args[7];
+    unsigned i, f, a;
+    char labels[200];
+
+    SET(fds, 0, "NULL_RW", fd_rw); SET(fds, 1, "REG", fd_reg);
+    SET(fds, 2, "DIR", fd_dir); SET(fds, 3, "PIPE_R", fd_pipe_r);
+    SET(fds, 4, "SOCK", fd_sock); SET(fds, 5, "EVENT", fd_event);
+    SET(fds, 6, "EPOLL", fd_epoll); SET(fds, 7, "PTM", fd_ptm);
+    SET(fds, 8, "PTS", fd_pts); SET(fds, 9, "INET", fd_inet);
+    SET(fds, 10, "URANDOM", fd_urandom); SET(fds, 11, "ZERO", fd_zero);
+    SET(fds, 12, "CLOSED", fd_closed); SET(fds, 13, "NEG1", -1L);
+    SET(args, 0, "NULL", 0); SET(args, 1, "OK", scratch); SET(args, 2, "ODD1", 1);
+    SET(args, 3, "NOACC", noacc); SET(args, 4, "I1", 1); SET(args, 5, "I2", 2);
+    SET(args, 6, "NEG1", -1L);
+    for (i = 0; i < sizeof(ioctl_reqs) / sizeof(ioctl_reqs[0]); i++) {
+        for (f = 0; f < 14; f++) {
+            for (a = 0; a < 7; a++) {
+                unsigned long av[6] = { 0 };
+
+                av[0] = fds[f].v;
+                av[1] = ioctl_reqs[i].req;
+                av[2] = args[a].v;
+                snprintf(labels, sizeof(labels), "%s,%s,%s", ioctl_reqs[i].name,
+                         fds[f].name, args[a].name);
+                run_case(&e, av, labels);
+            }
+        }
+    }
+    fflush(stdout);
+}
+#endif
+
 int main(int argc, char **argv)
 {
     int i, j;
+#ifndef NOLIBC
     struct sigaction sa;
+#endif
 
     if (argc < 2) {
         fprintf(stderr, "usage: %s WORKDIR [SYSCALL...]\n", argv[0]);
         return 2;
     }
+#ifndef NOLIBC
     memset(&sa, 0, sizeof(sa));
     sa.sa_handler = on_alarm;
     sigaction(SIGALRM, &sa, NULL);
+#endif
+#if defined(DANGER) && !defined(NOLIBC)
+    /* kill(-1, SIGHUP) and friends must not end the sweep itself */
+    signal(SIGHUP, SIG_IGN);
+#endif
     setup(argv[1]);
+#ifdef IOCTL
+    (void)i; (void)j;
+    enumerate_ioctl();
+    return 0;
+#endif
     for (i = 0; i < NTAB; i++) {
         int want = (argc == 2);
         for (j = 2; j < argc; j++) {
