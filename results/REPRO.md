@@ -291,11 +291,11 @@ exit=1
 
 ### aarch64 native
 ```
-PASS: clone(CLONE_VM | SIGCHLD)                            ret=3843136 errno=0
-PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=3843138 errno=0
-PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=3843139 errno=0
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843143 errno=0
-PASS: clone(SIGRTMIN as exit signal)                       ret=3843144 errno=0
+PASS: clone(CLONE_VM | SIGCHLD)                            ret=1087341 errno=0
+PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=1087342 errno=0
+PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=1087343 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087344 errno=0
+PASS: clone(SIGRTMIN as exit signal)                       ret=1087345 errno=0
 PASS: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=1
 PASS: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=1
 exit=0
@@ -306,7 +306,7 @@ exit=0
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843161 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087365 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -318,7 +318,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843199 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087398 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -327,11 +327,11 @@ exit=1
 
 ### arm native
 ```
-PASS: clone(CLONE_VM | SIGCHLD)                            ret=3843241 errno=0
-PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=3843242 errno=0
-PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=3843243 errno=0
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843244 errno=0
-PASS: clone(SIGRTMIN as exit signal)                       ret=3843245 errno=0
+PASS: clone(CLONE_VM | SIGCHLD)                            ret=1087467 errno=0
+PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=1087468 errno=0
+PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=1087469 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087470 errno=0
+PASS: clone(SIGRTMIN as exit signal)                       ret=1087471 errno=0
 PASS: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=1
 PASS: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=1
 exit=0
@@ -342,7 +342,7 @@ exit=0
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843265 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087493 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -354,7 +354,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843285 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087523 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -366,7 +366,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843310 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087610 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -378,7 +378,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843332 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087642 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -390,7 +390,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843389 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087718 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -402,7 +402,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843440 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087748 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -414,7 +414,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843484 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087807 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -426,7 +426,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843496 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087835 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -438,7 +438,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843546 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087994 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -450,7 +450,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843582 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1088024 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -462,7 +462,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843684 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1088094 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -474,7 +474,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3843708 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=1088122 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -697,7 +697,7 @@ exit=1
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aa884 tid=0x3aa884
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109dba tid=0x109dba
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -706,7 +706,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aa88a tid=0x3aa88a
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109dc2 tid=0x109dc2
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -715,7 +715,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aa894 tid=0x3aa894
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109dd6 tid=0x109dd6
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -724,7 +724,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aa8ab tid=0x3aa8ab
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e21 tid=0x109e21
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -733,7 +733,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aa8af tid=0x3aa8af
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e2b tid=0x109e2b
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -742,7 +742,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aa8b6 tid=0x3aa8b6
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e41 tid=0x109e41
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -751,7 +751,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aa8d8 tid=0x3aa8d8
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e63 tid=0x109e63
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -760,7 +760,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aa8e1 tid=0x3aa8e1
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e6b tid=0x109e6b
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -769,7 +769,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aa8fd tid=0x3aa8fd
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e99 tid=0x109e99
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -778,7 +778,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aa929 tid=0x3aa929
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109eb1 tid=0x109eb1
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -787,7 +787,7 @@ exit=0
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x5da93a00 tid=0x3aa95d
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0xef9e1000 tid=0x109eef
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=1
 ```
@@ -796,7 +796,7 @@ exit=1
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6fa93a00 tid=0x3aa96f
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x59f1000 tid=0x109f05
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=1
 ```
@@ -805,7 +805,7 @@ exit=1
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aaa41 tid=0x3aaa41
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109fa8 tid=0x109fa8
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -814,7 +814,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x3aaa6c tid=0x3aaa6c
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109fbe tid=0x109fbe
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -823,7 +823,7 @@ exit=0
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0xe7aa3a00 tid=0x3aaae7
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x7a01000 tid=0x10a007
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=1
 ```
@@ -832,7 +832,7 @@ exit=1
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0xfab3a00 tid=0x3aab0f
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x23a01000 tid=0x10a023
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=1
 ```
@@ -1211,6 +1211,152 @@ FAIL: SIOCGIFCONF with ifc_buf = 1                         the process died of a
 exit=1
 ```
 
+## ioctl-termio
+
+### aarch64 native
+```
+PASS: TCGETA returns 0                                     ret=0
+PASS: TCGETA fills c_cflag/c_lflag                         c_cflag=0xbf c_lflag=0x8a3b
+PASS: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0x3
+PASS: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0x8a33 (kernel: 0x8a33)
+exit=0
+```
+
+### aarch64 distro
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### aarch64 master
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### arm native
+```
+PASS: TCGETA returns 0                                     ret=0
+PASS: TCGETA fills c_cflag/c_lflag                         c_cflag=0xbf c_lflag=0x8a3b
+PASS: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0x3
+PASS: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0x8a33 (kernel: 0x8a33)
+exit=0
+```
+
+### arm distro
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### arm master
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### x86_64 distro
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### x86_64 master
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### i386 distro
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### i386 master
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### s390x distro
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### s390x master
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### riscv64 distro
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### riscv64 master
+```
+PASS: TCGETA returns 0                                     ret=0
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=0 c_lflag=0 (kernel: 0xaaa2)
+exit=1
+```
+
+### ppc distro
+```
+FAIL: TCGETA returns 0                                     ret=-1
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=-1 c_lflag=0x5cf (kernel: 0xaaa2)
+exit=1
+```
+
+### ppc master
+```
+FAIL: TCGETA returns 0                                     ret=-1
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=-1 c_lflag=0x5cf (kernel: 0xaaa2)
+exit=1
+```
+
 ## iovec-partial-pipe
 
 ### aarch64 native
@@ -1373,6 +1519,234 @@ FAIL: sendmsg(unix stream, [good 4, bad 4])                ret=4 errno=0
 exit=1
 ```
 
+## mprotect-overflow
+
+### aarch64 native
+```
+PASS: mprotect(0, (size_t)-1, PROT_NONE)                   ENOMEM (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=0
+```
+
+### aarch64 distro
+```
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+FAIL: mprotect(0, (size_t)-1, PROT_NONE)                   the process died of a signal (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=1
+```
+
+### aarch64 master
+```
+FAIL: mprotect(0, (size_t)-1, PROT_NONE)                   the process died of a signal (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=1
+```
+
+### arm native
+```
+PASS: mprotect(0, (size_t)-1, PROT_NONE)                   ENOMEM (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=0
+```
+
+### arm distro
+```
+PASS: mprotect(0, (size_t)-1, PROT_NONE)                   ENOMEM (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=0
+```
+
+### arm master
+```
+PASS: mprotect(0, (size_t)-1, PROT_NONE)                   ENOMEM (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=0
+```
+
+### x86_64 distro
+```
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+FAIL: mprotect(0, (size_t)-1, PROT_NONE)                   the process died of a signal (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=1
+```
+
+### x86_64 master
+```
+FAIL: mprotect(0, (size_t)-1, PROT_NONE)                   the process died of a signal (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=1
+```
+
+### i386 distro
+```
+PASS: mprotect(0, (size_t)-1, PROT_NONE)                   ENOMEM (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=0
+```
+
+### i386 master
+```
+PASS: mprotect(0, (size_t)-1, PROT_NONE)                   ENOMEM (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=0
+```
+
+### s390x distro
+```
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+FAIL: mprotect(0, (size_t)-1, PROT_NONE)                   the process died of a signal (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=1
+```
+
+### s390x master
+```
+FAIL: mprotect(0, (size_t)-1, PROT_NONE)                   the process died of a signal (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=1
+```
+
+### riscv64 distro
+```
+FAIL: mprotect(0, (size_t)-1, PROT_NONE)                   the process died of a signal (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=1
+```
+
+### riscv64 master
+```
+FAIL: mprotect(0, (size_t)-1, PROT_NONE)                   the process died of a signal (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=1
+```
+
+### ppc distro
+```
+PASS: mprotect(0, (size_t)-1, PROT_NONE)                   ENOMEM (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=0
+```
+
+### ppc master
+```
+PASS: mprotect(0, (size_t)-1, PROT_NONE)                   ENOMEM (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=0
+```
+
+## mremap-assert
+
+### aarch64 native
+```
+PASS: mremap(0, 8, 0, MREMAP_MAYMOVE)                      EINVAL (kernel: EINVAL)
+exit=0
+```
+
+### aarch64 distro
+```
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      wrong result (kernel: EINVAL)
+exit=1
+```
+
+### aarch64 master
+```
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      wrong result (kernel: EINVAL)
+exit=1
+```
+
+### arm native
+```
+PASS: mremap(0, 8, 0, MREMAP_MAYMOVE)                      EINVAL (kernel: EINVAL)
+PASS: mremap(0, 8, 0xffffffff, 0)                          EINVAL (kernel: EINVAL)
+exit=0
+```
+
+### arm distro
+```
+qemu-arm: accel/tcg/user-exec.c:583: page_find_range_empty: Assertion `len != 0' failed.
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      the process died of a signal (kernel: EINVAL)
+FAIL: mremap(0, 8, 0xffffffff, 0)                          the process died of a signal (alarm: it was spinning) (kernel: EINVAL)
+exit=1
+```
+
+### arm master
+```
+qemu-arm: ../accel/tcg/user-exec.c:589: page_find_range_empty: Assertion `len != 0' failed.
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      the process died of a signal (kernel: EINVAL)
+FAIL: mremap(0, 8, 0xffffffff, 0)                          the process died of a signal (alarm: it was spinning) (kernel: EINVAL)
+exit=1
+```
+
+### x86_64 distro
+```
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      wrong result (kernel: EINVAL)
+exit=1
+```
+
+### x86_64 master
+```
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      wrong result (kernel: EINVAL)
+exit=1
+```
+
+### i386 distro
+```
+qemu-i386: accel/tcg/user-exec.c:583: page_find_range_empty: Assertion `len != 0' failed.
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      the process died of a signal (kernel: EINVAL)
+FAIL: mremap(0, 8, 0xffffffff, 0)                          the process died of a signal (alarm: it was spinning) (kernel: EINVAL)
+exit=1
+```
+
+### i386 master
+```
+qemu-i386: ../accel/tcg/user-exec.c:589: page_find_range_empty: Assertion `len != 0' failed.
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      the process died of a signal (kernel: EINVAL)
+FAIL: mremap(0, 8, 0xffffffff, 0)                          the process died of a signal (alarm: it was spinning) (kernel: EINVAL)
+exit=1
+```
+
+### s390x distro
+```
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      wrong result (kernel: EINVAL)
+exit=1
+```
+
+### s390x master
+```
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      wrong result (kernel: EINVAL)
+exit=1
+```
+
+### riscv64 distro
+```
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      wrong result (kernel: EINVAL)
+exit=1
+```
+
+### riscv64 master
+```
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      wrong result (kernel: EINVAL)
+exit=1
+```
+
+### ppc distro
+```
+qemu-ppc: accel/tcg/user-exec.c:583: page_find_range_empty: Assertion `len != 0' failed.
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      the process died of a signal (kernel: EINVAL)
+FAIL: mremap(0, 8, 0xffffffff, 0)                          the process died of a signal (alarm: it was spinning) (kernel: EINVAL)
+exit=1
+```
+
+### ppc master
+```
+qemu-ppc: ../accel/tcg/user-exec.c:589: page_find_range_empty: Assertion `len != 0' failed.
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      the process died of a signal (kernel: EINVAL)
+FAIL: mremap(0, 8, 0xffffffff, 0)                          the process died of a signal (alarm: it was spinning) (kernel: EINVAL)
+exit=1
+```
+
 ## msgsnd-size
 
 ### aarch64 native
@@ -1383,15 +1757,15 @@ exit=0
 
 ### aarch64 distro
 ```
-PASS: msgsnd(msgsz = 100 MB)                               as the kernel (kernel: EINVAL)
-exit=0
+qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xec9c1b7f0000}
+FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
+exit=1
 ```
 
 ### aarch64 master
 ```
-qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfa15cd520000}
-FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
-exit=1
+PASS: msgsnd(msgsz = 100 MB)                               as the kernel (kernel: EINVAL)
+exit=0
 ```
 
 ### arm native
@@ -1416,13 +1790,14 @@ exit=1
 
 ### x86_64 distro
 ```
-PASS: msgsnd(msgsz = 100 MB)                               as the kernel (kernel: EINVAL)
-exit=0
+qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf37f87ff0000}
+FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
+exit=1
 ```
 
 ### x86_64 master
 ```
-qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xea69235c0000}
+qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf482280f0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
@@ -1443,28 +1818,28 @@ exit=1
 
 ### s390x distro
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xe546b1bf0000}
+qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf892d17f0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
 
 ### s390x master
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf0e447e60000}
+qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf1d1dde20000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
 
 ### riscv64 distro
 ```
-qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xef0fe55f0000}
+qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf53326ff0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
 
 ### riscv64 master
 ```
-qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfa5d3a240000}
+qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf9b550f70000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
@@ -2352,7 +2727,7 @@ exit=1
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xe40796161007 (page 0xe40796161000)
+PASS: si_addr of the unmapped read                         si_addr=0xfac8b18d9007 (page 0xfac8b18d9000)
 exit=0
 ```
 
@@ -2361,7 +2736,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xedba3598a007 (page 0xedba3598a000)
+PASS: si_addr of the unmapped read                         si_addr=0xe4e292243007 (page 0xe4e292243000)
 exit=0
 ```
 
@@ -2370,7 +2745,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf9bc0d89e007 (page 0xf9bc0d89e000)
+PASS: si_addr of the unmapped read                         si_addr=0xf785ec1ed007 (page 0xf785ec1ed000)
 exit=0
 ```
 
@@ -2379,7 +2754,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xe8f9c007 (page 0xe8f9c000)
+PASS: si_addr of the unmapped read                         si_addr=0xef9ce007 (page 0xef9ce000)
 exit=0
 ```
 
@@ -2406,7 +2781,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xe44f7a507007 (page 0xe44f7a507000)
+PASS: si_addr of the unmapped read                         si_addr=0xfe0f30610007 (page 0xfe0f30610000)
 exit=0
 ```
 
@@ -2415,7 +2790,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xfa43f611f007 (page 0xfa43f611f000)
+PASS: si_addr of the unmapped read                         si_addr=0xf1ff34346007 (page 0xf1ff34346000)
 exit=0
 ```
 
@@ -2442,7 +2817,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf090622a3000 (page 0xf090622a3000)
+PASS: si_addr of the unmapped read                         si_addr=0xf97a8cdcb000 (page 0xf97a8cdcb000)
 exit=0
 ```
 
@@ -2451,7 +2826,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xe5b472626000 (page 0xe5b472626000)
+PASS: si_addr of the unmapped read                         si_addr=0xe64efd5ac000 (page 0xe64efd5ac000)
 exit=0
 ```
 
@@ -2460,7 +2835,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xee158cfe7007 (page 0xee158cfe7000)
+PASS: si_addr of the unmapped read                         si_addr=0xe4095bf64007 (page 0xe4095bf64000)
 exit=0
 ```
 
@@ -2469,7 +2844,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xeb25e3cde007 (page 0xeb25e3cde000)
+PASS: si_addr of the unmapped read                         si_addr=0xf23168096007 (page 0xf23168096000)
 exit=0
 ```
 
@@ -2977,14 +3352,14 @@ exit=0
 
 ### aarch64 distro
 ```
-qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe4510f2fa000}
+qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf84fbd66d000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### aarch64 master
 ```
-qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xea17315f1000}
+qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf2828c601000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
@@ -3011,14 +3386,14 @@ exit=1
 
 ### x86_64 distro
 ```
-qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfd387b635000}
+qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfa6ae0177000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### x86_64 master
 ```
-qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe168499a0000}
+qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfbc999a31000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
@@ -3039,28 +3414,28 @@ exit=1
 
 ### s390x distro
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xec79641f3000}
+qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xe28e4f90e000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### s390x master
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf7707f510000}
+qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xe54ace078000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### riscv64 distro
 ```
-qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf522b1acc000}
+qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf871f5119000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### riscv64 master
 ```
-qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf49a4c6e8000}
+qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf4e19cca0000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
