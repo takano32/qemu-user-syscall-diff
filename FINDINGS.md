@@ -91,7 +91,7 @@ aarch64（native と distro と extra、24630 件）と arm（native と distro�
 
 ## 第三周（向きを変える: アーキを足す、一発で終わらない系統、コンテナの中の除外 syscall）
 
-2026-11-02 の第二弾。第二周までは「引数の型から作った入力を aarch64/arm/x86_64 で総当たりする」方向で、新しい原因が出なくなったので止めた。今回は次の3つに向きを変えた。数でなく原因で束ねる点は同じで、新しい原因は **N8〜N25**。
+2026-11-02 の第二弾。第二周までは「引数の型から作った入力を aarch64/arm/x86_64 で総当たりする」方向で、新しい原因が出なくなったので止めた。今回は次の3つに向きを変えた。数でなく原因で束ねる点は同じで、新しい原因は **N8〜N26**。
 
 1. **アーキを足す**: ppc64le、ppc64、s390x、riscv64、mips64el、mipsel、loongarch64（と、第一弾の arm）。C ライブラリのクロスコンパイラが無いアーキは、カーネルの `tools/include/nolibc` と clang の `--target` と lld で `sweep.c` を freestanding でビルドした（`build-nolibc.sh`、`src/nolibc-shim.h`）。aarch64 でこの freestanding 版と glibc 版の native を比べ、違うのは pid、`getcwd` の長さ、`rseq`（glibc が登録済みか）だけだった。native が取れないアーキは **基準を aarch64 の native にして、同じ版の qemu-aarch64 が native と一致している行だけ**を見る（`xarch-compare.py`）。「aarch64 では正しいのにその guest だけずれる」行を探す方法なので、**そのアーキのカーネルが本当に aarch64 と違う振る舞いをする行（struct の並び、定数、signal の番号、sigsetsize）は X だけの差として出てしまい、読んで外す**必要がある。逆に、aarch64 の qemu も同じ向きにずれる行（既知）は見えない。
 2. **一発で終わらない系統**: ioctl の総当たり（14 種の fd × 約 70 の request × 7 種の引数、`sweep.c -DIOCTL`）と、`src/multi.c`（28 の scenario、約 750 の観測。signals の配送、siginfo、ucontext、sigaltstack、signalfd、SA_RESTART、clone と clone3 の flags、futex、robust list、leader の exit、pselect6・ppoll・epoll・msghdr と cmsg・iovec 配列・openat2・fcntl・statx・setsockopt の構造体の中のポインタとサイズ、mmap 系、`/proc`、netlink、pty・socket・ファイルの ioctl）。C ライブラリ付きの静的バイナリで、aarch64 と arm は native と比べ、ほかは aarch64 の native を基準にした。
@@ -136,6 +136,8 @@ aarch64（native と distro と extra、24630 件）と arm（native と distro�
 **N24 mmap の知らない PROT ビットで EINVAL にする。** `mmap(.., PROT_READ | 0x70000000, ..)`: aarch64 のカーネルは無視して成功、qemu は `validate_prot_to_pageflags()`（`mmap.c` 121〜、`target_mmap()` の 977〜981 行目）で EINVAL。`mprotect` はカーネルも EINVAL なので合う。影響は小さい。検査の根拠は「PROT のビットを全部確かめる」方針と読めるが、カーネルの `mmap` は無視する。既報は検索で見つからなかった。
 
 **N25 iovec の2番目以降が不正だと、pipe や socket でも「部分転送」にする（設計上の近似）。** `lock_iovec()`（`syscall.c` 3128〜3150）は先頭だけが不正なら EFAULT、2番目以降なら以降を長さ 0 に潰して部分転送にする（コメントにある）。通常ファイルならカーネルも部分転送だが、pipe への `writev` はカーネルが EFAULT で何も書かず、pipe からの `readv` は EFAULT で何も読み出さず、unix stream の `sendmsg` は EFAULT。qemu は良い分を書いて 4 を返し、pipe に残らない。再現: `repro/iovec-partial-pipe.c`（全アーキで 4 件 FAIL）。
+
+**N26 TCGETA / TCSETA / TCSETAW / TCSETAF が `struct termio`（18バイト）を int 1個として扱う。** `linux-user/ioctls.h` 16〜19 行目が `MK_PTR(TYPE_INT)`。`TCGETA` は先頭の4バイト（`c_iflag`、`c_oflag`）しか書かず、`c_cflag`、`c_lflag`、`c_line`、`c_cc[8]` は呼び出し側の値のまま。`TCSETA*` は4バイトしか読まず、残りがゴミの `struct termio` をカーネルに渡すので、pty の `c_lflag` が 0 になる（ECHO も ICANON も消える）。`struct target_termio` は `syscall_defs.h` 1218 行目にあるが配線されていない。全アーキで再現。ioctl の総当たりでも `TCGETA,PTM,OK` の書き込み内容のハッシュが native と違った（`TCGETS`、`TCGETS2` は一致）。再現: `repro/ioctl-termio.c`。既報は検索で見つからなかった（検索で出たのは `ioctls.h` の古い版の写しだけ）。
 
 N7（nice）は i386、s390x、ppc でも同じ（`nice-return-value.c` が各 3 件 FAIL）。
 
