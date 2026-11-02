@@ -16,5 +16,17 @@
 | sweep (nl1) | riscv64 | master | 26285 | 29 | 15562 | 10714 | 9 | 0 | 1 |
 | sweep (nl1) | s390x | distro | 26167 | 35 | 14929 | 11230 | 8 | 0 | 1 |
 | sweep (nl1) | s390x | master | 26175 | 27 | 15515 | 10652 | 8 | 0 | 1 |
+| ioctl (nlio) | loongarch64 | distro | 10779 | 1 | 6765 | 4014 | 0 | 0 | 0 |
+| ioctl (nlio) | loongarch64 | master | 10780 | 0 | 6850 | 3930 | 0 | 0 | 0 |
+| ioctl (nlio) | mips64el | distro | 10582 | 2 | 6624 | 3958 | 0 | 0 | 0 |
+| ioctl (nlio) | mips64el | master | 10584 | 0 | 6710 | 3874 | 0 | 0 | 0 |
+| ioctl (nlio) | mipsel | distro | 10582 | 2 | 6624 | 3958 | 0 | 0 | 0 |
+| ioctl (nlio) | mipsel | master | 10584 | 0 | 6710 | 3874 | 0 | 0 | 0 |
+| ioctl (nlio) | ppc64 | distro | 10191 | 1 | 6497 | 3526 | 96 | 72 | 2 |
+| ioctl (nlio) | ppc64 | master | 10192 | 0 | 6582 | 3442 | 96 | 72 | 2 |
+| ioctl (nlio) | ppc64le | distro | 10190 | 2 | 6496 | 3526 | 96 | 72 | 2 |
+| ioctl (nlio) | ppc64le | master | 10189 | 3 | 6579 | 3442 | 96 | 72 | 2 |
+| ioctl (nlio) | riscv64 | distro | 10778 | 2 | 6764 | 4014 | 0 | 0 | 0 |
+| ioctl (nlio) | riscv64 | master | 10777 | 3 | 6849 | 3928 | 0 | 0 | 0 |
 | ioctl (nlio) | s390x | distro | 10777 | 3 | 6763 | 4014 | 0 | 0 | 0 |
 | ioctl (nlio) | s390x | master | 10779 | 1 | 6849 | 3930 | 0 | 0 | 0 |
