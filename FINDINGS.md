@@ -115,6 +115,41 @@ aarch64（native と distro と extra、24630 件）と arm（native と distro�
 - **新しい原因に結びついたもの**: `connect` / `sendto` / `sendmmsg` / `sendmsg` の SIGSEGV（N3 の alloca。コンテナの中で初めて実行できた。`connect` 42 行、`sendto` 8〜9 行、`sendmmsg` / `sendmsg` 数行）、`msgsnd(.., 0x7fffffff)` 16 行の SIGSEGV（**N18**）、`mprotect(0, -1, ..)` の SIGSEGV（**N20**）、arm の `mremap` の SIGABRT 42 行と hang 3 行（**N21**）、arm の `mlock` / `munlock` / `mlock2` が穴のある範囲に成功（**N22**）。
 - **新しい原因にしなかったもの**: `madvise(.., len 0, advice -1)` は native EINVAL、qemu 0（advice の検査が長さ 0 の近道の後ろ。master にも残る。影響は小さい）。`mlockall(MCL_CURRENT)` は qemu だけ ENOMEM（qemu 自身の常駐メモリが `RLIMIT_MEMLOCK` に当たる。設計上の差）。`mq_open("reg", ..)` は qemu が EINVAL（guest の libc が必ず `/` を付けて `name + 1` を渡す前提で `arg1 - 1` を読む。生の syscall だけ）。`brk(0x7fffffff)`（32bit）は値が違う（qemu のヒープの位置）。
 
+表（`results/XARCH-SUMMARY.md` の写し）:
+
+| 種類 | guest | qemu | 比べた行 | 揺れて外した行 | native と一致 | aarch64 の qemu と同じ誤り | X-only | 両方違って違う | OTHER の組 |
+|---|---|---|---|---|---|---|---|---|---|
+| sweep (nl1) | loongarch64 | distro | 26248 | 34 | 14949 | 11291 | 8 | 0 | 1 |
+| sweep (nl1) | loongarch64 | master | 26256 | 26 | 15535 | 10713 | 8 | 0 | 1 |
+| sweep (nl1) | mips64el | distro | 26281 | 33 | 14728 | 11142 | 292 | 119 | 7 |
+| sweep (nl1) | mips64el | master | 26288 | 26 | 15320 | 10597 | 285 | 86 | 7 |
+| sweep (nl1) | mipsel | distro | 25609 | 35 | 14067 | 10883 | 537 | 122 | 12 |
+| sweep (nl1) | mipsel | master | 25613 | 32 | 14661 | 10305 | 561 | 86 | 12 |
+| sweep (nl1) | ppc64 | distro | 26198 | 34 | 15061 | 11089 | 40 | 8 | 6 |
+| sweep (nl1) | ppc64 | master | 26200 | 32 | 15646 | 10508 | 38 | 8 | 6 |
+| sweep (nl1) | ppc64le | distro | 26192 | 39 | 15061 | 11085 | 38 | 8 | 6 |
+| sweep (nl1) | ppc64le | master | 26199 | 34 | 15646 | 10507 | 38 | 8 | 6 |
+| sweep (nl1) | riscv64 | distro | 26282 | 32 | 14978 | 11296 | 8 | 0 | 1 |
+| sweep (nl1) | riscv64 | master | 26285 | 29 | 15562 | 10714 | 9 | 0 | 1 |
+| sweep (nl1) | s390x | distro | 26167 | 35 | 14929 | 11230 | 8 | 0 | 1 |
+| sweep (nl1) | s390x | master | 26175 | 27 | 15515 | 10652 | 8 | 0 | 1 |
+| ioctl (nlio) | loongarch64 | distro | 10779 | 1 | 6765 | 4014 | 0 | 0 | 0 |
+| ioctl (nlio) | loongarch64 | master | 10780 | 0 | 6850 | 3930 | 0 | 0 | 0 |
+| ioctl (nlio) | mips64el | distro | 10582 | 2 | 6624 | 3958 | 0 | 0 | 0 |
+| ioctl (nlio) | mips64el | master | 10584 | 0 | 6710 | 3874 | 0 | 0 | 0 |
+| ioctl (nlio) | mipsel | distro | 10582 | 2 | 6624 | 3958 | 0 | 0 | 0 |
+| ioctl (nlio) | mipsel | master | 10584 | 0 | 6710 | 3874 | 0 | 0 | 0 |
+| ioctl (nlio) | ppc64 | distro | 10191 | 1 | 6497 | 3526 | 96 | 72 | 2 |
+| ioctl (nlio) | ppc64 | master | 10192 | 0 | 6582 | 3442 | 96 | 72 | 2 |
+| ioctl (nlio) | ppc64le | distro | 10190 | 2 | 6496 | 3526 | 96 | 72 | 2 |
+| ioctl (nlio) | ppc64le | master | 10189 | 3 | 6579 | 3442 | 96 | 72 | 2 |
+| ioctl (nlio) | riscv64 | distro | 10778 | 2 | 6764 | 4014 | 0 | 0 | 0 |
+| ioctl (nlio) | riscv64 | master | 10777 | 3 | 6849 | 3928 | 0 | 0 | 0 |
+| ioctl (nlio) | s390x | distro | 10777 | 3 | 6763 | 4014 | 0 | 0 | 0 |
+| ioctl (nlio) | s390x | master | 10779 | 1 | 6849 | 3930 | 0 | 0 | 0 |
+
+arm の freestanding の sweep は native と直接比べた（`results/NATIVE-nl1-arm.md`）。
+
 ### 新しい原因
 
 各原因の「再現」は `repro/` の C、結果は `results/REPRO.md`（aarch64 と arm は native と並べ、ほかの guest は qemu だけ）。qemu のソースは `~/GitHub/qemu` の `fa36fde7ace`（upstream master `3a202dab30` に修正2本）の `linux-user/` の行番号。検索で出なかったことは「無い」の証拠ではない。

@@ -10,6 +10,8 @@
 | sweep (nl1) | mips64el | master | 26288 | 26 | 15320 | 10597 | 285 | 86 | 7 |
 | sweep (nl1) | mipsel | distro | 25609 | 35 | 14067 | 10883 | 537 | 122 | 12 |
 | sweep (nl1) | mipsel | master | 25613 | 32 | 14661 | 10305 | 561 | 86 | 12 |
+| sweep (nl1) | ppc64 | distro | 26198 | 34 | 15061 | 11089 | 40 | 8 | 6 |
+| sweep (nl1) | ppc64 | master | 26200 | 32 | 15646 | 10508 | 38 | 8 | 6 |
 | sweep (nl1) | ppc64le | distro | 26192 | 39 | 15061 | 11085 | 38 | 8 | 6 |
 | sweep (nl1) | ppc64le | master | 26199 | 34 | 15646 | 10507 | 38 | 8 | 6 |
 | sweep (nl1) | riscv64 | distro | 26282 | 32 | 14978 | 11296 | 8 | 0 | 1 |
