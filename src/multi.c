@@ -51,6 +51,22 @@
 #include <sys/timerfd.h>
 #include <setjmp.h>
 #include <sys/vfs.h>
+#include <sys/utsname.h>
+#include <dirent.h>
+#include <ifaddrs.h>
+#include <linux/netlink.h>
+#include <linux/rtnetlink.h>
+#include <termios.h>
+#include <sys/ioctl.h>
+#include <net/if.h>
+#include <arpa/inet.h>
+#include <linux/sockios.h>
+#include <linux/fs.h>
+#include <linux/fiemap.h>
+#include <linux/ethtool.h>
+#include <sys/sysinfo.h>
+#include <sys/times.h>
+#include <sys/random.h>
 
 static const char *cur;
 static void out(const char *obs, const char *fmt, ...)
@@ -1367,6 +1383,564 @@ static void st_pipes_timers(void)
     }
 }
 
+/* ======================= memory mappings ======================= */
+
+/* npg mapped read-write pages followed by an unmapped hole of 8 pages (so that
+ * "past the mapping" operations stop in the hole instead of touching a neighbour) */
+static char *region_with_hole(long npg)
+{
+    long pg = sysconf(_SC_PAGESIZE);
+    char *b = mmap(NULL, (npg + 8) * pg, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+
+    if (b == MAP_FAILED) {
+        return NULL;
+    }
+    munmap(b + npg * pg, 8 * pg);
+    return b;
+}
+
+static void vm_semantics(void)
+{
+    long pg = sysconf(_SC_PAGESIZE);
+    char *m, *m2, *f;
+    long r;
+    int fd;
+    char tmpl[] = "vm.XXXXXX";
+    unsigned char vec[8];
+
+    m = mmap(NULL, 0, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    out("mmap_len0", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = mmap(NULL, pg, PROT_READ, MAP_PRIVATE | MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+    out("mmap_private_and_shared", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = mmap(NULL, pg, PROT_READ, MAP_ANONYMOUS, -1, 0);
+    out("mmap_neither", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = mmap(NULL, pg, PROT_READ, MAP_SHARED | MAP_SHARED_VALIDATE | MAP_ANONYMOUS | 0x40000000, -1, 0);
+    out("mmap_validate_unknown_flag", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = mmap(NULL, pg, PROT_READ | 0x70000000, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    out("mmap_unknown_prot", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = mmap(NULL, pg, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1, 5);
+    out("mmap_anon_offset5", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = mmap(NULL, (size_t)1 << 62, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+    out("mmap_huge", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = region_with_hole(4);
+    out("mmap_ok", "%s aligned=%d zero=%d", m == MAP_FAILED ? "fail" : "ok", ((unsigned long)m & (pg - 1)) == 0, m[0] == 0 && m[4 * pg - 1] == 0);
+    m2 = mmap(m + pg, pg, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+    out("fixed_noreplace_over", "%s", m2 == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m2 = mmap(m + pg, pg, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
+    out("fixed_over", "%s same=%d", m2 == MAP_FAILED ? strerrorname_np(errno) : "ok", m2 == m + pg);
+    m2 = mmap(m + 1, pg, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
+    out("fixed_unaligned", "%s", m2 == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    r = mprotect(m + 1, pg, PROT_READ); out("mprotect_unaligned", "%s", RS(r));
+    r = mprotect(m, 0, PROT_READ); out("mprotect_len0", "%s", RS(r));
+    r = mprotect(m, 6 * pg, PROT_READ); out("mprotect_past_mapping", "%s", RS(r));
+    r = mprotect(m, pg, PROT_READ | 0x70000000); out("mprotect_unknown_prot", "%s", RS(r));
+    r = mprotect(m, pg, PROT_GROWSDOWN | PROT_READ); out("mprotect_growsdown_no_vma_flag", "%s", RS(r));
+    r = munmap(m + 1, pg); out("munmap_unaligned", "%s", RS(r));
+    r = munmap(m, 0); out("munmap_len0", "%s", RS(r));
+    r = munmap((void *)0x1000, pg); out("munmap_unmapped", "%s", RS(r));
+    r = munmap(m, (size_t)-1); out("munmap_huge", "%s", RS(r)); m = region_with_hole(4);
+    m = region_with_hole(4);
+    m[pg] = 7;
+    r = madvise(m, 4 * pg, 0x7fff); out("madvise_bad", "%s", RS(r));
+    r = madvise(m, 4 * pg, MADV_DONTNEED); out("madvise_dontneed", "%s zeroed=%d", RS(r), m[pg] == 0);
+    r = madvise(m + 1, pg, MADV_DONTNEED); out("madvise_unaligned", "%s", RS(r));
+    r = madvise(m, 0, MADV_DONTNEED); out("madvise_len0", "%s", RS(r));
+    r = madvise(m, 6 * pg, MADV_DONTNEED); out("madvise_past_mapping", "%s", RS(r));
+    r = madvise(m, pg, MADV_FREE); out("madvise_free", "%s", RS(r));
+    r = msync(m, pg, MS_ASYNC | MS_SYNC); out("msync_async_and_sync", "%s", RS(r));
+    r = msync(m + 1, pg, MS_SYNC); out("msync_unaligned", "%s", RS(r));
+    r = msync(m, pg, 0x40); out("msync_bad_flags", "%s", RS(r));
+    r = msync(m, 6 * pg, MS_ASYNC); out("msync_past_mapping", "%s", RS(r));
+    r = mincore(m, 4 * pg, vec); out("mincore_ok", "%s", RS(r));
+    r = mincore(m, 6 * pg, vec); out("mincore_past_mapping", "%s", RS(r));
+    r = mincore(m + 1, pg, vec); out("mincore_unaligned", "%s", RS(r));
+    r = mincore(m, 4 * pg, (void *)1); out("mincore_bad_vec", "%s", RS(r));
+    r = mlock(m, pg); out("mlock_ok", "%s", RS(r));
+    r = munlock(m, pg); out("munlock_ok", "%s", RS(r));
+    r = mlock(m + 1, pg); out("mlock_unaligned", "%s", RS(r));
+    r = mlock(m, 6 * pg); out("mlock_past_mapping", "%s", RS(r));
+    r = SC(SYS_mlock2, m, pg, 0x7); out("mlock2_bad_flags", "%s", RS(r));
+    r = SC(SYS_mlockall, 0); out("mlockall_noflags", "%s", RS(r));
+    r = SC(SYS_mlockall, 0x40); out("mlockall_badflags", "%s", RS(r));
+    {
+        void *g;
+        g = mremap(m, 4 * pg, 2 * pg, 0); out("mremap_shrink", "%s same=%d", g == MAP_FAILED ? strerrorname_np(errno) : "ok", g == m);
+        g = mremap(m, 2 * pg, 8 * pg, MREMAP_MAYMOVE); out("mremap_grow_maymove", "%s", g == MAP_FAILED ? strerrorname_np(errno) : "ok"); if (g != MAP_FAILED) m = g;
+        g = mremap(m, 8 * pg, 16 * pg, 0); out("mremap_grow_nomove_may_fail", "%s", g == MAP_FAILED ? strerrorname_np(errno) : "ok"); if (g != MAP_FAILED) m = g;
+        g = mremap(m, pg, pg, 0x40); out("mremap_bad_flags", "%s", g == MAP_FAILED ? strerrorname_np(errno) : "ok");
+        g = mremap(m + 1, pg, pg, MREMAP_MAYMOVE); out("mremap_unaligned", "%s", g == MAP_FAILED ? strerrorname_np(errno) : "ok");
+        g = mremap(m, pg, pg, MREMAP_FIXED); out("mremap_fixed_without_maymove", "%s", g == MAP_FAILED ? strerrorname_np(errno) : "ok");
+        g = mremap(m, 0, pg, MREMAP_MAYMOVE); out("mremap_oldlen0", "%s", g == MAP_FAILED ? strerrorname_np(errno) : "ok");
+        g = mremap((void *)0x1000, pg, pg, MREMAP_MAYMOVE); out("mremap_unmapped", "%s", g == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    }
+    /* file mappings */
+    fd = mkstemp(tmpl);
+    if (write(fd, "0123456789", 10) < 0) { }
+    f = mmap(NULL, pg, PROT_READ, MAP_SHARED, fd, 0);
+    out("file_map_read", "%s %c", f == MAP_FAILED ? strerrorname_np(errno) : "ok", f == MAP_FAILED ? '-' : f[3]);
+    m = mmap(NULL, pg, PROT_READ, MAP_SHARED, fd, 5);
+    out("file_map_offset5", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = mmap(NULL, pg, PROT_WRITE, MAP_SHARED, fd, 0);
+    out("file_map_shared_write_on_rdwr", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    close(fd);
+    fd = open(tmpl, O_RDONLY);
+    m = mmap(NULL, pg, PROT_WRITE, MAP_SHARED, fd, 0);
+    out("file_map_shared_write_on_rdonly", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = mmap(NULL, pg, PROT_WRITE, MAP_PRIVATE, fd, 0);
+    out("file_map_private_write_on_rdonly", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = mmap(NULL, pg, PROT_READ, MAP_SHARED, -1, 0);
+    out("file_map_badfd", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = mmap(NULL, pg, PROT_READ, MAP_SHARED, 1999, 0);
+    out("file_map_closed_fd", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    m = mmap(NULL, pg, PROT_READ, MAP_SHARED, fd, (off_t)1 << 62);
+    out("file_map_huge_offset", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+    close(fd); unlink(tmpl);
+    r = (long)brk(NULL); out("brk_query_nonzero", "%d", r != 0);
+    r = (long)sbrk(0); out("sbrk0", "%d", r != -1);
+    {
+        void *cur = sbrk(0);
+        r = SC(SYS_brk, (long)cur - 0x100000); out("brk_below_start_unchanged", "%d", (void *)r != NULL);
+    }
+}
+
+/* ======================= emulated files and misc structs ======================= */
+
+static void proc_files(void)
+{
+    char b[8192];
+    int fd, n, lines, i;
+    long r;
+    struct utsname u;
+    struct sysinfo si;
+    struct rusage ru;
+    struct rlimit rl, rl2;
+    struct tms tm;
+    struct timeval tv;
+    struct timezone tz = { 99, 99 };
+
+    fd = open("/proc/self/cmdline", O_RDONLY); n = read(fd, b, sizeof(b)); close(fd);
+    out("cmdline", "n>0=%d nul_terminated=%d", n > 0, n > 0 && b[n - 1] == 0);
+    fd = open("/proc/self/stat", O_RDONLY); n = read(fd, b, sizeof(b) - 1); close(fd); b[n > 0 ? n : 0] = 0;
+    { char *p = strrchr(b, ')'); int f = 0; if (p) { for (; *p; p++) if (*p == ' ') f++; }
+      out("stat_fields", "after_comm=%d pid_ok=%d", f, atoi(b) == getpid()); }
+    fd = open("/proc/self/status", O_RDONLY); n = read(fd, b, sizeof(b) - 1); close(fd); b[n > 0 ? n : 0] = 0;
+    out("status", "has_Name=%d has_Pid=%d has_Threads=%d has_VmRSS=%d has_Uid=%d", !!strstr(b, "\nName:") || !strncmp(b, "Name:", 5),
+        !!strstr(b, "\nPid:"), !!strstr(b, "\nThreads:"), !!strstr(b, "VmRSS"), !!strstr(b, "\nUid:"));
+    fd = open("/proc/self/maps", O_RDONLY); n = read(fd, b, sizeof(b) - 1); close(fd); b[n > 0 ? n : 0] = 0;
+    for (lines = 0, i = 0; i < n; i++) if (b[i] == '\n') lines++;
+    out("maps", "n>0=%d lines>=3=%d has_stack=%d perms_ok=%d", n > 0, lines >= 3, !!strstr(b, "[stack]"),
+        n > 20 && (b[20] == 'r' || b[19] == 'r' || strstr(b, "r-xp") || strstr(b, "r--p")));
+    fd = open("/proc/self/auxv", O_RDONLY); n = read(fd, b, sizeof(b)); close(fd);
+    { int pagesz = 0; unsigned long *a = (unsigned long *)b; for (i = 0; i + 1 < n / (int)sizeof(long); i += 2) if (a[i] == 6) pagesz = (int)a[i + 1];
+      out("auxv", "size_multiple=%d at_pagesz=%d at_null_last=%d", n > 0 && n % (2 * sizeof(long)) == 0, pagesz, n >= 16 && a[n / sizeof(long) - 2] == 0); }
+    fd = open("/proc/self/environ", O_RDONLY); n = read(fd, b, sizeof(b)); close(fd);
+    out("environ", "readable=%d", n >= 0);
+    fd = open("/proc/cpuinfo", O_RDONLY); n = read(fd, b, sizeof(b)); close(fd);
+    out("cpuinfo", "readable=%d nonempty=%d", n >= 0, n > 0);
+    fd = open("/proc/self/exe", O_RDONLY); out("open_proc_exe", "%d", fd >= 0); if (fd >= 0) { n = read(fd, b, 4); out("proc_exe_elf_magic", "%d", n == 4 && !memcmp(b, "\177ELF", 4)); close(fd); }
+    r = readlink("/proc/self/exe", b, sizeof(b)); out("readlink_exe", "%d abs=%d", r > 0, r > 0 && b[0] == '/');
+    r = readlink("/proc/self/cwd", b, sizeof(b)); out("readlink_cwd", "%d", r > 0);
+    fd = open("/dev/null", O_RDONLY);
+    { char p[64]; snprintf(p, sizeof(p), "/proc/self/fd/%d", fd); r = readlink(p, b, sizeof(b) - 1); if (r > 0) b[r] = 0; out("readlink_fd", "%s", r > 0 ? b : "fail"); }
+    out("self_pid_symlink", "%d", readlink("/proc/self", b, sizeof(b)) > 0);
+    out("thread_self", "%d", access("/proc/thread-self", F_OK) == 0);
+    fd = open("/proc/self/comm", O_RDONLY); n = read(fd, b, sizeof(b)); close(fd); out("comm_has_newline", "%d", n > 0 && b[n - 1] == '\n');
+    fd = open("/proc/self/limits", O_RDONLY); n = read(fd, b, sizeof(b) - 1); close(fd); b[n > 0 ? n : 0] = 0; out("limits", "%d", !!strstr(b, "Max open files"));
+    fd = open("/proc/self/mountinfo", O_RDONLY); out("mountinfo", "%d", fd >= 0); close(fd);
+    fd = open("/proc/version", O_RDONLY); n = read(fd, b, 20); close(fd); out("proc_version_linux", "%d", n > 5 && !strncmp(b, "Linux", 5));
+    r = uname(&u);
+    out("uname", "%s sysname=%s machine_nonempty=%d release_dot=%d", RS(r), u.sysname, u.machine[0] != 0, strchr(u.release, '.') != NULL);
+    r = SC(SYS_uname, (void *)1); out("uname_bad", "%s", RS(r));
+    r = sysinfo(&si); out("sysinfo", "%s totalram>0=%d mem_unit=%u procs>0=%d uptime>0=%d", RS(r), si.totalram > 0, si.mem_unit, si.procs > 0, si.uptime > 0);
+    r = getrusage(RUSAGE_SELF, &ru); out("getrusage_self", "%s maxrss>0=%d", RS(r), ru.ru_maxrss > 0);
+    r = SC(SYS_getrusage, 99, &ru); out("getrusage_who99", "%s", RS(r));
+    r = SC(SYS_getrusage, RUSAGE_SELF, (void *)1); out("getrusage_bad", "%s", RS(r));
+    r = getrusage(RUSAGE_THREAD, &ru); out("getrusage_thread", "%s", RS(r));
+    r = getrlimit(RLIMIT_NOFILE, &rl); out("getrlimit_nofile", "%s cur>0=%d cur<=max=%d", RS(r), rl.rlim_cur > 0, rl.rlim_cur <= rl.rlim_max);
+    rl2.rlim_cur = rl.rlim_max + 1; rl2.rlim_max = rl.rlim_max;
+    r = setrlimit(RLIMIT_NOFILE, &rl2); out("setrlimit_cur_gt_max", "%s", RS(r));
+    rl2.rlim_cur = 100; rl2.rlim_max = 50; r = setrlimit(RLIMIT_NOFILE, &rl2); out("setrlimit_cur_gt_max2", "%s", RS(r));
+    r = getrlimit(99, &rl); out("getrlimit_bad_resource", "%s", RS(r));
+    r = SC(SYS_prlimit64, 0, RLIMIT_NOFILE, NULL, &rl); out("prlimit64_get", "%s", RS(r));
+    r = SC(SYS_prlimit64, 0x7fffffff, RLIMIT_NOFILE, NULL, &rl); out("prlimit64_nopid", "%s", RS(r));
+    r = SC(SYS_prlimit64, 0, RLIMIT_NOFILE, (void *)1, NULL); out("prlimit64_bad_new", "%s", RS(r));
+    r = SC(SYS_prlimit64, 0, RLIMIT_NOFILE, NULL, (void *)1); out("prlimit64_bad_old", "%s", RS(r));
+    r = times(&tm); out("times", "%d", r != -1);
+    r = gettimeofday(&tv, &tz); out("gettimeofday", "%s tz_written=%d", RS(r), tz.tz_minuteswest != 99 || tz.tz_dsttime != 99);
+    r = SC(SYS_gettimeofday, (void *)1, NULL); out("gettimeofday_bad", "%s", RS(r));
+    r = SC(SYS_gettimeofday, &tv, (void *)1); out("gettimeofday_bad_tz", "%s", RS(r));
+    r = SC(SYS_getrandom, b, 16, 0x7f); out("getrandom_badflags", "%s", RS(r));
+    r = SC(SYS_getrandom, b, 16, GRND_NONBLOCK | GRND_RANDOM); out("getrandom_random_nonblock", "%s", r > 0 || errno == EAGAIN ? "ok" : RS(r));
+    r = SC(SYS_umask, 0777); SC(SYS_umask, r); out("umask_roundtrip", "%d", r >= 0);
+    r = SC(SYS_getgroups, 0, NULL); out("getgroups_count", "%d", r >= 0);
+    r = SC(SYS_getgroups, 1, (void *)1); out("getgroups_bad", "%s", r >= 0 ? "ok" : RS(r));
+    r = SC(SYS_getresuid, (void *)1, (void *)1, (void *)1); out("getresuid_bad", "%s", RS(r));
+    r = SC(SYS_getpgid, 0x7fffffff); out("getpgid_nopid", "%s", RS(r));
+    r = SC(SYS_getsid, 0x7fffffff); out("getsid_nopid", "%s", RS(r));
+    r = SC(SYS_setpgid, 0, -1); out("setpgid_neg", "%s", RS(r));
+    r = SC(SYS_personality, 0xffffffff); out("personality_query", "%d", r >= 0);
+    r = SC(SYS_sched_yield); out("sched_yield", "%s", RS(r));
+    r = SC(SYS_capget, NULL, NULL); out("capget_nulls", "%s", RS(r));
+    { struct { unsigned v; int pid; } hdr = { 0x12345, 0 }; r = SC(SYS_capget, &hdr, NULL); out("capget_badversion", "%s kernel_version_written=%d", RS(r), hdr.v == 0x20080522); }
+}
+
+static pthread_barrier_t pb;
+static void *park(void *a) { (void)a; pthread_barrier_wait(&pb); pthread_barrier_wait(&pb); return NULL; }
+
+static void proc_threads(void)
+{
+    pthread_t t[2];
+    char b[8192];
+    int fd, n, tasks = 0, i;
+    DIR *d;
+    struct dirent *e;
+    char *p;
+    long nthreads_stat = -1;
+    char path[64];
+
+    pthread_barrier_init(&pb, NULL, 3);
+    pthread_create(&t[0], NULL, park, NULL);
+    pthread_create(&t[1], NULL, park, NULL);
+    pthread_barrier_wait(&pb);
+    fd = open("/proc/self/status", O_RDONLY); n = read(fd, b, sizeof(b) - 1); close(fd); b[n > 0 ? n : 0] = 0;
+    p = strstr(b, "Threads:");
+    out("status_threads", "%ld", p ? strtol(p + 8, NULL, 10) : -1);
+    p = strstr(b, "\nTgid:"); out("status_tgid_is_pid", "%d", p && strtol(p + 6, NULL, 10) == getpid());
+    p = strstr(b, "\nPid:"); out("status_pid_is_pid", "%d", p && strtol(p + 5, NULL, 10) == getpid());
+    p = strstr(b, "\nPPid:"); out("status_ppid", "%d", p && strtol(p + 6, NULL, 10) == getppid());
+    p = strstr(b, "\nState:"); out("status_state_letter", "%c", p ? p[8] == ' ' || p[8] == '\t' ? p[9] : p[8] : '-');
+    fd = open("/proc/self/stat", O_RDONLY); n = read(fd, b, sizeof(b) - 1); close(fd); b[n > 0 ? n : 0] = 0;
+    p = strrchr(b, ')');
+    if (p) { char *q = p + 2; for (i = 0; i < 17 && q; i++) { q = strchr(q, ' '); if (q) q++; } if (q) nthreads_stat = strtol(q, NULL, 10); }
+    out("stat_num_threads", "%ld", nthreads_stat);
+    d = opendir("/proc/self/task");
+    if (d) { while ((e = readdir(d))) if (e->d_name[0] != '.') tasks++; closedir(d); }
+    out("task_entries", "%d", tasks);
+    snprintf(path, sizeof(path), "/proc/self/task/%ld/stat", SC(SYS_gettid));
+    out("task_self_stat", "%d", access(path, R_OK) == 0);
+    fd = open("/proc/self/statm", O_RDONLY); n = read(fd, b, sizeof(b) - 1); close(fd); b[n > 0 ? n : 0] = 0;
+    { int f = 0; for (i = 0; i < n; i++) if (b[i] == ' ') f++; out("statm_fields", "%d", f + 1); }
+    pthread_barrier_wait(&pb);
+    pthread_join(t[0], NULL); pthread_join(t[1], NULL);
+    fd = open("/proc/self/status", O_RDONLY); n = read(fd, b, sizeof(b) - 1); close(fd); b[n > 0 ? n : 0] = 0;
+    p = strstr(b, "Threads:");
+    out("status_threads_after_join", "%ld", p ? strtol(p + 8, NULL, 10) : -1);
+}
+
+/* ======================= ioctl on ptys, sockets, files ======================= */
+
+static void ioctl_pty(void)
+{
+    int m, sl, zero = 0, n = -1, v = -1;
+    char path[64], c;
+    struct termios t, t2;
+    struct winsize ws = { 24, 80, 640, 480 }, ws2;
+    long r;
+
+    m = open("/dev/ptmx", O_RDWR | O_NOCTTY);
+    if (m < 0) { out("open_ptmx", "%s", strerror(errno)); return; }
+    r = ioctl(m, TIOCSPTLCK, &zero); out("TIOCSPTLCK", "%s", RS(r));
+    r = ioctl(m, TIOCGPTN, &n); snprintf(path, sizeof(path), "/dev/pts/%d", n); out("TIOCGPTN", "%s n_ok=%d", RS(r), n >= 0);
+    r = ioctl(m, TIOCGPTLCK, &v); out("TIOCGPTLCK", "%s v=%d", RS(r), v);
+    sl = open(path, O_RDWR | O_NOCTTY);
+    out("open_slave", "%d", sl >= 0);
+    r = ioctl(m, TIOCGPTPEER, O_RDWR | O_NOCTTY); out("TIOCGPTPEER", "%s", r >= 0 ? "ok" : RS(r));
+    r = tcgetattr(sl, &t);
+    out("tcgetattr", "%s iflag=%#x oflag=%#x lflag=%#x ocrnl=%d icanon=%d echo=%d isig=%d cs=%#x vintr=%d vmin=%d ispeed=%d ospeed=%d",
+        RS(r), t.c_iflag & (ICRNL | IXON | BRKINT | INPCK), t.c_oflag & (OPOST | ONLCR), t.c_lflag & (ICANON | ECHO | ISIG | IEXTEN | ECHOE),
+        !!(t.c_oflag & OCRNL), !!(t.c_lflag & ICANON), !!(t.c_lflag & ECHO), !!(t.c_lflag & ISIG), t.c_cflag & (CSIZE | PARENB | CREAD),
+        t.c_cc[VINTR], t.c_cc[VMIN], (int)cfgetispeed(&t), (int)cfgetospeed(&t));
+    t2 = t;
+    cfmakeraw(&t2);
+    cfsetispeed(&t2, B9600); cfsetospeed(&t2, B9600);
+    r = tcsetattr(sl, TCSANOW, &t2); out("tcsetattr_raw_b9600", "%s", RS(r));
+    memset(&t, 0, sizeof(t));
+    r = tcgetattr(sl, &t);
+    out("tcgetattr_after", "%s icanon=%d echo=%d opost=%d cs8=%d ispeed=%d ospeed=%d vmin=%d vtime=%d", RS(r), !!(t.c_lflag & ICANON), !!(t.c_lflag & ECHO),
+        !!(t.c_oflag & OPOST), (t.c_cflag & CSIZE) == CS8, (int)(cfgetispeed(&t) == B9600), (int)(cfgetospeed(&t) == B9600), t.c_cc[VMIN], t.c_cc[VTIME]);
+    cfsetispeed(&t2, B115200); cfsetospeed(&t2, B115200);
+    r = tcsetattr(sl, TCSAFLUSH, &t2); tcgetattr(sl, &t);
+    out("baud_115200", "%s ospeed_ok=%d", RS(r), cfgetospeed(&t) == B115200);
+    cfsetispeed(&t2, B38400); cfsetospeed(&t2, B38400);
+    r = tcsetattr(sl, TCSADRAIN, &t2); tcgetattr(sl, &t);
+    out("baud_38400", "%s ospeed_ok=%d", RS(r), cfgetospeed(&t) == B38400);
+    r = SC(SYS_ioctl, sl, TCSETS, (void *)1); out("TCSETS_badptr", "%s", RS(r));
+    r = SC(SYS_ioctl, sl, TCGETS, (void *)1); out("TCGETS_badptr", "%s", RS(r));
+    r = ioctl(sl, TIOCSWINSZ, &ws); out("TIOCSWINSZ", "%s", RS(r));
+    memset(&ws2, 0, sizeof(ws2)); r = ioctl(sl, TIOCGWINSZ, &ws2);
+    out("TIOCGWINSZ", "%s %hux%hu px=%hux%hu", RS(r), ws2.ws_row, ws2.ws_col, ws2.ws_xpixel, ws2.ws_ypixel);
+    memset(&ws2, 0, sizeof(ws2)); r = ioctl(m, TIOCGWINSZ, &ws2);
+    out("TIOCGWINSZ_master", "%s %hux%hu", RS(r), ws2.ws_row, ws2.ws_col);
+    r = ioctl(sl, TIOCGPGRP, &v); out("TIOCGPGRP_not_ctty", "%s", RS(r));
+    r = ioctl(sl, TIOCGSID, &v); out("TIOCGSID_not_ctty", "%s", RS(r));
+    r = ioctl(sl, TIOCSPGRP, &v); out("TIOCSPGRP_not_ctty", "%s", RS(r));
+    r = ioctl(sl, TIOCNOTTY, 0); out("TIOCNOTTY", "%s", RS(r));
+    v = 5; r = ioctl(sl, TIOCSETD, &v); out("TIOCSETD_5", "%s", RS(r));
+    v = -1; r = ioctl(sl, TIOCGETD, &v); out("TIOCGETD", "%s v=%d", RS(r), v);
+    v = 0; r = ioctl(sl, TIOCSETD, &v); out("TIOCSETD_0", "%s", RS(r));
+    /* data through the pair */
+    t2 = t; cfmakeraw(&t2); tcsetattr(sl, TCSANOW, &t2);
+    if (write(m, "hello", 5) < 0) { }
+    usleep(20000);
+    r = ioctl(sl, FIONREAD, &v); out("FIONREAD_slave", "%s v=%d", RS(r), v);
+    r = ioctl(sl, TIOCINQ, &v); out("TIOCINQ_slave", "%s v=%d", RS(r), v);
+    r = ioctl(m, TIOCOUTQ, &v); out("TIOCOUTQ_master", "%s", RS(r));
+    r = ioctl(sl, TIOCOUTQ, &v); out("TIOCOUTQ_slave", "%s v=%d", RS(r), v);
+    r = ioctl(sl, TIOCSTI, "x"); out("TIOCSTI", "%s", RS(r));
+    r = tcflush(sl, TCIFLUSH); out("tcflush_in", "%s", RS(r));
+    r = ioctl(sl, FIONREAD, &v); out("FIONREAD_after_flush", "%s v=%d", RS(r), v);
+    r = ioctl(sl, TCFLSH, 7); out("TCFLSH_bad_arg", "%s", RS(r));
+    r = ioctl(sl, TCXONC, 9); out("TCXONC_bad_arg", "%s", RS(r));
+    r = tcdrain(sl); out("tcdrain", "%s", RS(r));
+    r = tcgetsid(sl); out("tcgetsid_not_ctty", "%s", r > 0 ? "ok" : RS(r));
+    v = 1; r = ioctl(m, TIOCPKT, &v); out("TIOCPKT_on", "%s", RS(r));
+    r = ioctl(sl, TIOCSIG, 2); out("TIOCSIG_on_slave", "%s", RS(r));
+    r = ioctl(m, TIOCSIG, 0); out("TIOCSIG_0", "%s", RS(r));
+    r = ioctl(sl, TIOCMGET, &v); out("TIOCMGET_pty", "%s", RS(r));
+    r = ioctl(sl, TIOCEXCL, 0); out("TIOCEXCL", "%s", RS(r));
+    r = ioctl(sl, TIOCNXCL, 0); out("TIOCNXCL", "%s", RS(r));
+    r = ioctl(sl, TIOCSCTTY, 0); out("TIOCSCTTY_not_leader", "%s", RS(r));
+    r = ioctl(sl, TIOCVHANGUP, 0); out("TIOCVHANGUP_unpriv", "%s", RS(r));
+    r = ioctl(sl, FIONBIO, &(int){1}); out("FIONBIO_on_pty", "%s nonblock=%d", RS(r), !!(fcntl(sl, F_GETFL) & O_NONBLOCK));
+    r = ioctl(sl, FIOCLEX, 0); out("FIOCLEX", "%s cloexec=%d", RS(r), !!(fcntl(sl, F_GETFD) & FD_CLOEXEC));
+    r = ioctl(sl, FIONCLEX, 0); out("FIONCLEX", "%s cloexec=%d", RS(r), !!(fcntl(sl, F_GETFD) & FD_CLOEXEC));
+    r = ioctl(sl, FIOASYNC, &(int){1}); out("FIOASYNC", "%s async=%d", RS(r), !!(fcntl(sl, F_GETFL) & O_ASYNC));
+    r = ioctl(0x7fff, TIOCGWINSZ, &ws2); out("ioctl_badfd", "%s", RS(r));
+    r = ioctl(sl, 0xdeadbeef, &ws2); out("ioctl_unknown_req", "%s", RS(r));
+    r = ioctl(sl, TIOCGWINSZ, NULL); out("TIOCGWINSZ_null", "%s", RS(r));
+    (void)c;
+}
+
+static void ioctl_net(void)
+{
+    int s = socket(AF_INET, SOCK_DGRAM, 0), ls, ur[2];
+    struct ifreq ifr;
+    struct ifconf ifc;
+    char buf[1024];
+    long r;
+    int v = -1, i, found_lo = 0;
+    struct sockaddr_in *sin;
+
+    r = socketpair(AF_UNIX, SOCK_DGRAM, 0, ur); (void)r;
+    memset(&ifr, 0, sizeof(ifr)); strncpy(ifr.ifr_name, "lo", IFNAMSIZ);
+    r = ioctl(s, SIOCGIFINDEX, &ifr); out("SIOCGIFINDEX_lo", "%s idx=%d", RS(r), ifr.ifr_ifindex);
+    memset(&ifr.ifr_name, 0, IFNAMSIZ); ifr.ifr_ifindex = 1;
+    r = ioctl(s, SIOCGIFNAME, &ifr); out("SIOCGIFNAME_1", "%s name=%s", RS(r), ifr.ifr_name);
+    strncpy(ifr.ifr_name, "lo", IFNAMSIZ);
+    r = ioctl(s, SIOCGIFFLAGS, &ifr); out("SIOCGIFFLAGS_lo", "%s up=%d loopback=%d", RS(r), !!(ifr.ifr_flags & IFF_UP), !!(ifr.ifr_flags & IFF_LOOPBACK));
+    r = ioctl(s, SIOCGIFADDR, &ifr); sin = (struct sockaddr_in *)&ifr.ifr_addr;
+    out("SIOCGIFADDR_lo", "%s fam=%d addr=%08x", RS(r), sin->sin_family, ntohl(sin->sin_addr.s_addr));
+    r = ioctl(s, SIOCGIFNETMASK, &ifr); out("SIOCGIFNETMASK_lo", "%s mask=%08x", RS(r), ntohl(sin->sin_addr.s_addr));
+    r = ioctl(s, SIOCGIFMTU, &ifr); out("SIOCGIFMTU_lo", "%s mtu=%d", RS(r), ifr.ifr_mtu);
+    r = ioctl(s, SIOCGIFHWADDR, &ifr); out("SIOCGIFHWADDR_lo", "%s fam=%d", RS(r), ifr.ifr_hwaddr.sa_family);
+    r = ioctl(s, SIOCGIFTXQLEN, &ifr); out("SIOCGIFTXQLEN_lo", "%s", RS(r));
+    r = ioctl(s, SIOCGIFMETRIC, &ifr); out("SIOCGIFMETRIC_lo", "%s", RS(r));
+    r = ioctl(s, SIOCGIFMAP, &ifr); out("SIOCGIFMAP_lo", "%s", RS(r));
+    strncpy(ifr.ifr_name, "nosuchif0", IFNAMSIZ);
+    r = ioctl(s, SIOCGIFFLAGS, &ifr); out("SIOCGIFFLAGS_nosuch", "%s", RS(r));
+    r = ioctl(s, SIOCGIFADDR, (void *)1); out("SIOCGIFADDR_badptr", "%s", RS(r));
+    memset(&ifc, 0, sizeof(ifc)); ifc.ifc_len = sizeof(buf); ifc.ifc_buf = buf; memset(buf, 0, sizeof(buf));
+    r = ioctl(s, SIOCGIFCONF, &ifc);
+    for (i = 0; i + (int)sizeof(struct ifreq) <= ifc.ifc_len; i += sizeof(struct ifreq)) if (!strcmp(((struct ifreq *)(buf + i))->ifr_name, "lo")) found_lo = 1;
+    out("SIOCGIFCONF", "%s len_multiple=%d has_lo=%d", RS(r), ifc.ifc_len % (int)sizeof(struct ifreq) == 0, found_lo);
+    ifc.ifc_len = 0; ifc.ifc_buf = NULL;
+    r = ioctl(s, SIOCGIFCONF, &ifc); out("SIOCGIFCONF_size_query", "%s len>0=%d", RS(r), ifc.ifc_len > 0);
+    ifc.ifc_len = 10; ifc.ifc_buf = buf;
+    r = ioctl(s, SIOCGIFCONF, &ifc); out("SIOCGIFCONF_tiny", "%s len=%d", RS(r), ifc.ifc_len);
+    ifc.ifc_len = 1024; ifc.ifc_buf = (void *)1;
+    r = ioctl(s, SIOCGIFCONF, &ifc); out("SIOCGIFCONF_badbuf", "%s", RS(r));
+    /* ethtool: an ifreq with a pointer to a command struct inside */
+    {
+        struct { unsigned cmd; char driver[32]; char version[32]; char fw[32]; char bus[32]; char erom[32]; char reserved[12]; unsigned n_priv_flags, n_stats, testinfo_len, eedump_len, regdump_len; } di;
+        memset(&di, 0, sizeof(di)); di.cmd = 0x3; /* ETHTOOL_GDRVINFO */
+        memset(&ifr, 0, sizeof(ifr)); strncpy(ifr.ifr_name, "lo", IFNAMSIZ); ifr.ifr_data = (void *)&di;
+        r = ioctl(s, SIOCETHTOOL, &ifr); out("SIOCETHTOOL_GDRVINFO_lo", "%s driver=%s", RS(r), di.driver);
+        ifr.ifr_data = (void *)1; r = ioctl(s, SIOCETHTOOL, &ifr); out("SIOCETHTOOL_badptr", "%s", RS(r));
+    }
+    /* socket counters */
+    ls = socket(AF_INET, SOCK_DGRAM, 0);
+    {
+        struct sockaddr_in a = { .sin_family = AF_INET, .sin_addr.s_addr = htonl(INADDR_LOOPBACK) }; socklen_t al = sizeof(a);
+        int s2 = socket(AF_INET, SOCK_DGRAM, 0);
+        bind(ls, (void *)&a, sizeof(a)); getsockname(ls, (void *)&a, &al);
+        sendto(s2, "abc", 3, 0, (void *)&a, sizeof(a));        /* loopback UDP to our own socket */
+        usleep(20000);
+        r = ioctl(ls, FIONREAD, &v); out("FIONREAD_udp", "%s v=%d", RS(r), v);
+        r = ioctl(ls, SIOCINQ, &v); out("SIOCINQ_udp", "%s v=%d", RS(r), v);
+        { struct timeval tv; r = ioctl(ls, SIOCGSTAMP, &tv); out("SIOCGSTAMP_old", "%s", RS(r)); }
+        { struct timespec ts; r = ioctl(ls, SIOCGSTAMPNS, &ts); out("SIOCGSTAMPNS_old", "%s", RS(r)); }
+        r = ioctl(ls, SIOCOUTQ, &v); out("SIOCOUTQ_udp", "%s v=%d", RS(r), v);
+        r = ioctl(ls, SIOCATMARK, &v); out("SIOCATMARK_udp", "%s", RS(r));
+        close(s2);
+    }
+    r = ioctl(ur[0], FIONREAD, &v); out("FIONREAD_unix_dgram_empty", "%s v=%d", RS(r), v);
+    if (write(ur[1], "hello", 5) < 0) { }
+    r = ioctl(ur[0], FIONREAD, &v); out("FIONREAD_unix_dgram", "%s v=%d", RS(r), v);
+    r = ioctl(ur[0], SIOCOUTQ, &v); out("SIOCOUTQ_unix", "%s", RS(r));
+    r = ioctl(ur[0], SIOCATMARK, &v); out("SIOCATMARK_unix", "%s", RS(r));
+    r = ioctl(ur[0], SIOCGPGRP, &v); out("SIOCGPGRP", "%s v=%d", RS(r), v);
+    v = getpid(); r = ioctl(ur[0], SIOCSPGRP, &v); out("SIOCSPGRP_self", "%s", RS(r));
+    v = -1; r = ioctl(ur[0], SIOCGPGRP, &v); out("SIOCGPGRP_after", "%s same=%d", RS(r), v == getpid());
+    r = ioctl(s, SIOCGMIIPHY, &ifr); out("SIOCGMIIPHY", "%s", RS(r));
+    r = ioctl(s, 0x89ff, &ifr); out("SIOC_private_unknown", "%s", RS(r));
+}
+
+static void ioctl_file(void)
+{
+    int fd, dfd, v = -1;
+    char tmpl[] = "iof.XXXXXX";
+    long r;
+    unsigned long fl = 0;
+    int ifl = 0;
+    struct { unsigned long long start, length, flags; unsigned mapped, count, reserved; struct { unsigned long long logical, physical, length, r1, r2; unsigned flags, r3[3]; } ext[2]; } fm;
+    struct fsxattr { unsigned xflags, extsize, nextents, projid, cowextsize; char pad[8]; } xa;
+
+    fd = mkstemp(tmpl);
+    dfd = open(".", O_RDONLY | O_DIRECTORY);
+    if (write(fd, "0123456789", 10) < 0) { }
+    r = ioctl(fd, FIGETBSZ, &v); out("FIGETBSZ", "%s v>0=%d", RS(r), v > 0);
+    r = ioctl(fd, FIONREAD, &v); out("FIONREAD_regfile_at_eof", "%s v=%d", RS(r), v);
+    lseek(fd, 2, SEEK_SET);
+    r = ioctl(fd, FIONREAD, &v); out("FIONREAD_regfile_off2", "%s v=%d", RS(r), v);
+    r = ioctl(fd, FS_IOC_GETFLAGS, &fl); out("FS_IOC_GETFLAGS", "%s", RS(r));
+    r = ioctl(fd, FS_IOC_GETFLAGS, &ifl); out("FS_IOC_GETFLAGS_int", "%s v=%d", RS(r), ifl);
+    ifl |= FS_NOATIME_FL; r = ioctl(fd, FS_IOC_SETFLAGS, &ifl); out("FS_IOC_SETFLAGS_noatime", "%s", RS(r));
+    r = ioctl(fd, FS_IOC_GETVERSION, &v); out("FS_IOC_GETVERSION", "%s", RS(r));
+    memset(&xa, 0, sizeof(xa)); r = ioctl(fd, FS_IOC_FSGETXATTR, &xa); out("FS_IOC_FSGETXATTR", "%s", RS(r));
+    memset(&fm, 0, sizeof(fm)); fm.length = ~0ULL; fm.count = 2;
+    r = ioctl(fd, FS_IOC_FIEMAP, &fm); out("FS_IOC_FIEMAP", "%s mapped<=2=%d", RS(r), fm.mapped <= 2);
+    fm.count = 0; r = ioctl(fd, FS_IOC_FIEMAP, &fm); out("FS_IOC_FIEMAP_count0", "%s", RS(r));
+    fm.count = 1000000; r = ioctl(fd, FS_IOC_FIEMAP, &fm); out("FS_IOC_FIEMAP_count_huge", "%s", RS(r));
+    r = ioctl(fd, FS_IOC_FIEMAP, (void *)1); out("FS_IOC_FIEMAP_badptr", "%s", RS(r));
+    r = ioctl(fd, FICLONE, 9999); out("FICLONE_badfd", "%s", RS(r));
+    r = ioctl(fd, FICLONE, fd); out("FICLONE_self", "%s", RS(r));
+    { struct file_clone_range fcr = { fd, 0, 10, 0 }; r = ioctl(fd, FICLONERANGE, &fcr); out("FICLONERANGE_self", "%s", RS(r)); }
+    { struct file_dedupe_range fdr; memset(&fdr, 0, sizeof(fdr)); r = ioctl(fd, FIDEDUPERANGE, &fdr); out("FIDEDUPERANGE_empty", "%s", RS(r)); }
+    r = ioctl(dfd, FIONREAD, &v); out("FIONREAD_dir", "%s", RS(r));
+    r = ioctl(fd, FIOCLEX); out("FIOCLEX_file", "%s", RS(r));
+    r = ioctl(fd, FIOQSIZE, &v); out("FIOQSIZE", "%s", RS(r));
+    { long long qs = -1; r = ioctl(fd, FIOQSIZE, &qs); out("FIOQSIZE_ll", "%s size=%lld", RS(r), qs); }
+    r = ioctl(fd, FIBMAP, &v); out("FIBMAP_unpriv", "%s", RS(r));
+    r = ioctl(fd, FIFREEZE, 0); out("FIFREEZE_unpriv", "%s", RS(r));
+    r = ioctl(fd, FITRIM, &v); out("FITRIM_unpriv", "%s", RS(r));
+    r = ioctl(fd, FS_IOC_GETFSLABEL, tmpl); out("FS_IOC_GETFSLABEL", "%s", RS(r));
+    close(fd); unlink(tmpl);
+}
+
+/* ======================= netlink ======================= */
+
+static int nl_dump(int fd, int type, void (*cb)(struct nlmsghdr *, void *), void *ud)
+{
+    struct { struct nlmsghdr h; struct rtgenmsg g; } req;
+    char buf[16384];
+    int done = 0, count = 0;
+    long n;
+
+    memset(&req, 0, sizeof(req));
+    req.h.nlmsg_len = sizeof(req); req.h.nlmsg_type = type;
+    req.h.nlmsg_flags = NLM_F_REQUEST | NLM_F_DUMP; req.h.nlmsg_seq = 1;
+    req.g.rtgen_family = AF_UNSPEC;
+    if (send(fd, &req, sizeof(req), 0) != (long)sizeof(req)) return -1;
+    while (!done && (n = recv(fd, buf, sizeof(buf), 0)) > 0) {
+        struct nlmsghdr *h = (struct nlmsghdr *)buf;
+        for (; NLMSG_OK(h, (unsigned)n); h = NLMSG_NEXT(h, n)) {
+            if (h->nlmsg_type == NLMSG_DONE) { done = 1; break; }
+            if (h->nlmsg_type == NLMSG_ERROR) { done = 1; count = -1000 - -((struct nlmsgerr *)NLMSG_DATA(h))->error; break; }
+            cb(h, ud);
+            count++;
+        }
+    }
+    return count;
+}
+
+struct nl_acc { char names[512]; int lo_mtu, lo_idx, lo_flags_up, lo_has_addr, n; unsigned lo_local; };
+static void cb_link(struct nlmsghdr *h, void *ud)
+{
+    struct nl_acc *a = ud;
+    struct ifinfomsg *ifi = NLMSG_DATA(h);
+    struct rtattr *rta = IFLA_RTA(ifi);
+    int len = IFLA_PAYLOAD(h);
+    char name[IFNAMSIZ + 1] = "";
+    int mtu = -1;
+
+    for (; RTA_OK(rta, len); rta = RTA_NEXT(rta, len)) {
+        if (rta->rta_type == IFLA_IFNAME) snprintf(name, sizeof(name), "%s", (char *)RTA_DATA(rta));
+        if (rta->rta_type == IFLA_MTU) memcpy(&mtu, RTA_DATA(rta), 4);
+    }
+    a->n++;
+    if (!strcmp(name, "lo")) { a->lo_mtu = mtu; a->lo_idx = ifi->ifi_index; a->lo_flags_up = !!(ifi->ifi_flags & IFF_UP); }
+}
+static void cb_addr(struct nlmsghdr *h, void *ud)
+{
+    struct nl_acc *a = ud;
+    struct ifaddrmsg *ifa = NLMSG_DATA(h);
+    struct rtattr *rta = IFA_RTA(ifa);
+    int len = IFA_PAYLOAD(h);
+
+    a->n++;
+    for (; RTA_OK(rta, len); rta = RTA_NEXT(rta, len)) {
+        if (rta->rta_type == IFA_LOCAL && ifa->ifa_family == AF_INET && RTA_PAYLOAD(rta) == 4) {
+            unsigned l; memcpy(&l, RTA_DATA(rta), 4); l = ntohl(l);
+            if (l == 0x7f000001) { a->lo_has_addr = 1; a->lo_local = ifa->ifa_prefixlen; }
+        }
+    }
+}
+
+static void netlink_route(void)
+{
+    int fd = socket(AF_NETLINK, SOCK_RAW | SOCK_CLOEXEC, NETLINK_ROUTE);
+    struct nl_acc a;
+    struct sockaddr_nl sa = { .nl_family = AF_NETLINK };
+    socklen_t l = sizeof(sa);
+    struct ifaddrs *ifa, *p;
+    int n_inet = 0, lo_ok = 0;
+    long r;
+    int v = 1;
+
+    out("socket", "%s", fd >= 0 ? "ok" : strerror(errno));
+    r = bind(fd, (void *)&sa, sizeof(sa)); out("bind", "%s", RS(r));
+    memset(&sa, 0, sizeof(sa)); r = getsockname(fd, (void *)&sa, &l);
+    out("getsockname", "%s len=%u fam=%d pid=%s", RS(r), l, sa.nl_family, sa.nl_pid == (unsigned)getpid() ? "pid" : (sa.nl_pid ? "other" : "0"));
+    memset(&a, 0, sizeof(a));
+    r = nl_dump(fd, RTM_GETLINK, cb_link, &a);
+    out("RTM_GETLINK", "%ld links>0=%d lo_idx=%d lo_mtu=%d lo_up=%d", r, a.n > 0, a.lo_idx, a.lo_mtu, a.lo_flags_up);
+    memset(&a, 0, sizeof(a));
+    r = nl_dump(fd, RTM_GETADDR, cb_addr, &a);
+    out("RTM_GETADDR", "%ld addrs>0=%d lo_127.0.0.1=%d prefix=%u", r, a.n > 0, a.lo_has_addr, a.lo_local);
+    memset(&a, 0, sizeof(a));
+    r = nl_dump(fd, RTM_GETROUTE, cb_addr, &a);
+    out("RTM_GETROUTE", "%ld routes>=0=%d", r, r >= 0);
+    r = nl_dump(fd, 0x7777, cb_addr, &a);
+    out("bad_type", "%ld (1000+errno)", r);
+    r = setsockopt(fd, SOL_NETLINK, NETLINK_PKTINFO, &v, sizeof(v)); out("NETLINK_PKTINFO", "%s", RS(r));
+    r = setsockopt(fd, SOL_NETLINK, NETLINK_ADD_MEMBERSHIP, &(int){RTNLGRP_LINK}, sizeof(int)); out("ADD_MEMBERSHIP", "%s", RS(r));
+    r = setsockopt(fd, SOL_NETLINK, 0x7fff, &v, sizeof(v)); out("bad_optname", "%s", RS(r));
+    { int mem = 0; socklen_t ml = sizeof(mem); r = getsockopt(fd, SOL_NETLINK, NETLINK_LIST_MEMBERSHIPS, &mem, &ml); out("LIST_MEMBERSHIPS", "%s len=%u", RS(r), ml); }
+    {
+        char junk[8] = { 1, 2, 3 };
+        r = send(fd, junk, sizeof(junk), 0); out("send_short_garbage", "%s", RS(r));
+        r = send(fd, NULL, 0, 0); out("send_empty", "%s", RS(r));
+    }
+    r = getifaddrs(&ifa);
+    if (r == 0) { for (p = ifa; p; p = p->ifa_next) { if (p->ifa_addr && p->ifa_addr->sa_family == AF_INET) n_inet++;
+        if (!strcmp(p->ifa_name, "lo") && p->ifa_addr && p->ifa_addr->sa_family == AF_INET && ((struct sockaddr_in *)p->ifa_addr)->sin_addr.s_addr == htonl(INADDR_LOOPBACK)) lo_ok = 1; }
+        freeifaddrs(ifa); }
+    out("getifaddrs", "%s inet>0=%d lo=%d", RS(r), n_inet > 0, lo_ok);
+    out("if_nametoindex_lo", "%u", if_nametoindex("lo"));
+    {
+        char nm[IFNAMSIZ]; out("if_indextoname_1", "%s", if_indextoname(1, nm) ? nm : "null");
+    }
+    close(fd);
+    fd = socket(AF_NETLINK, SOCK_RAW, 99); out("socket_proto99", "%s", fd >= 0 ? "ok" : strerrorname_np(errno));
+    fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_KOBJECT_UEVENT); out("socket_uevent", "%s", fd >= 0 ? "ok" : strerrorname_np(errno));
+    fd = socket(AF_NETLINK, SOCK_DGRAM, NETLINK_ROUTE); out("socket_dgram_route", "%s", fd >= 0 ? "ok" : strerrorname_np(errno));
+    fd = socket(AF_NETLINK, SOCK_STREAM, NETLINK_ROUTE); out("socket_stream_route", "%s", fd >= 0 ? "ok" : strerrorname_np(errno));
+    fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_GENERIC); out("socket_generic", "%s", fd >= 0 ? "ok" : strerrorname_np(errno));
+    fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_AUDIT); out("socket_audit", "%s", fd >= 0 ? "ok" : strerrorname_np(errno));
+    fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_NETFILTER); out("socket_netfilter", "%s", fd >= 0 ? "ok" : strerrorname_np(errno));
+    fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_SOCK_DIAG); out("socket_sock_diag", "%s", fd >= 0 ? "ok" : strerrorname_np(errno));
+}
+
 int main(int argc, char **argv)
 {
     static const struct { const char *n; void (*f)(void); } tests[] = {
@@ -1377,6 +1951,8 @@ int main(int argc, char **argv)
         { "st_select", st_select }, { "st_poll", st_poll }, { "st_epoll", st_epoll }, { "st_msg", st_msg },
         { "st_iov", st_iov }, { "st_misc_ptrs", st_misc_ptrs }, { "st_stat", st_stat },
         { "st_sockopt", st_sockopt }, { "st_pipes_timers", st_pipes_timers },
+        { "vm_semantics", vm_semantics }, { "proc_files", proc_files }, { "proc_threads", proc_threads },
+        { "netlink_route", netlink_route }, { "ioctl_pty", ioctl_pty }, { "ioctl_net", ioctl_net }, { "ioctl_file", ioctl_file },
     };
     unsigned i;
     int j, want;

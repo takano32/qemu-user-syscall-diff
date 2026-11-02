@@ -34,6 +34,7 @@ master_for() {
   echo "distro: $(qemu-aarch64 --version | head -1)"
   echo "master: $($QM/build-null/qemu-aarch64 --version | head -1)（~/GitHub/qemu の fa36fde7ace、upstream master 3a202dab30 に修正2本）"
   for src in repro/*.c; do
+      case $src in *nolibc*) continue;; esac
       name=$(basename "$src" .c)
       echo
       echo "## $name"
