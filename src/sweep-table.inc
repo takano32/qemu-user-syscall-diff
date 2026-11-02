@@ -287,9 +287,6 @@
 #ifdef __NR_newfstatat
   { "newfstatat", __NR_newfstatat, "FSPI" },
 #endif
-#ifdef __NR_nfsservctl
-  { "nfsservctl", __NR_nfsservctl, "IIIIII" },
-#endif
 #ifdef __NR_open_by_handle_at
   { "open_by_handle_at", __NR_open_by_handle_at, "FPI" },
 #endif

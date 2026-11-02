@@ -25,6 +25,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/mman.h>
+#include <sys/epoll.h>
+#include <sys/eventfd.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
@@ -88,6 +90,9 @@ static long raw(long n, long a0, long a1, long a2, long a3, long a4, long a5)
 struct Ent { const char *name; long nr; const char *kinds; };
 static const struct Ent tab[] = {
 #include "sweep-table.inc"
+/* names that only the 32-bit and x86_64 tables have; each is guarded by
+ * #ifdef __NR_..., so the aarch64 binary does not get any of them */
+#include "sweep-table-extra.inc"
 };
 #define NTAB ((int)(sizeof(tab) / sizeof(tab[0])))
 
@@ -99,12 +104,24 @@ static unsigned char scratch_ref[SCRATCH];
 static const char devnull_path[] = "/dev/null";   /* read-only: a write into it must fault */
 static const char dot_path[] = ".";
 static int fd_rw, fd_ro, fd_wo, fd_sock, fd_dir, fd_closed;
+#ifdef ROUND2
+static int fd_reg, fd_pipe_r, fd_pipe_w, fd_epoll, fd_event;
+static char reg_path[] = "reg";
+static char link_path[] = "link";
+static char procexe_path[] = "/proc/self/exe";
+#endif
 
 struct V { const char *name; unsigned long v; };
 
+#ifdef ROUND2
+#define NFULL 9
+#else
+#define NFULL 7
+#endif
+
 static struct V vP_full[4], vP_red[3];
 static struct V vS_full[6], vS_red[4];
-static struct V vF_full[7], vF_red[4];
+static struct V vF_full[9], vF_red[4];
 static struct V vL_full[6], vL_red[3];
 static struct V vI_full[4], vI_red[3];
 
@@ -129,12 +146,35 @@ static void open_fds(void)
     }
     fd_sock = sv[0];
     fd_peer = sv[1];
+#ifdef ROUND2
+    {
+        int pp[2], w;
+
+        /* a regular file with known content, rewritten for every call */
+        fd_reg = open("reg", O_RDWR | O_CREAT | O_TRUNC, 0600);
+        w = (int)write(fd_reg, "0123456789abcdef", 16);
+        (void)w;
+        lseek(fd_reg, 0, SEEK_SET);
+        if (pipe2(pp, O_NONBLOCK) != 0) {
+            perror("pipe2");
+            exit(2);
+        }
+        fd_pipe_r = pp[0];
+        fd_pipe_w = pp[1];
+        fd_epoll = epoll_create1(0);
+        fd_event = eventfd(0, EFD_NONBLOCK);
+    }
+#endif
 }
 
 static void close_fds(void)
 {
     close(fd_rw); close(fd_ro); close(fd_wo); close(fd_dir);
     close(fd_sock); close(fd_peer);
+#ifdef ROUND2
+    close(fd_reg); close(fd_pipe_r); close(fd_pipe_w); close(fd_epoll);
+    close(fd_event);
+#endif
 }
 
 static void setup(const char *wd)
@@ -165,6 +205,12 @@ static void setup(const char *wd)
     memset(scratch + 64, 0xAA, SCRATCH - 64);
     memcpy(scratch_ref, scratch, SCRATCH);
 
+#ifdef ROUND2
+    if (symlink("reg", "link") != 0 && errno != EEXIST) {
+        perror("symlink");
+        exit(2);
+    }
+#endif
     open_fds();
     (void)sv;
     /* opened and closed last so that no later open() reuses the number */
@@ -188,6 +234,21 @@ static void setup(const char *wd)
     SET(vF_full, 6, "NEG1", -1L);
     SET(vF_red, 0, "NULL_RW", fd_rw); SET(vF_red, 1, "SOCK", fd_sock);
     SET(vF_red, 2, "CLOSED", fd_closed); SET(vF_red, 3, "NEG1", -1L);
+#ifdef ROUND2
+    /* round 2: other kinds of descriptor and real paths */
+    SET(vF_full, 0, "REG", fd_reg); SET(vF_full, 1, "PIPE_R", fd_pipe_r);
+    SET(vF_full, 2, "PIPE_W", fd_pipe_w); SET(vF_full, 3, "SOCK", fd_sock);
+    SET(vF_full, 4, "DIR", fd_dir); SET(vF_full, 5, "CLOSED", fd_closed);
+    SET(vF_full, 6, "NEG1", -1L); SET(vF_full, 7, "EPOLL", fd_epoll);
+    SET(vF_full, 8, "EVENT", fd_event);
+    SET(vF_red, 0, "REG", fd_reg); SET(vF_red, 1, "PIPE_R", fd_pipe_r);
+    SET(vF_red, 2, "EPOLL", fd_epoll); SET(vF_red, 3, "EVENT", fd_event);
+    SET(vS_full, 0, "NULL", 0); SET(vS_full, 1, "OK", scratch);
+    SET(vS_full, 2, "REGPATH", reg_path); SET(vS_full, 3, "LINKPATH", link_path);
+    SET(vS_full, 4, "PROCEXE", procexe_path); SET(vS_full, 5, "DOT", dot_path);
+    SET(vS_red, 0, "OK", scratch); SET(vS_red, 1, "REGPATH", reg_path);
+    SET(vS_red, 2, "LINKPATH", link_path); SET(vS_red, 3, "PROCEXE", procexe_path);
+#endif
 
     SET(vL_full, 0, "0", 0); SET(vL_full, 1, "1", 1); SET(vL_full, 2, "8", 8);
     SET(vL_full, 3, "4096", 4096); SET(vL_full, 4, "BIG7fffffff", 0x7fffffffUL);
@@ -205,7 +266,7 @@ static void sets(char kind, int reduced, const struct V **v, int *n)
     switch (kind) {
     case 'P': *v = reduced ? vP_red : vP_full; *n = reduced ? 3 : 4; break;
     case 'S': *v = reduced ? vS_red : vS_full; *n = reduced ? 4 : 6; break;
-    case 'F': *v = reduced ? vF_red : vF_full; *n = reduced ? 4 : 7; break;
+    case 'F': *v = reduced ? vF_red : vF_full; *n = reduced ? 4 : NFULL; break;
     case 'L': *v = reduced ? vL_red : vL_full; *n = reduced ? 3 : 6; break;
     default:  *v = reduced ? vI_red : vI_full; *n = reduced ? 3 : 4; break;
     }

@@ -8,6 +8,10 @@
  *   sched_getattr(pid, attr, usize, 0) kernel/sched/syscalls.c: usize > PAGE_SIZE
  *                                     is EINVAL.  qemu clamps usize to
  *                                     sizeof(struct sched_attr) and succeeds.
+ *   fstatfs64(fd, sz, buf)            (32-bit ABIs) fs/statfs.c: sz must equal
+ *                                     sizeof(struct statfs64), else EINVAL.  qemu
+ *                                     ignores sz.  The legacy signalfd() on those
+ *                                     ABIs has the sizemask problem too.
  *   setsockopt(.., optlen = -1)       net/socket.c: do_sock_setsockopt() takes an
  *                                     int optlen and returns EINVAL when it is
  *                                     negative.  qemu holds optlen as an unsigned
@@ -42,5 +46,18 @@ int main(void)
          SYS_setsockopt, sv[0], SOL_SOCKET, SO_REUSEADDR, &one, 4);
     CALL("setsockopt(SO_REUSEADDR, &one, optlen=-1)", -1, EINVAL,
          SYS_setsockopt, sv[0], SOL_SOCKET, SO_REUSEADDR, &one, -1);
+#ifdef SYS_fstatfs64
+    {
+        char sb[256];
+        int fd = open("/dev/null", O_RDONLY);
+
+        CALL("fstatfs64(fd, sz=0, buf)", -1, EINVAL, SYS_fstatfs64, fd, 0, sb);
+        CALL("fstatfs64(fd, sz=1, buf)", -1, EINVAL, SYS_fstatfs64, fd, 1, sb);
+        CALL("fstatfs64(fd, sz=1000, buf)", -1, EINVAL, SYS_fstatfs64, fd, 1000, sb);
+    }
+#endif
+#ifdef SYS_signalfd
+    CALL("signalfd(-1, &mask, sizemask=0)", -1, EINVAL, SYS_signalfd, -1, &mask, 0);
+#endif
     return g_fail;
 }

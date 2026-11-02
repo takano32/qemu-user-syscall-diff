@@ -35,11 +35,11 @@ unimpl（extra 11.1.50 と distro で共通）: cachestat, file_getattr, futex_r
 
 ### N1 clock_getres が書き込めない res ポインタを無視する
 
-`clock_getres(clk, (void *)1)` は native EFAULT、qemu 0（NULL は両方 0）。カーネルは `kernel/time/posix-timers.c` で `if (!error && tp && put_timespec64(..)) error = -EFAULT`。qemu は `TARGET_NR_clock_getres` で `host_to_target_timespec()` の戻りを捨てる（隣の `clock_gettime` は見る）。master も同じ。既報は検索で見つからなかった。再現: `repro/clock-getres-efault.c`。
+`clock_getres(clk, (void *)1)` は native EFAULT、qemu 0（NULL は両方 0）。カーネルは `kernel/time/posix-timers.c` で `if (!error && tp && put_timespec64(..)) error = -EFAULT`。qemu は `TARGET_NR_clock_getres` で `host_to_target_timespec()` の戻りを捨てる（隣の `clock_gettime` は見る）。master も同じ。既報は検索で見つからなかった。32bit ABI の `clock_getres_time64` も同じ（arm で確認）。再現: `repro/clock-getres-efault.c`。
 
 ### N2 newfstatat/fstatat64 が NULL の path を EFAULT にする
 
-`newfstatat(fd, NULL, &st, AT_EMPTY_PATH)` は native 0（Linux 6.11 以降。`fs/stat.c` の `vfs_fstatat()` が `filename_maybe_null` を使う）、qemu EFAULT。既報あり: [2025-12 のパッチ「allow null `pathname` for statx()/fstatat()」](<https://patchew.org/QEMU/20251229121416.2209295-1-jean.christian.cirstea@gmail.com>)（`82ae60c8b5c`、stable にも backport）は題に fstatat とあるが、差分は `TARGET_NR_statx` の case だけで、`newfstatat`/`fstatat64` の case は `lock_user_string()` のまま（ローカルの `git show` と master のソースで確かめた）。つまり、既報の修正の「fstatat の半分」が抜けている。再現: `repro/newfstatat-null-path.c`（statx は PASS、newfstatat だけ FAIL）。
+`newfstatat(fd, NULL, &st, AT_EMPTY_PATH)` は native 0（Linux 6.11 以降。`fs/stat.c` の `vfs_fstatat()` が `filename_maybe_null` を使う）、qemu EFAULT。既報あり: [2025-12 のパッチ「allow null `pathname` for statx()/fstatat()」](<https://patchew.org/QEMU/20251229121416.2209295-1-jean.christian.cirstea@gmail.com>)（`82ae60c8b5c`、stable にも backport）は題に fstatat とあるが、差分は `TARGET_NR_statx` の case だけで、`newfstatat`/`fstatat64` の case は `lock_user_string()` のまま（ローカルの `git show` と master のソースで確かめた）。つまり、既報の修正の「fstatat の半分」が抜けている。32bit の arm では `fstatat64` が同じ case に入っていて、同じく EFAULT（arm の native は成功）。再現: `repro/newfstatat-null-path.c`（statx は PASS、newfstatat/fstatat64 だけ FAIL）。
 
 ### N3 ゲストが決める長さで alloca() して qemu が落ちる
 
@@ -52,6 +52,7 @@ unimpl（extra 11.1.50 と distro で共通）: cachestat, file_getattr, futex_r
 - `signalfd4(-1, &mask, sizemask = 0 or 1, 0)`: native EINVAL、qemu は fd を返す。`do_signalfd4()` は第3引数を見ない（カーネルは `sizemask != sizeof(sigset_t)` で EINVAL）。
 - `sched_getattr(0, attr, usize > 4096, 0)`: native EINVAL、qemu 0。qemu は `usize` を `sizeof(struct sched_attr)` に丸める（カーネルは `usize > PAGE_SIZE` で EINVAL）。
 - `setsockopt(.., SO_REUSEADDR, &one, optlen = -1)`: native EINVAL、qemu 0。カーネルの optlen は int で負は EINVAL。qemu は符号なしの `socklen_t` で受け、host には `sizeof(int)` を渡す。
+- `fstatfs64(fd, sz, buf)` と `statfs64`（32bit ABI）: sz が `sizeof(struct statfs64)` でないと native EINVAL（`fs/statfs.c`）、qemu は sz を見ずに成功する（`convert_statfs64` に直行）。レガシーの `signalfd` も sizemask を見ない。
 
 既報は検索で見つからなかった（signalfd4 は 2020 年に flags の検査を落とすパッチがあったが別件）。再現: `repro/size-arg-not-validated.c`。
 
@@ -62,6 +63,20 @@ unimpl（extra 11.1.50 と distro で共通）: cachestat, file_getattr, futex_r
 ### N6 sigaltstack が「変更なし」の zero を ENOMEM にする
 
 altstack が無いスレッドで `sigaltstack(&{0, 0, 0}, NULL)`: native 0（`kernel/signal.c` の `do_sigaltstack()` は、新旧が同じなら `ss_size < MINSIGSTKSZ` の検査の前に 0 で返る）、qemu ENOMEM（`target_restore_altstack()` が先にサイズを検査）。影響は小さい。再現: `repro/sigaltstack-zero.c`。
+
+### N7 nice が syscall でなく host の libc の nice() を呼ぶ（32bit ABI）
+
+nice syscall を持つ ABI（32bit arm など。aarch64 と x86_64 には無い）で、`nice(1)` は native 0（`kernel/sched/syscalls.c` の `SYSCALL_DEFINE1(nice)` は成功で 0 を返す）、qemu は新しい nice 値（このハーネスでは 19）を返す。`nice(0x7fffffff)` は native 0（増分を [-40,40] に丸める）、qemu EPERM。`TARGET_NR_nice` が `nice(arg1)`（libc）を呼ぶため。master も同じ。既報は検索で見つからなかった（man-pages が、raw syscall は 0 を返し libc のラッパーが getpriority で値を読むと書いている）。再現: `repro/nice-return-value.c`（arm の native は PASS、qemu-arm は FAIL。aarch64 と x86_64 では SKIP）。
+
+## 別アーキの guest（第二周）
+
+同じ probe を `qemu-arm`（32bit、10.2.1）と `qemu-x86_64`（10.2.1）で走らせた。
+
+- **arm**: この箱のカーネルは 32bit のユーザー空間も走らせる（互換実行）ので、native の arm と直接比べられる。25291 件。aarch64 で見つけた原因がそのまま全部出た（N1、N3〜N6。N2 は arm では `fstatat64` が受け持つので、32bit 専用の名前を足した追加表で確認）。arm にしかない 57 個の名前（`fstatat64`、`*_time64`、`fstatfs64`、`nice`、`signalfd` など）を別表で 7799 件走らせ、N1/N2/N4 の仲間（`clock_getres_time64`、`fstatat64`、`statfs64`/`fstatfs64`、`signalfd`）と N7 が出た。
+- **x86_64**: native が無いので、比べる相手を工夫した。aarch64 の native と、aarch64 の qemu（両ビルド）が一致した 15641 行を「カーネルの答え」の基準にして、qemu-x86_64 がそれと違う行だけを見た。つまり「aarch64 の qemu は正しいのに x86_64 の qemu はずれる」行を探した。584 行が違ったが、新しい原因は無かった（既知の別枠、pid の違い、qemu 10.2.1 だけの未実装 preadv2/pwritev2/epoll_pwait2、`getsockopt`/`setsockopt` の errno の順）。aarch64 の qemu が既にずれていた約 10700 行は、この方法では x86_64 だけの差を切り分けられない。x86_64 にしかない名前（`open`、`stat`、`poll` など）は、arm の native と、BIG の入る件を除いて比べ、新しい原因は無かった。
+- 原因の再現プログラムは、arm（native と qemu-arm）と x86_64（qemu のみ）でも走らせた（`results/REPRO.md`）。N1〜N7 が arm と x86_64 でも FAIL し、native の arm では PASS する（x86_64 は基準がカーネルのソースと aarch64 の native）。
+
+arm の注意: native の arm は aarch64 カーネルの互換実行で、本物の 32bit カーネルとは size_t の桁あふれなどが違う。`msync(0, 0xffffffff, ..)` は互換実行が ENOMEM、qemu は 0 を返すが、32bit カーネルなら桁あふれで 0 になるので qemu のほうが本物に近い。この種の差は原因にしていない。
 
 ## 原因ではないもの
 
@@ -75,7 +90,7 @@ altstack が無いスレッドで `sigaltstack(&{0, 0, 0}, NULL)`: native 0（`k
 - mmap 系（mmap、mprotect、munmap、mremap、brk、madvise、mlock）、kill 系、ファイルを変える系など 151 個は試していない。
 - order の 4858 行は1つの束にしてある。errno のペアの一覧は見たが、その中に別の原因が混じっている可能性はある。
 - qemu は distro 10.2.1 と、master `3a202dab30` に修正2本のビルドだけ。master の先頭（2026-11-01）のビルドは走らせていない。
-- 別アーキの guest は次の節。
+- i386、riscv64 など他の guest。arm の native は互換実行で、32bit カーネルそのものではない。x86_64 には native の基準が無い。
 
 ## 最初の 10 個の syscall（`probe.c`、第一周の前）
 

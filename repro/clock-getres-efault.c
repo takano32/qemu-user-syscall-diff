@@ -52,5 +52,21 @@ int main(void)
     check("clock_getres(REALTIME, NULL)", NULL, 0, 0);
     check("clock_getres(REALTIME, (void *)1)", (void *)1, -1, EFAULT);
     check("clock_getres(REALTIME, PROT_NONE page)", prot_none, -1, EFAULT);
+#ifdef SYS_clock_getres_time64
+    /* the 32-bit ABIs' time64 variant has the same check in the kernel and
+     * the same missing check in qemu */
+    {
+        long r;
+
+        errno = 0;
+        r = syscall(SYS_clock_getres_time64, CLOCK_REALTIME, (void *)1);
+        if (r == -1 && errno == EFAULT) {
+            puts("PASS: clock_getres_time64(REALTIME, (void *)1)  = -1 Bad address");
+        } else {
+            printf("FAIL: clock_getres_time64(REALTIME, (void *)1)  = %ld (kernel: -1 Bad address)\n", r);
+            fail = 1;
+        }
+    }
+#endif
     return fail;
 }

@@ -12,6 +12,13 @@
  */
 #include "common.h"
 
+/* 32-bit ABIs (arm, i386) have fstatat64 instead of newfstatat */
+#ifdef SYS_newfstatat
+#define NSTAT SYS_newfstatat
+#else
+#define NSTAT SYS_fstatat64
+#endif
+
 int main(void)
 {
     struct stat st;
@@ -19,12 +26,12 @@ int main(void)
     int fd = open("/dev/null", O_RDONLY);
 
     CALL("newfstatat(fd, \"\", &st, AT_EMPTY_PATH)", 0, 0,
-         SYS_newfstatat, fd, "", &st, AT_EMPTY_PATH);
+         NSTAT, fd, "", &st, AT_EMPTY_PATH);
     CALL("statx(fd, NULL, AT_EMPTY_PATH, ..)", 0, 0,
          SYS_statx, fd, NULL, AT_EMPTY_PATH, 0x7ff, stx);
     CALL("newfstatat(fd, NULL, &st, AT_EMPTY_PATH)", 0, 0,
-         SYS_newfstatat, fd, NULL, &st, AT_EMPTY_PATH);
+         NSTAT, fd, NULL, &st, AT_EMPTY_PATH);
     CALL("newfstatat(fd, NULL, &st, 0)", -1, EFAULT,
-         SYS_newfstatat, fd, NULL, &st, 0);
+         NSTAT, fd, NULL, &st, 0);
     return g_fail;
 }
