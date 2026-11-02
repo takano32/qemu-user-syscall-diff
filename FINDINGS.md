@@ -72,9 +72,9 @@ nice syscall を持つ ABI（32bit arm など。aarch64 と x86_64 には無い�
 
 同じ probe を `qemu-arm`（32bit、10.2.1）と `qemu-x86_64`（10.2.1）で走らせた。
 
-- **arm**: この箱のカーネルは 32bit のユーザー空間も走らせる（互換実行）ので、native の arm と直接比べられる。25291 件。aarch64 で見つけた原因がそのまま全部出た（N1、N3〜N6。N2 は arm では `fstatat64` が受け持つので、32bit 専用の名前を足した追加表で確認）。arm にしかない 57 個の名前（`fstatat64`、`*_time64`、`fstatfs64`、`nice`、`signalfd` など）を別表で 7799 件走らせ、N1/N2/N4 の仲間（`clock_getres_time64`、`fstatat64`、`statfs64`/`fstatfs64`、`signalfd`）と N7 が出た。
+- **arm**: この箱のカーネルは 32bit のユーザー空間も走らせる（互換実行）ので、native の arm と直接比べられる。25291 件。aarch64 で見つけた原因がそのまま全部出た（N1、N3〜N6。N2 は arm では `fstatat64` が受け持つので、32bit 専用の名前を足した追加表で確認）。aarch64 の表に無く arm か x86_64 にある 57 個の名前（`fstatat64`、`*_time64`、`fstatfs64`、`nice`、`signalfd`、`open`、`stat` など）を別表にして、arm では 7799 件走らせ、N1/N2/N4 の仲間（`clock_getres_time64`、`fstatat64`、`statfs64`/`fstatfs64`、`signalfd`）と N7 が出た。
 - **x86_64**: native が無いので、比べる相手を工夫した。aarch64 の native と、aarch64 の qemu（両ビルド）が一致した 15641 行を「カーネルの答え」の基準にして、qemu-x86_64 がそれと違う行だけを見た。つまり「aarch64 の qemu は正しいのに x86_64 の qemu はずれる」行を探した。584 行が違ったが、新しい原因は無かった（既知の別枠、pid の違い、qemu 10.2.1 だけの未実装 preadv2/pwritev2/epoll_pwait2、`getsockopt`/`setsockopt` の errno の順）。aarch64 の qemu が既にずれていた約 10700 行は、この方法では x86_64 だけの差を切り分けられない。x86_64 にしかない名前（`open`、`stat`、`poll` など）は、arm の native と、BIG の入る件を除いて比べ、新しい原因は無かった。
-- 原因の再現プログラムは、arm（native と qemu-arm）と x86_64（qemu のみ）でも走らせた（`results/REPRO.md`）。N1〜N7 が arm と x86_64 でも FAIL し、native の arm では PASS する（x86_64 は基準がカーネルのソースと aarch64 の native）。
+- 原因の再現プログラムは、arm（native と qemu-arm）と x86_64（qemu のみ）でも走らせた（`results/REPRO.md`）。N1〜N6 は arm と x86_64 でも FAIL し、native の arm では PASS する（x86_64 は基準がカーネルのソースと aarch64 の native）。N7 は nice syscall のある arm だけで、aarch64 と x86_64 では SKIP。
 
 arm の注意: native の arm は aarch64 カーネルの互換実行で、本物の 32bit カーネルとは size_t の桁あふれなどが違う。`msync(0, 0xffffffff, ..)` は互換実行が ENOMEM、qemu は 0 を返すが、32bit カーネルなら桁あふれで 0 になるので qemu のほうが本物に近い。この種の差は原因にしていない。
 
