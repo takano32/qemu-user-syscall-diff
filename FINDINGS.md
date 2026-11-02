@@ -159,11 +159,15 @@ N7（nice）は i386、s390x、ppc でも同じ（`nice-return-value.c` が各 3
 
 ## 確かめていないこと
 
-- fd は `/dev/null`、socketpair、使い捨てのディレクトリ、通常ファイル、pipe、epoll、eventfd に絞っている。TCP/UDP ソケット、tty、`/proc` のファイル、timerfd、inotify、io_uring などを相手にした挙動は見ていない。引数の値も NULL、1、PROT_NONE、0、-1、巨大な長さなどの固定の集合で、flags の個々のビットや、構造体の中身（iovec 以外）は動かしていない。
-- mmap 系（mmap、mprotect、munmap、mremap、brk、madvise、mlock）、kill 系、ファイルを変える系など 151 個は試していない。
-- order の 4858 行は1つの束にしてある。errno のペアの一覧は見たが、その中に別の原因が混じっている可能性はある。
-- qemu は distro 10.2.1 と、master `3a202dab30` に修正2本のビルドだけ。master の先頭（2026-11-01）のビルドは走らせていない。
-- i386、riscv64 など他の guest。arm の native は互換実行で、32bit カーネルそのものではない。x86_64 には native の基準が無い。
+- **native が無いアーキ**（ppc64le、ppc64、s390x、riscv64、mips64el、mipsel、loongarch64、x86_64、i386）は、基準が「aarch64 の native で、同じ版の qemu-aarch64 が一致した行」なので、(a) そのアーキの本物のカーネルが aarch64 と違う振る舞いをする行は X だけの差として出る（読んで外した。外した理由は `results/XARCH-SUMMARY.md` と各 `XARCH-*.md`）、(b) aarch64 の qemu も同じ向きにずれる行は見えない（既知の別枠と、第一周から第二周の原因）、(c) 本物の s390x や ppc64le のカーネルに対して合っているかは確かめていない。s390x の `si_addr` と SIGTRAP の扱いは、本物のカーネルと比べていない。
+- `multi.c` は C ライブラリのある7アーキ（aarch64、arm、x86_64、i386、s390x、riscv64、ppc）だけ。ppc64le、ppc64、mips、loongarch64 には glibc のクロスコンパイラが無く、一発の呼び出し（`sweep.c`）と ioctl の総当たりだけ回した。ppc64 の futex は freestanding の小さいプログラムで確かめた。`multi.c` の BE の結果は s390x と ppc（32bit）だけで、BE の 64bit の ppc64 / mips64 の signalfd と SIGSEGV は確かめていない。
+- ioctl の総当たりの fd は14種（`/dev/null`、通常ファイル、ディレクトリ、pipe、unix socket、eventfd、epoll、pty の master と slave、TCP の socket（接続なし）、`/dev/urandom`、`/dev/zero`、閉じた fd、-1）。block デバイス、loop、tun、DRM、USB、KVM など実機のデバイスは相手にしていない。引数は NULL、scratch、1、PROT_NONE、整数 1・2・-1 の7通り。`TIOCSTI`、`TIOCSCTTY` など端末を触る request は pty の slave（このプログラム専用）にしか向けていない。
+- コンテナの中で回した 115 個の fd は `/dev/null`、unix socketpair、ディレクトリ（第一周）。第二周の fd の種類（通常ファイル、pipe、epoll、eventfd）は danger sweep では回していない（`ROUND=2 ./run-danger.sh` で回せる）。コンテナは docker の既定の capability なので、`mount` や `reboot` は native も EPERM になり、qemu と比べて意味があるのは引数の検査が capability の検査より前にある範囲だけ。
+- 除外のうちコンテナでも回さない 37 個（`EXCLUDED-DANGER.md`）と、`clone` / `clone3` / `execve` / `exit`（clone と clone3 は `multi.c` で別に回した）。
+- order の束は1つのまま。errno のペアの一覧は見たが、その中に別の原因が混じっている可能性はある。
+- qemu は distro 10.2.1 と、`~/GitHub/qemu` の `fa36fde7ace`（upstream master `3a202dab30` に修正2本。2026-10-31）のビルドだけ。master の先頭（2026-11-01 以降）は走らせていない。
+- arm の native は互換実行で、32bit カーネルそのものではない（`mprotect_past_mapping` のような 32bit の `reserved_va` 由来の差は互換実行の native と比べているが、本物の 32bit カーネルも同じはず、という仮定）。
+- 検索は WebSearch の要約と、いくつかの patchew・lore のページの取得だけ。要約を読んだだけのものは本文中でそう書いた。
 
 ## 最初の 10 個の syscall（`probe.c`、第一周の前）
 
