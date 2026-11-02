@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build src/sweep.c freestanding (kernel nolibc) for a guest arch with clang.
 #   build-nolibc.sh ARCH [extra cflags]   ARCH = ppc64le riscv64 s390x mips64el mipsel loongarch64 aarch64
-# Needs kernel uapi headers from `make ARCH=<karch> headers_install`:
+# Needs kernel uapi headers (tools/install-headers.sh installs them into build/hdr-<karch>):
 #   HDR_ROOT/hdr-<karch>/include (default: build/hdr), nolibc from ~/GitHub/linux.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
