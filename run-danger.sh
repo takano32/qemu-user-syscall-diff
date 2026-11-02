@@ -31,11 +31,12 @@ for arch in ${ARCHS:-aarch64 arm}; do
     for i in 1 2; do
         [ -s $S/d$round-$arch-distro$i.tsv ] || box $S/d$round-$arch-distro$i.tsv -v /usr/bin/qemu-$arch:/q:ro --entrypoint /q qusd-empty $bin /w
     done
-    if [ $arch = aarch64 ]; then
+    case $arch in aarch64) mdir=build-null;; *) mdir=build-sweepx;; esac
+    if [ -x $QM/$mdir/qemu-$arch ]; then
         for i in 1 2; do
             [ -s $S/d$round-$arch-master$i.tsv ] || box $S/d$round-$arch-master$i.tsv \
                 -v /usr:/usr:ro -v /lib:/lib:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
-                -v $QM/build-null:/qm:ro --entrypoint /qm/qemu-aarch64 qusd-empty $bin /w
+                -v $QM/$mdir:/qm:ro --entrypoint /qm/qemu-$arch qusd-empty $bin /w
         done
     fi
     wc -l $S/d$round-$arch-*.tsv

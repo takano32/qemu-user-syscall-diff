@@ -32,6 +32,6 @@ int main(void)
     waitpid(c, &st, 0);
     CHECK("SO_ATTACH_FILTER, len 64, array ends at an unmapped page",
           WIFEXITED(st) && WEXITSTATUS(st) == 0, "%s (kernel: EFAULT)",
-          WIFSIGNALED(st) ? "the process died of a signal" : "other result");
+          WIFSIGNALED(st) ? "the process died of a signal" : (WEXITSTATUS(st) ? "wrong result" : "as the kernel"));
     return g_fail;
 }
