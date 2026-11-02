@@ -85,6 +85,9 @@ MANUAL = {
     "getgroups32": "getgroups-cap",
     "msync": "artifact: 32-bit size_t wrap (qemu behaves like a 32-bit kernel; the native run here is a 64-bit kernel's compat mode)",
     "sched_rr_get_interval": "artifact: the time slice of pid 1 changes with load",
+    "sendfile": "artifact: 32-bit size_t sign (qemu-arm passes -1 like a 32-bit kernel; the native run here is a 64-bit kernel's compat mode)",
+    "sendfile64": "artifact: 32-bit size_t sign (qemu-arm passes -1 like a 32-bit kernel; the native run here is a 64-bit kernel's compat mode)",
+    "open": "by design: /proc/self/exe is the guest binary, so there is no ETXTBSY for it",
     "getcpu": "artifact: the CPU number changes between calls",
     "openat": "by design: /proc/self/exe is the guest binary, so there is no ETXTBSY for it",
     "getpgid": "artifact: pids differ",
@@ -104,6 +107,7 @@ MANUAL = {
 # crash/hang rows whose syscall has other rows with other causes
 MANUAL_HANG = {
     "epoll_pwait2": "eager",
+    "epoll_wait": "eager",
     "getrandom": "artifact: the probe's own writable path buffer was overwritten by the call",
 }
 

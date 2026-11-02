@@ -78,6 +78,17 @@ nice syscall を持つ ABI（32bit arm など。aarch64 と x86_64 には無い�
 
 arm の注意: native の arm は aarch64 カーネルの互換実行で、本物の 32bit カーネルとは size_t の桁あふれなどが違う。`msync(0, 0xffffffff, ..)` は互換実行が ENOMEM、qemu は 0 を返すが、32bit カーネルなら桁あふれで 0 になるので qemu のほうが本物に近い。この種の差は原因にしていない。
 
+## 第二周（fd の種類と path を増やす）
+
+aarch64（native と distro と extra、24630 件）と arm（native と distro、29977 件）で、fd に通常ファイル、pipe（非ブロック）、epoll、eventfd を、path に実在するファイル、シンボリックリンク、`/proc/self/exe` を足して同じ手順で走らせた。**新しい原因は出なかった。** 出た差は既知の別枠か次のとおり。
+
+- `open`/`openat` で `/proc/self/exe` を書き込みで開くと native は ETXTBSY、qemu は成功。qemu 上の guest のバイナリはカーネルから見て「実行中」ではない。設計上の差。
+- 32bit の arm で `sendfile(fd, fd, NULL, 0xffffffff)` は互換実行の native が成功（count が正の 4G-1 になる）、qemu-arm が EINVAL（count が -1 になる）。本物の 32bit カーネルは `(ssize_t)count < 0` で EINVAL にするので qemu のほうが本物に近い。
+- native が `epoll_wait`/`epoll_pwait2` で NULL のバッファを受けてイベント待ちに入り、qemu は先に EFAULT にする（eager）。
+- distro 10.2.1 だけ `epoll_pwait2` が ENOSYS。
+
+第一周から第二周まで、新しい原因は N7 が最後で、第二周では出なかったので、この方針での探索はここで止める。
+
 ## 原因ではないもの
 
 - `timer_create` の timerid: qemu は自前の値（タグ付き）を返す。設計上の差。
@@ -86,7 +97,7 @@ arm の注意: native の arm は aarch64 カーネルの互換実行で、本�
 
 ## 確かめていないこと
 
-- sweep は fd を `/dev/null`、socketpair、使い捨てのディレクトリに絞っている。実ファイル、pipe、TCP/UDP ソケット、tty、`/proc` を相手にした挙動は見ていない。
+- fd は `/dev/null`、socketpair、使い捨てのディレクトリ、通常ファイル、pipe、epoll、eventfd に絞っている。TCP/UDP ソケット、tty、`/proc` のファイル、timerfd、inotify、io_uring などを相手にした挙動は見ていない。引数の値も NULL、1、PROT_NONE、0、-1、巨大な長さなどの固定の集合で、flags の個々のビットや、構造体の中身（iovec 以外）は動かしていない。
 - mmap 系（mmap、mprotect、munmap、mremap、brk、madvise、mlock）、kill 系、ファイルを変える系など 151 個は試していない。
 - order の 4858 行は1つの束にしてある。errno のペアの一覧は見たが、その中に別の原因が混じっている可能性はある。
 - qemu は distro 10.2.1 と、master `3a202dab30` に修正2本のビルドだけ。master の先頭（2026-11-01）のビルドは走らせていない。
