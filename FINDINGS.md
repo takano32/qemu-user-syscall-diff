@@ -154,7 +154,7 @@ aarch64（native と distro と extra、24630 件）と arm（native と distro�
 
 **N25 iovec の2番目以降が不正だと、pipe や socket でも「部分転送」にする（設計上の近似）。** `lock_iovec()`（`syscall.c` 3128〜3150）は先頭だけが不正なら EFAULT、2番目以降なら以降を長さ 0 に潰して部分転送にする（コメントにある）。通常ファイルならカーネルも部分転送だが、pipe への `writev` はカーネルが EFAULT で何も書かず、pipe からの `readv` は EFAULT で何も読み出さず、unix stream の `sendmsg` は EFAULT。qemu は良い分を書いて 4 を返し、pipe に残らない。再現: `repro/iovec-partial-pipe.c`（全アーキで 4 件 FAIL）。
 
-**N26 TCGETA / TCSETA / TCSETAW / TCSETAF が `struct termio`（18バイト）を int 1個として扱う。** `linux-user/ioctls.h` 16〜19 行目が `MK_PTR(TYPE_INT)`。`TCGETA` は先頭の4バイト（`c_iflag`、`c_oflag`）しか書かず、`c_cflag`、`c_lflag`、`c_line`、`c_cc[8]` は呼び出し側の値のまま。`TCSETA*` は4バイトしか読まず、残りがゴミの `struct termio` をカーネルに渡すので、pty の `c_lflag` が 0 になる（ECHO も ICANON も消える）。`struct target_termio` は `syscall_defs.h` 1218 行目にあるが配線されていない。全アーキで再現。ioctl の総当たりでも `TCGETA,PTM,OK` の書き込み内容のハッシュが native と違った（`TCGETS`、`TCGETS2` は一致）。再現: `repro/ioctl-termio.c`。既報は検索で見つからなかった（検索で出たのは `ioctls.h` の古い版の写しだけ）。
+**N26 TCGETA / TCSETA / TCSETAW / TCSETAF が `struct termio`（18バイト）を int 1個として扱う。** `linux-user/ioctls.h` 16〜19 行目が `MK_PTR(TYPE_INT)`。`TCGETA` は先頭の4バイト（`c_iflag`、`c_oflag`）しか書かず、`c_cflag`、`c_lflag`、`c_line`、`c_cc[8]` は呼び出し側の値のまま。`TCSETA*` は4バイトしか読まず、残りがゴミの `struct termio` をカーネルに渡すので、pty の `c_lflag` が 0 になる（ECHO も ICANON も消える）。`struct target_termio` は `syscall_defs.h` 1218 行目にあるが配線されていない。全アーキで再現。ioctl の総当たりでも `TCGETA,PTM,OK` の書き込み内容のハッシュが native と違った（`TCGETS`、`TCGETS2` は一致）。ppc64le の ioctl 総当たりでは、この request 番号が ppc 用の別の値で、`TCGETA` と `TCSETA`（8 行）は ENOTTY（そもそも認識されない。ppc のカーネルは認識する。原因の箇所までは追っていない）。再現: `repro/ioctl-termio.c`。既報は検索で見つからなかった（検索で出たのは `ioctls.h` の古い版の写しだけ）。
 
 N7（nice）は i386、s390x、ppc でも同じ（`nice-return-value.c` が各 3 件 FAIL）。
 
