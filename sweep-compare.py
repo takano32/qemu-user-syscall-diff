@@ -85,6 +85,8 @@ MANUAL = {
     "getgroups32": "getgroups-cap",
     "msync": "artifact: 32-bit size_t wrap (qemu behaves like a 32-bit kernel; the native run here is a 64-bit kernel's compat mode)",
     "sched_rr_get_interval": "artifact: the time slice of pid 1 changes with load",
+    "getcpu": "artifact: the CPU number changes between calls",
+    "openat": "by design: /proc/self/exe is the guest binary, so there is no ETXTBSY for it",
     "getpgid": "artifact: pids differ",
     "getsid": "artifact: pids differ",
     "mincore": "eager (len 0 at address 0)",
@@ -97,6 +99,12 @@ MANUAL = {
     "sysinfo": "known: fixed in the extra build",
     "recvmmsg": "N3 alloca() of a guest-controlled length (qemu crashes) "
                 "after the zero-count shortcut walks into garbage headers",
+}
+
+# crash/hang rows whose syscall has other rows with other causes
+MANUAL_HANG = {
+    "epoll_pwait2": "eager",
+    "getrandom": "artifact: the probe's own writable path buffer was overwritten by the call",
 }
 
 # syscalls that go through lock_iovec() (count == 0 returns without calling the
@@ -151,6 +159,8 @@ def main():
         for (sc, kd, nr, qr), ls in groups.items():
             if sc in unimpl:
                 cls = "unimpl"
+            elif sc in MANUAL_HANG and kd in ("crash", "hang"):
+                cls = MANUAL_HANG[sc]
             elif sc in MANUAL and (kd in ("crash", "hang")
                                    or (kd != "err/err" and sc != "recvmmsg")):
                 cls = MANUAL[sc]
