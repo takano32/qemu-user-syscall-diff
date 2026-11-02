@@ -1,17 +1,22 @@
 # qemu-user-syscall-diff
 
-qemu-user と本物のカーネルで、syscall の境界の入力（NULL、ゼロ長、不正な fd、必須の出力ポインタの NULL）に対する戻りが同じかを総当たりで突き合わせる。
+qemu-user と本物のカーネルで、syscall の境界の入力（NULL、ゼロ長、不正な fd、必須の出力ポインタの NULL など）に対する戻りが同じかを総当たりで突き合わせる。見つけたずれは原因ごとに束ねて `FINDINGS.md` に書く。
 
-## 仕組み
+## 中身
 
-- `src/probe.c` は aarch64 専用の静的リンクのバイナリで、10 個の syscall を `svc #0` で直接呼ぶ（libc のラッパーを通さない）。引数ごとに境界の値の一覧（NULL、有効な領域、アドレス 1、PROT_NONE のページ、ガードページの 8 バイト手前 `EDGE`、ゼロ長、巨大な長さ `BIG*`、有効・閉じた・負・書き込み専用の fd など）を持ち、直積を全部試す。1 件ごとに fork して `alarm(1)` を掛けるので、ブロックやクラッシュも結果（`SIG14` など）として出る。
-- 出力は `syscall<TAB>引数のラベル<TAB>結果`。結果は戻り値か `-ERRNO`。出力バッファが書き換わったら `+w`、`EDGE` の手前の 8 バイトが書き換わったら `+e`。
-- 同じバイナリをネイティブと qemu-user で流し、`compare.py` が突き合わせる。陽性対照（既知のずれ）が検出できるかも表の先頭に出す。
-- 同じアーキの guest（aarch64 を aarch64 の箱で）を比べるので、ABI の違いによる偽陽性が入らない。別アーキの guest は未実施。
+- `src/probe.c` と `run.sh`: 最初の 10 個の syscall の総当たり（陽性対照つき）。結果は `results/REPORT.md`。
+- `src/sweep.c` と `run-sweep.sh`: aarch64 の syscall 表のうち危険でないもの（`EXCLUDED.md` に除外と理由）を、引数の型から機械生成した境界値で全部。1件ごとに fork、fd は件ごとに開き直す。`ARCH=arm|x86_64` で別アーキ、`ROUND=2` で通常ファイル、pipe、epoll、eventfd の fd と実在する path を足した第二周。`run-sweep-extra.sh` は 32bit と x86_64 にしかない名前。
+- `tools/gen-table.py`: カーネルのソース（`SYSCALL_DEFINEn`）から syscall 表と引数の種類を作る。`EXCLUDED.md` もここから出る。
+- `sweep-compare.py`: native と qemu の結果を突き合わせ、揺れる行を外し、ずれを原因で束ねる（`MANUAL` が、手で読んで原因を決めた syscall の対応表）。
+- `repro/` と `run-repro.sh`: 原因ごとの再現プログラム（aarch64、arm、x86_64 の静的リンク）。結果は `results/REPRO.md`。
+- `results/`: 比較の結果（`SWEEP-*.md`、`REPRO.md`、`REPORT.md`）。生の結果（数十万行）は `build/sweep-out/` で git には入れていない。
 
 ```
-./run.sh                                  # 配布版の qemu-aarch64 とネイティブ
-QEMU_EXTRA=/path/to/qemu-aarch64 ./run.sh # もう1つ qemu を足す
+./run.sh                     # 10 個の syscall
+./run-sweep.sh               # aarch64 の第一周（native と qemu を2回ずつ、直列、nice 19）
+ARCH=arm ./run-sweep.sh      # 32bit arm（native も走る）
+ROUND=2 ./run-sweep.sh       # 第二周
+./run-repro.sh               # 再現プログラム
 ```
 
-結果は `results/`（`ENV.txt` に版、`*.tsv` に全件、`REPORT.md` に比較）。全部 `nice -n 19` で、`/` を cwd にして流す。
+`QEMU_EXTRA=/path/to/qemu-aarch64` でもう1つ qemu を足せる。全部 `nice -n 19`、直列。native の x86_64 はこの箱に無いので、x86_64 の比較は aarch64 の native で一致した行を基準にしている（`FINDINGS.md`）。
