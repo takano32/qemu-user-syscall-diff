@@ -1,6 +1,6 @@
 # 所見
 
-最新の結果は `results/` に、再現は `repro/` にある。日付は 2026-11-02。
+最新の結果は `results/` に、再現は `repro/` にある。日付は 2026-11-02（第一〜三周）と 2026-11-03（第四周）。
 
 ## 条件
 
@@ -204,6 +204,73 @@ N7（nice）は i386、s390x、ppc でも同じ（`nice-return-value.c` が各 3
 - 配送される signal の `si_code`: s390x の SIGSEGV の `si_addr` は guest のアドレスと一致しない（ページ境界に丸める。実機の s390x がそうなので qemu のほうが本物に近いはずだが、s390x の native が無く確かめていない）。
 - 32bit の arm、ppc、i386 の glibc は `time_t` が 64bit か 32bit かで同じ syscall 名の struct の大きさが変わる（Ubuntu の armhf と powerpc は 64bit）。生の旧 syscall に新しい struct を渡した行は X だけの差に見えるので読んで外した。
 
+## 第四周（2026-11-03: 範囲を広げる）
+
+「確かめていない」と前回書いた範囲のうち、i386 以外を当てた。方法は4つ。(1) 引数を1つずつ動かす sweep（`sweep.c` に `-DBITS`、`-DPATTERN`、`-DPATHS` を足した round 3）、(2) 実在のピアと実イベントを相手にする複数呼び出しの scenario（`src/multi2.c`、23 scenario、7アーキ）、(3) 既知の原因と同じ型の箇所を qemu のソースから拾って実行で確かめる、(4) errno だけ違う束と、aarch64 で既にずれている行の読み直し。新しい原因は **N27〜N39**。
+
+### 条件（第四周で足したもの）
+
+- **upstream master の先頭**: `~/GitHub/qemu-tip`（`git worktree`、`74f7bf4c59e6`、2026-11-02 の Arm の pull の merge。手を加えていない）。`--target-list=aarch64,arm,i386,x86_64,s390x,ppc,ppc64,riscv64-linux-user --disable-system --disable-tools`、`ccache`、`ninja -j1`、nice 19、`systemd-run --user --scope -p MemoryMax=3G` の中でビルドした。以下の「master」は第四周ではこのビルド（私が前に直した getrandom/sysinfo/getitimer の2本は入っていない）。第三周の `fa36fde7ace` との間は 267 commit で、`linux-user/` を触ったのは `c5b2f2334ec`（sparc の HWCAP）だけ。
+- 実行は全部 `nice -n 19`、直列、2回ずつ（揺れた行は外す）。docker を使った分は、作ったイメージ（`qusd-empty`）を作業後に消した（前後の一覧は報告に貼った）。
+
+### 方法ごとの結果
+
+- **round 3 の sweep（aarch64 と arm、native と比べた）**: BITS は I 型の引数ごとに `1<<0`〜`1<<31`、`1<<32`、`1<<40`、`1<<63`、`0xffffffff`、`~0`、`0x7fffffff`、`0x5555..`、`0xaaaa..`（残りの引数は有効な値の基線。fd は通常ファイル、socket、ディレクトリ、`AT_FDCWD` の4通り）。PATTERN は P と S の引数をすべて、先頭 2 KB を 0xff、0x7f、0x80、0x01、'A'、'/'、0、0x10 で埋めたバッファに向け、長さは 8、72、256。PATHS は S の引数に、空文字、`reg/`、`..`、`//`、自己参照のシンボリックリンク、255・256・4095・4096・5000 文字の名前、`/proc/self/*`、`/dev/*` など約 50 通り。1回の行数は aarch64 が BITS 15936、PATTERN 9168、PATHS 11816、arm が 17582、10992、12936。結果は `results/SWEEP3-*.md`。**新しい原因は N31（recvfrom の alloca）だけ**で、ほかは既知（N10 の未知のフラグを捨てる件、N3、N18、別枠）に入った。arm では `_llseek` と `lseek` の directory が違うが、host の ext4 が directory の末尾を 64bit の hash（`0x7fffffffffffffff`）にするのに対し、native の互換実行は 32bit の hash（`0x7fffffff`）にするため（artifact）。`sync_file_range2` の94行は最初の native 2回が EINVAL で qemu が 0 だったが、同じ引数を後から native で走らせ直すと 0 になった（原因を切り分けていない。原因には数えない）。
+- **同じ round 3 を除外していた syscall に、docker のコンテナの中で**: PATTERN だけ回した（aarch64 は 1回 5632 行、arm は 5424 行）。結果は `results/DANGER3-PATTERN-*.md`。新しい原因は出なかった（`msgsnd` が N18、`sendmsg` と `sendmmsg` が N3、arm の `munmap(0, ..)` の EPERM が N22）。BITS（aarch64 は 1回 13909 行）は、この箱が別の仕事で load average 16 になり、nice 19 のコンテナが進まなかったので止めた（部分的な出力は消した）。PATHS は除外していた syscall では回していない。
+- **order の束（errno だけ違う 4858 行）**: aarch64 の extra との比較を、errno の組と syscall で全部読んだ。qemu が EFAULT を返す行が 3241（qemu がバッファを先に lock する eager の仲間）、native が EFAULT で qemu が別の errno の行が 495（qemu が別の検査を先にする。`timer_settime` の timerid、`waitid`、`ppoll` など）、残りの 1122 行は全部、qemu が先に見る検査（`getsockopt` の level と optname、`accept4` の flags、`preadv` の vlen、`readv` の count など）で説明がついた。**この束の中に別の原因は見つからなかった**。ただし、両方失敗する行は、失敗のあとで両者が違う判断をしていても見えない。
+- **aarch64 の qemu が既にずれている行に x86_64 だけの差があるか**: aarch64 の native と distro の qemu が違い、qemu-x86_64 でも比べられた 11305 行は、**11305 行すべてで qemu-x86_64 が qemu-aarch64 と同じ答え**だった。aarch64 でずれている行に x86_64 だけの原因は無い（前に見た 584 行がその差の全部）。
+- **master の先頭で既存の再現を再実行**（`results/REPRO.md`、35 本）: N1〜N26 は、直ったものが無かった（`msgsnd-size` が guest の配置で毎回結果が入れ替わるのは前と同じ）。N8（`getsockopt(SO_RCVTIMEO)` が長さ 0）も `74f7bf4c59e6` で残っている。
+- **multi2.c**（23 scenario、約 1.7 万観測のうち 1.5 万が option 番号の総当たり。aarch64 と arm は native と、ほかは aarch64 の native を基準に比べた。`results/MULTI2.md`、option の全体は `results/SOCKOPT.md`）: 新しい原因 N27〜N30、N32〜N39 はここから出た。
+
+### 新しい原因
+
+各原因の「再現」は `repro/`、結果は `results/REPRO.md`（aarch64 と arm は native と並べ、ほかは qemu だけ）。行番号は `~/GitHub/qemu-tip` の `linux-user/`。検索で出なかったことは「無い」の証拠ではない。
+
+**N27 fd を作ってからコピー出しに失敗すると、fd が閉じられない。** `do_pipe()`（`syscall.c` 1641〜1673）は host の `pipe2()` を呼んでから `put_user_s32()` する。guest のポインタが不正だと EFAULT を返すが、2本の host fd は開いたまま（kernel は2本とも閉じて EFAULT）。`do_socketpair()`（3631）も同じ。未知のフラグを渡した `pipe2` は、成功して fd を2本作るので（N10）、その意味でも漏れる。逆向きの差として、`socketpair(AF_UNSPEC, ...)` のように kernel が失敗する呼び出しでも、kernel は先に予約した fd 番号を `sv[]` に書く（`__sys_socketpair()` が `put_user` を `sock_create()` より前に置く）が、qemu は失敗のとき何も書かない。guest から見える差は「失敗の次の `open()` の番号が2つずれる」こと。再現: `repro/fd-leak-on-failure.c`（aarch64 の native は全部 PASS。distro 10.2.1 と master で FAIL）。既報は検索で見つからなかった（`do_pipe` に触る 2022 年の commit は `pipefd[1]` の型の件）。
+
+**N28 小さい control バッファで SCM_RIGHTS を受けると、MSG_CTRUNC が guest に届かず、fd も残る。** `do_sendrecvmsg_locked()` は host に guest の2倍の control バッファを渡す（3369〜3371）ので、guest のバッファに入らない fd も qemu プロセスに届く。`host_to_target_cmsg()`（1871〜）は入りきらないときに guest の `msg_flags` へ `MSG_CTRUNC` を立てる（1903、1933）が、呼び出し側が直後に `msgp->msg_flags = tswap32(msg.msg_flags)` で上書きする（3430）。host の flags にその bit が無ければ消える。結果、guest は fd も `MSG_CTRUNC` も受け取らず、qemu には届いた fd が閉じられないまま残る（kernel は入りきらない fd を閉じて `MSG_CTRUNC` を立てる）。再現: `repro/fd-leak-on-failure.c` の最後の2件。既報は検索で見つからなかった（2017 年の `host_to_target_cmsg` の長さの修正が CTRUNC を立てる処理を入れた commit で、上書きは扱っていない）。
+
+**N29 IPPROTO_TCP と IPPROTO_UDP の option を全部 int 1個として扱う。** `do_setsockopt()` の `case SOL_TCP: case SOL_UDP:`（2132〜2141）は4バイトだけ読んで host に `sizeof(int)` で渡し（optlen < 4 は EINVAL）、`do_getsockopt()` の `int_case:`（2849〜2883）は host に 4 バイトの領域を渡す。ソースのコメントは "TCP and UDP options all take an 'int' value"。実際に、`TCP_INFO`（kernel 7.0 で 280 バイトの構造体）は 4 バイト、`TCP_CONGESTION` は "cubi" で長さ 4、`setsockopt(TCP_CONGESTION, "cubic", 5)` は "cubi" を読んで ENOENT、`TCP_FASTOPEN_KEY`（16 バイト）は EINVAL、`TCP_ULP` は ENOENT でなく EINVAL。再現: `repro/tcp-udp-options-as-int.c`（distro、master ともに5件 FAIL）。既報は検索で見つからなかった（このコメントは 2020 年の UDP option を足した [commit](<https://github.com/qemu/qemu/commit/fe51b0a5979e94fd1853996ea0613089f4528340>) が入れたもの）。`ss -i` や gRPC のような `TCP_INFO` を読む道具、`TCP_CONGESTION` を切り替えるサーバが当たる。
+
+**N30 int の option を 2 か 3 バイトの長さで getsockopt すると、1 バイトしか書かない。** `int_case:` の末尾 `if (len == 4) put_user_u32(val) else put_user_u8(val)`（2874〜2878）。長さは 2 か 3 と報告するのに書くのは先頭の1バイト。kernel は `min(len, 4)` バイトを書く。SOL_SOCKET、IP、IPv6 の int の option 全部に当たる（`results/SOCKOPT.md`）。再現: `repro/getsockopt-short-int.c`。影響は小さい。既報は検索で見つからなかった。
+
+**N31 recvfrom の addrlen、sched_getaffinity と sched_setaffinity の len でも alloca() する（N3 の別の場所）。** `do_recvfrom()` の `addr = alloca(addrlen)`（3722、`(int)addrlen < 0` だけ弾く）。`sched_getaffinity`（12008）と `sched_setaffinity`（12047）は `mask_size` を `alloca()` する（`arg2` がワードの倍数なら通る）。`recvfrom(.., &len)` の `len = 0x7fffffff`、`sched_getaffinity(0, 0x10000000, buf)`、`sched_setaffinity(0, 0x10000000, buf)` で qemu が SIGSEGV（kernel はそれぞれ EAGAIN、成功、EINVAL）。round 3 の PATTERN で見つけた（`0x7f7f7f7f` で埋めたバッファの addrlen）。`getsockname`、`getpeername`、`accept4`（3553、3585、3617）も `alloca(addrlen)` だが、その前に `lock_user` するので落ちずに EFAULT になる（kernel は成功か ENOTCONN、eager の仲間）。再現: `repro/alloca-more.c`（aarch64 と s390x で FAIL を確認）。既報は検索で見つからなかった（`sched_getaffinity` の過去の修正はいずれも guest のバッファを越えて書く件と mask の long の大きさの件）。
+
+**N32 msgrcv が失敗すると、qemu の未初期化のヒープを guest の mtype に書く。** `do_msgrcv()`（4413〜4463）は `host_mb = g_try_malloc(msgsz + sizeof(long))`（ゼロ初期化なし）を作り、host 呼び出しの戻り値に関係なく `target_mb->mtype = tswapal(host_mb->mtype)`（4456）を実行する。ENOMSG、EAGAIN、E2BIG のとき guest の message バッファの先頭の語に qemu のヒープの中身（`0xaaaabf035` のような qemu のポインタの断片）が入る。kernel は失敗のとき触らない。guest が qemu のアドレス空間配置を見られるので、ASLR の情報の漏れでもある。再現: `repro/msgrcv-uninit-mtype.c`（native は 4 回中 0 回、qemu は 3 回、distro と master の両方、i386 でも）。既報は検索で見つからなかった（出たのは `msgrcv` の ENOMSG の errno 対応と、負の msgsz の修正だけ）。
+
+**N33 host_to_target_sockaddr() が `sin6_scope_id`（32bit）を tswap16 で変換する（BE の guest）。** 1770 行目の `target_in6->sin6_scope_id = tswap16(...)`。`target_to_host_sockaddr()`（1730）は tswap32 で正しい。BE の guest（s390x、ppc）で link-local アドレスに bind して `getsockname` すると、scope id が 2 のところ 131072（0x20000）になる。`getpeername`、`accept`、`recvfrom` の戻りも同じ。LE の guest は無事。再現: `repro/be-sockaddr-cmsg.c` の1件目（s390x と ppc で FAIL、aarch64 で PASS。この箱に link-local の IPv6 アドレスが無いと SKIP）。**既報の修正の半分が抜けている型**（N2 と同じ）: [2023-03 の「linux-user: fix sockaddr_in6 endianness」](<https://qemu.googlesource.com/qemu/+/44cf6731d6b9a48bcd57392e8cd6f0f712aaa677%5E%21/linux-user>)（Mathis Marion、`sin6_scope_id` は host の byte order なので tswap32 で変換する）は target→host の側だけを直していて、host→target の側の tswap16 は残っている（コミットのページとローカルのソースで確かめた）。
+
+**N34 UNIX、NETLINK、PACKET、INET6 以外の family の sockaddr を byte order 変換せずに渡す（BE の guest）。** `target_to_host_sockaddr()`（1675〜1735）は上の4つだけ変換し、残りは `memcpy` する。kernel は `sockaddr_vm` の `svm_port` と `svm_cid`、`sockaddr_can` の `can_ifindex`、`sockaddr_alg` の `salg_feat` と `salg_mask` などを host の byte order で読む。実行で確かめたのは vsock だけ: s390x と ppc で `bind(AF_VSOCK, port 80)` が native の EACCES でなく成功し、port `0x4000` は EINVAL（BE の値を host が 0x00400000 と読む）。`getsockname` で port が戻らない。CAN と ALG は構造体を読むとそうなるはずだが実行では確かめていない（`AF_ALG` の hash と `cbc(aes)` は、sockaddr の数値の欄が `feat`/`mask` の 0 だけで、cmsg は `SOL_ALG` として変換されるので、s390x でも合った）。再現: `repro/be-sockaddr-cmsg.c` の2・3件目。既報は検索で見つからなかった。
+
+**N35 sendmsg の ancillary data は SCM_RIGHTS、SCM_CREDENTIALS、SOL_ALG だけ変換し、ほかは byte order をそのまま渡す。** `target_to_host_cmsg()`（1777〜1869）の `else` は "Unsupported target ancillary data" を log して `memcpy`（1855〜1859）。受け取る側の `host_to_target_cmsg()` は `IP_TTL`、`IP_TOS`、`IP_PKTINFO`、`IPV6_*` などを変換するので非対称。BE の guest（s390x、ppc）で UDP の `sendmsg` に `IP_TOS` と `IP_TTL` の int を付けると EINVAL（host が 0x10000000 と読む。native は成功）。`IP_PKTINFO`、`IPV6_PKTINFO`、`IPV6_TCLASS`、`IPV6_HOPLIMIT`、`SCM_TXTIME`、`UDP_SEGMENT` も同じ形のはずだが、実行したのは `IP_TOS` と `IP_TTL` だけ。再現: `repro/be-sockaddr-cmsg.c` の4件目。既報: [2017 年の Helge Deller の patch](<https://patchew.org/QEMU/20170218083114.GA3424@ls3530.fritz.box/>)が `IP_TOS` と `IPV6_TCLASS` を `target_to_host_cmsg()` に足す内容だったが、今のツリーの `target_to_host_cmsg()` には無い（merge されなかったか後で消えたかは調べていない）。
+
+**N36 `SEM_STAT_ANY`、`MSG_STAT_ANY`、`SHM_STAT_ANY`（Linux 4.17）が EINVAL。** `do_semctl()`（4111）、`do_msgctl()`（4332）、`do_shmctl()`（4565）が `*_STAT` までで、`_ANY` の case が無い（差は読み取り権限の検査を飛ばすことだけ）。再現: `repro/sysv-stat-any.c`（native は PASS、qemu は3件とも EINVAL）。既報は検索で見つからなかった。
+
+**N37 s390x の ipc_perm.mode を tswap16 で変換する（SysV IPC の構造体）。** `target_to_host_ipc_perm()` と `host_to_target_ipc_perm()`（`syscall.c` 3868〜）は `mode` を、alpha、mips、ppc 以外では `tswap16()` で変換する。ところが s390x の `target_ipc_perm.mode` は 64bit では 32bit の `abi_uint`（`linux-user/s390x/target_structs.h`。kernel の `__kernel_mode_t` が s390x では unsigned int）。BE の guest では 32bit の欄を 16bit で swap すると 0 になる。結果、`semctl`、`msgctl`、`shmctl` の `IPC_STAT` が mode を 0 で返し、**`IPC_SET` で mode 0640 を渡すと mode 0 が保存されて、その後は所有者でも EACCES**（`shmctl(IPC_STAT)` や `semctl(SETALL)` が失敗する）。再現: `repro/sysv-ipc-struct-be.c`（s390x で FAIL 4件。aarch64 の native、i386、ppc の mode は PASS）。既報は検索で見つからなかった（出たのは 2013 年と 2019 年の IPC の struct の整理の patch だけ）。
+
+**N38 ppc（32bit BE）の semid_ds が generic の layout で、時刻が上位の語に入る。** `target_semid64_ds`（`syscall.c` 3849〜3865）は asm-generic の形（`sem_otime, __unused1, sem_ctime, __unused2, sem_nsems`）で、ppc 用の定義が無い。powerpc の kernel は 32bit では `sem_otime_high, sem_otime, sem_ctime_high, sem_ctime, sem_nsems`。qemu は時刻を kernel の `sem_otime_high` の位置に書くので、guest の libc が読む `sem_otime` と `sem_ctime` は書かれないまま（`semctl(IPC_STAT)`）。msg と shm の時刻は ppc 用の定義があり合っていた（ppc64 は未確認）。再現: `repro/sysv-ipc-struct-be.c`（ppc で2件 FAIL）。既報は検索で見つからなかった。
+
+**N39 arm（32bit LE）の SysV IPC の構造体: msqid_ds の欄が1語ずれ、semid_ds と shmid_ds の時刻の上位の語が書かれない。** `target_msqid_ds`（`syscall.c` 4235〜）は `msg_stime`、`msg_rtime`、`msg_ctime` を 64bit の `target_time64_t` で宣言する。ARM EABI では 64bit 型が 8 バイト境界なので、36 バイトの `ipc64_perm` の後ろ 4 バイト空いた offset 40 から始まり、kernel（と glibc）の layout「32bit の語が2つずつ、offset 36 から」と1語ずれる。結果、`msgctl(IPC_STAT)` の時刻は上位の語に入り（下位の語は書かれない）、`msg_qnum` に `msg_cbytes` が、`msg_qbytes` に `msg_qnum` が、`msg_lspid` に `msg_qbytes` が入る（1通 3 バイト送って `qnum=3 cbytes=0 lspid=16384`。native は `1 3 自分の pid`）。`semid_ds` と `shmid_ds` は時刻の欄（`sem_otime`、`sem_ctime`、`shm_atime` など）の上位の語（`__unused1` など）に書かず、kernel は書くので、呼び出し側が構造体をゼロにしていないと（armhf の glibc の `time_t` は 64bit）上位がゴミの時刻になる。i386（64bit 型が 4 バイト境界）と x86_64 は合う。`multi2.c` の `ipc_msg.stat` では `lrpid` に pid が入って毎回値が変わり、揺れた行として比較から外れていた（**揺れた行を外す方式が、ずれた欄が pid を含むと本物の違いを隠す**）。再現: `repro/sysv-ipc-struct-be.c`（arm の native は PASS、qemu-arm は5件 FAIL）。既報: [2020-05 の thread](<https://lists.gnu.org/archive/html/qemu-devel/2020-05/msg07752.html>)が `target_msqid_ds` を y2038 の layout に直したこと、[2024-03 の Max Filippov の patch](<https://patchew.org/QEMU/20240329223653.155786-1-jcmvbkbc@gmail.com/>)が 32bit PPC、SPARC と BE の MIPS、Xtensa の時刻の順を直したことは分かったが（題と要約を読んだだけ）、ARM の 8 バイト境界の件は検索で見つからなかった。
+
+### 第三周の項目の master 先頭での状態と、distro だけの差
+
+- 第三周までの原因 N1〜N26 は、`74f7bf4c59e6` でも全部残っている（再現プログラムの結果は `results/REPRO.md`）。
+- **distro 10.2.1 だけ**: `TIOCGSID` が `getpid()` と合わない値を返す（`tcgetsid()` が 0）。master の先頭では直っている。
+
+### 設計上の制限として確かめたもの（第四周で足す）
+
+- **`setrlimit`/`prlimit64` の RLIMIT_AS、RLIMIT_DATA、RLIMIT_STACK は成功を返して何もしない**（`syscall.c` 10979〜10993 のコメントが理由を書いている）。`ulimit -v 256M` の後で 512 MB の `mmap` が成功し、`getrlimit(RLIMIT_AS)` は古い値のまま。再現: `repro/rlimit-memory-not-applied.c`。
+- **prctl は一部の option だけ**（`do_prctl()` 6719〜6870）。`PR_SET_PTRACER`、`PR_SET_VMA`（`PR_SET_VMA_ANON_NAME`）、`PR_GET_AUXV`、`PR_SCHED_CORE`、`PR_SET_MM`、THP の2つ、`PR_GET_SECCOMP`、`PR_GET_TSC` は EINVAL（`PR_SET_MM`、SECCOMP、THP、TSC、ENDIAN、FPEMU は「guest が qemu に必要な状態を変えないように」とソースのコメントが意図を書いている）。`PR_SET_PTRACER` は crash handler が呼ぶ。
+- **io_uring**: `io_uring_setup` は ENOSYS（native は成功。`kernel.io_uring_disabled=0`）。
+- **setsockopt/getsockopt の未実装の option**（`results/SOCKOPT.md` に全部）。`SOL_SOCKET`: `SO_MARK`、`SO_TIMESTAMPNS` と `SO_TIMESTAMPING`（`_OLD`、`_NEW` とも）、`SO_RXQ_OVFL`、`SO_PEEK_OFF`、`SO_BUSY_POLL`、`SO_MAX_PACING_RATE`、`SO_INCOMING_CPU`、`SO_ZEROCOPY`、`SO_TXTIME`、`SO_BINDTOIFINDEX`、`SO_DETACH_FILTER`、`SO_LOCK_FILTER`、`SO_PASSPIDFD`、`SO_RCVMARK`、`SO_BUF_LOCK`、`SO_RESERVE_MEM`、`SO_TXREHASH` などは set が ENOPROTOOPT（get は通るので、値が set されず 0 などで返る）。`SO_MEMINFO` は 36 バイトでなく 4 バイト、`SO_NETNS_COOKIE` は EINVAL。`IPPROTO_IP`: `IP_OPTIONS`、`IP_PASSSEC`、`IP_ORIGDSTADDR`、`IP_MINTTL`、`IP_CHECKSUM`、`IP_BIND_ADDRESS_NO_PORT`、`IP_RECVERR_RFC4884`、`IP_MULTICAST_ALL`、`IP_UNICAST_IF`、`IP_LOCAL_PORT_RANGE`、`IP_MSFILTER`。`IPPROTO_IPV6`: `IPV6_MULTICAST_IF`、`IPV6_JOIN_ANYCAST`、`IPV6_FLOWINFO`、`IPV6_DONTFRAG`、`IPV6_AUTOFLOWLABEL`、`IPV6_MINHOPCOUNT`、`IPV6_UNICAST_IF` など。`IP_RECVTTL`、`IP_MULTICAST_IF`、`IP_MTU` は set できるのに get が ENOPROTOOPT。`SOL_SCTP` と `SOL_UDPLITE` の option も ENOPROTOOPT。
+- **ioctl**: `TFD_IOC_SET_TICKS` は ENOTTY（native は成功。`CONFIG_CHECKPOINT_RESTORE`）。
+- `open(path, 3)`（access mode 3）は native が受け入れ `F_GETFL` が 3 を返すが、qemu は 0（`O_RDONLY`）に直す。`mmap(PROT_GROWSDOWN)` は native が成功、qemu は EINVAL（N24 の仲間）。qemu が作る `/proc/self/maps`、`cmdline`、`auxv`、`cpuinfo` などの fd の `fstat` の mode が 0777（native は 0444 や 0400）。`personality(PER_LINUX32)` は `uname -m` の戻りを変えない（native の aarch64 は `armv8l`）。
+- `MAP_NORESERVE` と `MAP_LOCKED` を付けた `mmap` は、host の `mmap` には渡る（`strace` で確かめた）のに、guest から読む `/proc/self/smaps` の `VmFlags` に `nr` と `lo` が出ない。native の同じ呼び出しは出る。qemu のプロセスの mapping に何が起きているかを切り分けられなかった（`me` も出ない。MDWE のような host 側の設定の可能性があるが、`strace` と `/proc` から確かめられなかった）。原因には数えない。
+
+### 第四周で native と一致したもの
+
+SysV IPC の構造体ごとの比較（`semctl`、`msgctl`、`shmctl` の `IPC_STAT`/`IPC_SET`/`IPC_INFO`/`SEM_INFO`/`SHM_INFO`、`msgrcv` の `MSG_EXCEPT`・`MSG_NOERROR`・`MSG_COPY`、`semtimedop`、`shmat` の `SHM_RDONLY`・`SHM_RND`・fork をまたぐ共有）は、N32、N36〜N39 を除いて 7 アーキで一致した。pty の行規律（echo、ONLCR、erase、VMIN と VTIME、^C と ^\ による SIGINT と SIGQUIT、`TIOCSWINSZ` の SIGWINCH、master を閉じたときの SIGHUP）、timerfd（flags、ABSTIME、read の値）、inotify（イベントの並び、名前の padding、`IN_MASK_CREATE`）、eventfd、pidfd（`pidfd_send_signal` の siginfo、`waitid(P_PIDFD)`、`pidfd_getfd`）、unix socket（abstract、`SO_PEERCRED`、`SCM_CREDENTIALS`、seqpacket の truncation）、UDP の ancillary data の受信（`SO_TIMESTAMP`、`IP_PKTINFO`、`IP_TTL`、`IP_TOS`、`IP_RECVERR` の error queue、IPv6 の `IPV6_PKTINFO` と `IPV6_HOPLIMIT` と `IPV6_TCLASS`）、`AF_ALG`、ping socket、SCTP の bind と listen、`flock` の構造体、`fcntl` の `F_GETLK`/`F_OFD_SETLK`、`open` の O_* のフラグの数値の対応、`/proc` のファイルの形（status のキー、auxv の項目、maps の `[stack]`）、`close_range` で全部閉じたあとの guest の動作。x86_64 の guest は、aarch64 の qemu と同じ答えの行を除くと、multi2 の全 scenario で `uname` の machine と `/proc/self/exe` の名前だけが違った。
+
 ## 原因ではないもの
 
 - `timer_create` の timerid: qemu は自前の値（タグ付き）を返す。設計上の差。
@@ -217,8 +284,10 @@ N7（nice）は i386、s390x、ppc でも同じ（`nice-return-value.c` が各 3
 - ioctl の総当たりの fd は14種（`/dev/null`、通常ファイル、ディレクトリ、pipe、unix socket、eventfd、epoll、pty の master と slave、TCP の socket（接続なし）、`/dev/urandom`、`/dev/zero`、閉じた fd、-1）。block デバイス、loop、tun、DRM、USB、KVM など実機のデバイスは相手にしていない。引数は NULL、scratch、1、PROT_NONE、整数 1・2・-1 の7通り。`TIOCSTI`、`TIOCSCTTY` など端末を触る request は pty の slave（このプログラム専用）にしか向けていない。
 - コンテナの中で回した 115 個の fd は `/dev/null`、unix socketpair、ディレクトリ（第一周）。第二周の fd の種類（通常ファイル、pipe、epoll、eventfd）は danger sweep では回していない（`ROUND=2 ./run-danger.sh` で回せる）。コンテナは docker の既定の capability なので、`mount` や `reboot` は native も EPERM になり、qemu と比べて意味があるのは引数の検査が capability の検査より前にある範囲だけ。
 - 除外のうちコンテナでも回さない 37 個（`EXCLUDED-DANGER.md`）と、`clone` / `clone3` / `execve` / `exit`（clone と clone3 は `multi.c` で別に回した）。
-- order の束は1つのまま。errno のペアの一覧は見たが、その中に別の原因が混じっている可能性はある。
-- qemu は distro 10.2.1 と、`~/GitHub/qemu` の `fa36fde7ace`（upstream master `3a202dab30` に修正2本。2026-10-31）のビルドだけ。master の先頭（2026-11-01 以降）は走らせていない。
+- order の束（4858 行）は第四周で全部読んだ（「第四周」の「方法ごとの結果」）。両方失敗する行は、失敗のあとの判断の違いが見えない。
+- qemu は distro 10.2.1 と、`~/GitHub/qemu` の `fa36fde7ace`（upstream master `3a202dab30` に修正2本。2026-10-31。第三周まで）と、`~/GitHub/qemu-tip` の `74f7bf4c59e6`（upstream master の先頭、2026-11-02。第四周）のビルド。それより新しい commit は見ていない。
+- 第四周で足した未確認: (a) i386 の freestanding の one-call sweep は回していない（`multi2.c` と再現プログラムは i386 で回した）。(b) `multi2.c` は C ライブラリのある7アーキだけで、ppc64、ppc64le、mips、loongarch64 は無し。BE の 64bit は s390x だけ。ppc64 の N33〜N35 と N38 は未確認。(c) 除外した syscall の round 3 は PATTERN だけ（BITS は止め、PATHS は回していない）。(d) N34 の CAN と ALG の sockaddr、N35 の `IP_PKTINFO` などの cmsg は、ソースを読んだだけで実行していない。(e) option の総当たりは値を int の 1 だけにしたので、構造体を取る option の中身は見ていない（`SO_LINGER`、`SO_RCVTIMEO`、`SO_ATTACH_FILTER` などは個別に見た）。(f) ネットワークは loopback と自分の link-local だけ。外の相手、tun、raw と packet socket（EPERM）は見ていない。(g) MIPS の signal 番号の対応（`kill`、`pidfd_send_signal`、wait status、signalfd）は見ていない。(h) binfmt_misc を使わない guest の `execve` は host が実行するので対象にしていない。(i) `MAP_NORESERVE` と `MAP_LOCKED` の `VmFlags` が出ない件の原因。
+- 既報の検索は WebSearch の要約と、いくつかの patchew・googlesource のページの取得。N27〜N38 のうち本文まで読んだのは N33 の commit だけで、ほかは「検索で出なかった」まで。
 - arm の native は互換実行で、32bit カーネルそのものではない（`mprotect_past_mapping` のような 32bit の `reserved_va` 由来の差は互換実行の native と比べているが、本物の 32bit カーネルも同じはず、という仮定）。
 - 検索は WebSearch の要約と、いくつかの patchew・lore のページの取得だけ。要約を読んだだけのものは本文中でそう書いた。
 
