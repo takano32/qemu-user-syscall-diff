@@ -18,7 +18,7 @@ set -u
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here"
 S=build/sweep-out
-TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-tip/build}
+TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-master/build}
 docker image inspect qusd-empty >/dev/null 2>&1 || { tar -cT /dev/null | docker import - qusd-empty >/dev/null; }
 box() { # outfile, docker args...
     local out=$1; shift

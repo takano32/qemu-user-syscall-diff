@@ -5,16 +5,16 @@
 # distro qemu and under a "master" build, twice each, serially, nice 19.
 # The reference is aarch64 native, as for s390x and ppc (m2sum.py / multi-compare.py).
 #   ARCHS="ppc64 mips mipsel mips64 mips64el ppc64le loongarch64"
-#   QEMU_TIP_DIR       upstream master (74f7bf4c59e6) qemu-ppc64 etc.     (~/GitHub/qemu-tip/build)
-#   QEMU_TIP_MIPS_DIR  the same commit, mips-linux-user and mips64-linux-user (~/GitHub/qemu-tip/build-mips)
+#   QEMU_TIP_DIR       upstream master (74f7bf4c59e6) qemu-ppc64 etc.     (~/GitHub/qemu-master/build)
+#   QEMU_TIP_MIPS_DIR  the same commit, mips-linux-user and mips64-linux-user (~/GitHub/qemu-master/build-mips)
 #   QEMU_OLD_DIR       fa36fde7ace builds of mipsel, mips64el, ppc64le, loongarch64 (~/GitHub/qemu/build-sweepx);
 #                      there is no tip build of those targets
 # Output: build/multi-out, build/multi2-out (<arch>-<who><n>.tsv), build/repro-extra/<arch>-<who>.txt
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here"
-TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-tip/build}
-TIPM=${QEMU_TIP_MIPS_DIR:-$HOME/GitHub/qemu-tip/build-mips}
+TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-master/build}
+TIPM=${QEMU_TIP_MIPS_DIR:-$HOME/GitHub/qemu-master/build-mips}
 OLD=${QEMU_OLD_DIR:-$HOME/GitHub/qemu/build-sweepx}
 mkdir -p build/multi-out build/multi2-out build/repro-extra build/mwx build/xbin
 master_for() {

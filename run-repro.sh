@@ -4,14 +4,14 @@
 # others have no native here) and under the distro qemu-user and, where one
 # exists, a master build.  Output: results/REPRO.md.
 #   ARCHS="aarch64 arm x86_64 i386 s390x riscv64 ppc"
-#   QEMU_TIP_DIR upstream master build (default ~/GitHub/qemu-tip/build; qemu-<arch> inside).
+#   QEMU_TIP_DIR upstream master build (default ~/GitHub/qemu-master/build; qemu-<arch> inside).
 #                Used for "master" when present; otherwise the older ~/GitHub/qemu builds.
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here"
 out=${OUT:-results/REPRO.md}
 QM=${QEMU_MASTER_DIR:-$HOME/GitHub/qemu}
-TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-tip/build}
+TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-master/build}
 mkdir -p build results
 cc_for() {
     case $1 in
@@ -36,7 +36,7 @@ master_for() {
   echo "native: $(uname -sr)。arm の native は aarch64 カーネルの 32bit 互換実行（本物の 32bit カーネルとは size_t の桁あふれなどが違う）。aarch64 と arm 以外の native は無い（FAIL の基準はカーネルのソースと aarch64 の native）。"
   echo "distro: $(qemu-aarch64 --version | head -1)"
   if [ -x $TIP/qemu-aarch64 ]; then
-    echo "master: $($TIP/qemu-aarch64 --version | head -1)（~/GitHub/qemu-tip、upstream master の 74f7bf4c59e6、2026-11-02。手を加えていない）"
+    echo "master: $($TIP/qemu-aarch64 --version | head -1)（~/GitHub/qemu-master、upstream master の 74f7bf4c59e6、2026-11-02。手を加えていない）"
   else
     echo "master: $($QM/build-null/qemu-aarch64 --version | head -1)（~/GitHub/qemu の fa36fde7ace、upstream master 3a202dab30 に修正2本）"
   fi

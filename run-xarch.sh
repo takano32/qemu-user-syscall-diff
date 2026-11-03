@@ -7,7 +7,7 @@
 #   ROUND=2   fd kinds of round 2 (-DROUND2)
 #   QEMU_MASTER_DIR  directory holding master qemu-<arch> builds in subdirs
 #   ONLY=distro|master|tip   run only one of the three
-#   tip = upstream master head (QEMU_TIP_DIR, default ~/GitHub/qemu-tip/build; qemu-<arch> inside),
+#   tip = upstream master head (QEMU_TIP_DIR, default ~/GitHub/qemu-master/build; qemu-<arch> inside),
 #         output files are named tip1/tip2 so they do not mix with the older master builds
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
@@ -23,7 +23,7 @@ fi
 S=${SWEEP_OUT:-$here/build/sweep-out}
 mkdir -p "$S"
 QM=${QEMU_MASTER_DIR:-$HOME/GitHub/qemu}
-TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-tip/build}
+TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-master/build}
 
 master_bin() { # arch -> path of master qemu or empty
     case $1 in

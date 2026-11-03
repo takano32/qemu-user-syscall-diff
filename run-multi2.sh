@@ -7,7 +7,7 @@
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here"
-TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-tip/build}
+TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-master/build}
 O=build/multi2-out
 mkdir -p $O build/mw2
 cc_for() {

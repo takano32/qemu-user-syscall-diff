@@ -9,7 +9,7 @@
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here"
-TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-tip/build}
+TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-master/build}
 docker image inspect qusd-empty >/dev/null 2>&1 || { tar -cT /dev/null | docker import - qusd-empty >/dev/null; }
 cc -O1 -static -o build/vcan-setup src/vcan-setup.c || exit 1
 cc_for() {

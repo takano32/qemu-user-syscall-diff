@@ -1,17 +1,17 @@
 #!/bin/bash
 # Run the reproducers built by tools/build-oldabi.sh (alpha, hppa, sparc64 and the freestanding
 # sparc32/sparc32plus SIGEMT test) under the distro qemu-user and a head build with
-# those targets (default ~/GitHub/qemu-tip/build-oldabi).  Output: results/OLDABI.md.
+# those targets (default ~/GitHub/qemu-master/build-oldabi).  Output: results/OLDABI.md.
 # signal-numbers is run separately into results/OLDABI-signal-numbers.txt (it takes minutes).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); cd "$here"
-T=${QEMU_OLDABI_DIR:-$HOME/GitHub/qemu-tip/build-oldabi}
+T=${QEMU_OLDABI_DIR:-$HOME/GitHub/qemu-master/build-oldabi}
 B=build/oldabi/bin; out=${OUT:-results/OLDABI.md}
 mkdir -p build/rw
 {
   echo "# alpha、hppa、sparc の再現プログラムの結果"
   echo
-  echo "distro: $(qemu-alpha --version | head -1)。head: $($T/qemu-alpha --version | head -1)（~/GitHub/qemu-tip、build-oldabi、手を加えていない）。native は無い（FAIL の基準はカーネルのソース）。"
+  echo "distro: $(qemu-alpha --version | head -1)。head: $($T/qemu-alpha --version | head -1)（~/GitHub/qemu-master、build-oldabi、手を加えていない）。native は無い（FAIL の基準はカーネルのソース）。"
   for src in repro/*.c; do
     n=$(basename $src .c)
     case $n in *nolibc*) continue;; esac
