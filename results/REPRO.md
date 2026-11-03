@@ -2,7 +2,153 @@
 
 native: Linux 7.0.0-1015-oracle。arm の native は aarch64 カーネルの 32bit 互換実行（本物の 32bit カーネルとは size_t の桁あふれなどが違う）。aarch64 と arm 以外の native は無い（FAIL の基準はカーネルのソースと aarch64 の native）。
 distro: qemu-aarch64 version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.3)
-master: qemu-aarch64 version 11.1.50 (v11.1.0-3228-gfa36fde7ace)（~/GitHub/qemu の fa36fde7ace、upstream master 3a202dab30 に修正2本）
+master: qemu-aarch64 version 11.1.50 (v11.1.0-3493-g74f7bf4c59e)（~/GitHub/qemu-tip、upstream master の 74f7bf4c59e6、2026-11-02。手を加えていない）
+
+## alloca-more
+
+### aarch64 native
+```
+PASS: recvfrom(addrlen = 0x7fffffff)                       exit=111
+PASS: sched_getaffinity(len = 0x10000000)                  exit=1
+PASS: sched_getaffinity(len = 0x7ffffff0)                  exit=1
+PASS: sched_setaffinity(len = 0x10000000)                  exit=122
+exit=0
+```
+
+### aarch64 distro
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### aarch64 master
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### arm native
+```
+PASS: recvfrom(addrlen = 0x7fffffff)                       exit=111
+PASS: sched_getaffinity(len = 0x10000000)                  exit=1
+PASS: sched_getaffinity(len = 0x7ffffff0)                  exit=1
+PASS: sched_setaffinity(len = 0x10000000)                  exit=122
+exit=0
+```
+
+### arm distro
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### arm master
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### x86_64 distro
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### x86_64 master
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### i386 distro
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### i386 master
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### s390x distro
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### s390x master
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### riscv64 distro
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### riscv64 master
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### ppc distro
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
+
+### ppc master
+```
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+```
 
 ## alloca-sizes
 
@@ -131,6 +277,152 @@ exit=1
 FAIL: bind(fd, buf, 0x7fffffff)                            = killed by signal 11 (kernel: errno Invalid argument)
 FAIL: recvmsg(.., msg_controllen=0x40000000, DONTWAIT)     = killed by signal 11 (kernel: errno Resource temporarily unavailable)
 FAIL: recvmmsg: zero iovlen, then huge msg_controllen      = killed by signal 11 (kernel: errno Resource temporarily unavailable)
+exit=1
+```
+
+## be-sockaddr-cmsg
+
+### aarch64 native
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### aarch64 distro
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### aarch64 master
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### arm native
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### arm distro
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### arm master
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### x86_64 distro
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### x86_64 master
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### i386 distro
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### i386 master
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### s390x distro
+```
+FAIL: getsockname reports the scope id of a link-local address bind=0 scope_id=131072 (want 2)
+FAIL: bind(AF_VSOCK, port 80) is refused for a normal user ret=0 errno=0 (kernel: EACCES)
+FAIL: bind(AF_VSOCK, port 0x4000) works                    ret=-1 errno=22
+FAIL: sendmsg with IP_TOS and IP_TTL ancillary data        ret=-1 errno=22 (kernel: 1)
+exit=1
+```
+
+### s390x master
+```
+FAIL: getsockname reports the scope id of a link-local address bind=0 scope_id=131072 (want 2)
+FAIL: bind(AF_VSOCK, port 80) is refused for a normal user ret=0 errno=0 (kernel: EACCES)
+FAIL: bind(AF_VSOCK, port 0x4000) works                    ret=-1 errno=22
+FAIL: sendmsg with IP_TOS and IP_TTL ancillary data        ret=-1 errno=22 (kernel: 1)
+exit=1
+```
+
+### riscv64 distro
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### riscv64 master
+```
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+```
+
+### ppc distro
+```
+FAIL: getsockname reports the scope id of a link-local address bind=0 scope_id=131072 (want 2)
+FAIL: bind(AF_VSOCK, port 80) is refused for a normal user ret=0 errno=0 (kernel: EACCES)
+FAIL: bind(AF_VSOCK, port 0x4000) works                    ret=-1 errno=22
+FAIL: sendmsg with IP_TOS and IP_TTL ancillary data        ret=-1 errno=22 (kernel: 1)
+exit=1
+```
+
+### ppc master
+```
+FAIL: getsockname reports the scope id of a link-local address bind=0 scope_id=131072 (want 2)
+FAIL: bind(AF_VSOCK, port 80) is refused for a normal user ret=0 errno=0 (kernel: EACCES)
+FAIL: bind(AF_VSOCK, port 0x4000) works                    ret=-1 errno=22
+FAIL: sendmsg with IP_TOS and IP_TTL ancillary data        ret=-1 errno=22 (kernel: 1)
 exit=1
 ```
 
@@ -291,11 +583,11 @@ exit=1
 
 ### aarch64 native
 ```
-PASS: clone(CLONE_VM | SIGCHLD)                            ret=1087341 errno=0
-PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=1087342 errno=0
-PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=1087343 errno=0
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087344 errno=0
-PASS: clone(SIGRTMIN as exit signal)                       ret=1087345 errno=0
+PASS: clone(CLONE_VM | SIGCHLD)                            ret=3666692 errno=0
+PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=3666693 errno=0
+PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=3666694 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666695 errno=0
+PASS: clone(SIGRTMIN as exit signal)                       ret=3666696 errno=0
 PASS: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=1
 PASS: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=1
 exit=0
@@ -306,7 +598,7 @@ exit=0
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087365 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666702 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -318,7 +610,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087398 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666710 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -327,11 +619,11 @@ exit=1
 
 ### arm native
 ```
-PASS: clone(CLONE_VM | SIGCHLD)                            ret=1087467 errno=0
-PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=1087468 errno=0
-PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=1087469 errno=0
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087470 errno=0
-PASS: clone(SIGRTMIN as exit signal)                       ret=1087471 errno=0
+PASS: clone(CLONE_VM | SIGCHLD)                            ret=3666722 errno=0
+PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=3666723 errno=0
+PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=3666724 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666725 errno=0
+PASS: clone(SIGRTMIN as exit signal)                       ret=3666726 errno=0
 PASS: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=1
 PASS: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=1
 exit=0
@@ -342,7 +634,7 @@ exit=0
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087493 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666732 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -354,7 +646,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087523 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666740 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -366,7 +658,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087610 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666753 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -378,7 +670,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087642 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666761 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -390,7 +682,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087718 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666774 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -402,7 +694,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087748 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666794 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -414,7 +706,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087807 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666807 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -426,7 +718,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087835 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666815 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -438,7 +730,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1087994 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666828 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -450,7 +742,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1088024 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666836 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -462,7 +754,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1088094 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666849 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -474,10 +766,188 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=1088122 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666857 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
+exit=1
+```
+
+## fd-leak-on-failure
+
+### aarch64 native
+```
+PASS: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=0 (kernel: EFAULT, 0)
+PASS: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=0 (kernel: 0)
+PASS: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=0 (kernel: EFAULT, 0)
+PASS: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=3,4 (kernel: EAFNOSUPPORT, numbers written)
+PASS: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0x8 (kernel: 1, MSG_CTRUNC set)
+PASS: recvmsg with a too small control buffer: no descriptor kept leaked=0 (kernel: 0)
+exit=0
+```
+
+### aarch64 distro
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### aarch64 master
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### arm native
+```
+PASS: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=0 (kernel: EFAULT, 0)
+PASS: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=0 (kernel: 0)
+PASS: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=0 (kernel: EFAULT, 0)
+PASS: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=3,4 (kernel: EAFNOSUPPORT, numbers written)
+PASS: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0x8 (kernel: 1, MSG_CTRUNC set)
+PASS: recvmsg with a too small control buffer: no descriptor kept leaked=0 (kernel: 0)
+exit=0
+```
+
+### arm distro
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### arm master
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### x86_64 distro
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### x86_64 master
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### i386 distro
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### i386 master
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### s390x distro
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### s390x master
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### riscv64 distro
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### riscv64 master
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### ppc distro
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+```
+
+### ppc master
+```
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
 exit=1
 ```
 
@@ -697,7 +1167,7 @@ exit=1
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109dba tid=0x109dba
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f509 tid=0x37f509
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -706,7 +1176,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109dc2 tid=0x109dc2
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f50d tid=0x37f50d
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -715,7 +1185,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109dd6 tid=0x109dd6
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f513 tid=0x37f513
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -724,7 +1194,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e21 tid=0x109e21
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f51e tid=0x37f51e
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -733,7 +1203,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e2b tid=0x109e2b
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f522 tid=0x37f522
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -742,7 +1212,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e41 tid=0x109e41
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f528 tid=0x37f528
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -751,7 +1221,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e63 tid=0x109e63
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f533 tid=0x37f533
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -760,7 +1230,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e6b tid=0x109e6b
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f539 tid=0x37f539
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -769,7 +1239,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109e99 tid=0x109e99
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f545 tid=0x37f545
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -778,7 +1248,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109eb1 tid=0x109eb1
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f54b tid=0x37f54b
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -787,7 +1257,7 @@ exit=0
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0xef9e1000 tid=0x109eef
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x56f53700 tid=0x37f556
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=1
 ```
@@ -796,7 +1266,7 @@ exit=1
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x59f1000 tid=0x109f05
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x5cf53700 tid=0x37f55c
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=1
 ```
@@ -805,7 +1275,7 @@ exit=1
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109fa8 tid=0x109fa8
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f56a tid=0x37f56a
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -814,7 +1284,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x109fbe tid=0x109fbe
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f570 tid=0x37f570
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -823,7 +1293,7 @@ exit=0
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x7a01000 tid=0x10a007
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x7bf53700 tid=0x37f57b
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=1
 ```
@@ -832,8 +1302,138 @@ exit=1
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x23a01000 tid=0x10a023
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x81f53700 tid=0x37f581
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
+exit=1
+```
+
+## getsockopt-short-int
+
+### aarch64 native
+```
+PASS: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=0000 (kernel: 0000)
+PASS: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=000000
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=0
+```
+
+### aarch64 distro
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### aarch64 master
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### arm native
+```
+PASS: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=0000 (kernel: 0000)
+PASS: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=000000
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=0
+```
+
+### arm distro
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### arm master
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### x86_64 distro
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### x86_64 master
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### i386 distro
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### i386 master
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### s390x distro
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### s390x master
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### riscv64 distro
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### riscv64 master
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### ppc distro
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+```
+
+### ppc master
+```
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
 exit=1
 ```
 
@@ -1747,6 +2347,104 @@ FAIL: mremap(0, 8, 0xffffffff, 0)                          the process died of a
 exit=1
 ```
 
+## msgrcv-uninit-mtype
+
+### aarch64 native
+```
+PASS: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 0 of 4 calls, last value 0 (kernel: untouched, 0)
+exit=0
+```
+
+### aarch64 distro
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaaac6f02 (kernel: untouched, 0)
+exit=1
+```
+
+### aarch64 master
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xc2a07c41e (kernel: untouched, 0)
+exit=1
+```
+
+### arm native
+```
+PASS: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 0 of 4 calls, last value 0 (kernel: untouched, 0)
+exit=0
+```
+
+### arm distro
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaad4846 (kernel: untouched, 0)
+exit=1
+```
+
+### arm master
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0x5403e068 (kernel: untouched, 0)
+exit=1
+```
+
+### x86_64 distro
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 1 of 4 calls, last value 0 (kernel: untouched, 0)
+exit=1
+```
+
+### x86_64 master
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 1 of 4 calls, last value 0 (kernel: untouched, 0)
+exit=1
+```
+
+### i386 distro
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaadbb7b (kernel: untouched, 0)
+exit=1
+```
+
+### i386 master
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0x8fb4c2ec (kernel: untouched, 0)
+exit=1
+```
+
+### s390x distro
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaaab8827 (kernel: untouched, 0)
+exit=1
+```
+
+### s390x master
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xb3c48271a (kernel: untouched, 0)
+exit=1
+```
+
+### riscv64 distro
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 2 of 4 calls, last value 0xaaaac053a (kernel: untouched, 0)
+exit=1
+```
+
+### riscv64 master
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 2 of 4 calls, last value 0xbafc6fa42 (kernel: untouched, 0)
+exit=1
+```
+
+### ppc distro
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 4 of 4 calls, last value 0xaaac2d81 (kernel: untouched, 0)
+exit=1
+```
+
+### ppc master
+```
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 4 of 4 calls, last value 0x7f8217fe (kernel: untouched, 0)
+exit=1
+```
+
 ## msgsnd-size
 
 ### aarch64 native
@@ -1757,15 +2455,16 @@ exit=0
 
 ### aarch64 distro
 ```
-qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xec9c1b7f0000}
+qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe159311f0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
 
 ### aarch64 master
 ```
-PASS: msgsnd(msgsz = 100 MB)                               as the kernel (kernel: EINVAL)
-exit=0
+qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe5595eb80000}
+FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
+exit=1
 ```
 
 ### arm native
@@ -1790,14 +2489,14 @@ exit=1
 
 ### x86_64 distro
 ```
-qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf37f87ff0000}
+qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfa8997ff0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
 
 ### x86_64 master
 ```
-qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf482280f0000}
+qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf5a8774d0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
@@ -1818,30 +2517,29 @@ exit=1
 
 ### s390x distro
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf892d17f0000}
+qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf515331f0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
 
 ### s390x master
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf1d1dde20000}
+qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf69f852a0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
 
 ### riscv64 distro
 ```
-qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf53326ff0000}
+qemu-riscv64: QEMU internal SIGSEGV {code=ACCERR, addr=0xef6e6c200000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
 
 ### riscv64 master
 ```
-qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf9b550f70000}
-FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
-exit=1
+PASS: msgsnd(msgsz = 100 MB)                               as the kernel (kernel: EINVAL)
+exit=0
 ```
 
 ### ppc distro
@@ -2720,6 +3418,136 @@ FAIL: mremap of an unmapped page at 0x1000                 errno=1 (kernel: EFAU
 exit=1
 ```
 
+## rlimit-memory-not-applied
+
+### aarch64 native
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+PASS: getrlimit(RLIMIT_AS) shows the new limit             cur=268435456
+PASS: mmap(512 MB) fails under the 256 MB limit            mmap Cannot allocate memory
+exit=0
+```
+
+### aarch64 distro
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=18446744073709551615
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### aarch64 master
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=18446744073709551615
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### arm native
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+PASS: getrlimit(RLIMIT_AS) shows the new limit             cur=268435456
+PASS: mmap(512 MB) fails under the 256 MB limit            mmap Cannot allocate memory
+exit=0
+```
+
+### arm distro
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=4294967295
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### arm master
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=4294967295
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### x86_64 distro
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=18446744073709551615
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### x86_64 master
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=18446744073709551615
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### i386 distro
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=4294967295
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### i386 master
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=4294967295
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### s390x distro
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=18446744073709551615
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### s390x master
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=18446744073709551615
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### riscv64 distro
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=18446744073709551615
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### riscv64 master
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=18446744073709551615
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### ppc distro
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=4294967295
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
+### ppc master
+```
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=4294967295
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+```
+
 ## segv-code
 
 ### aarch64 native
@@ -2727,7 +3555,7 @@ exit=1
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xfac8b18d9007 (page 0xfac8b18d9000)
+PASS: si_addr of the unmapped read                         si_addr=0xf97edb781007 (page 0xf97edb781000)
 exit=0
 ```
 
@@ -2736,7 +3564,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xe4e292243007 (page 0xe4e292243000)
+PASS: si_addr of the unmapped read                         si_addr=0xf7ccdba90007 (page 0xf7ccdba90000)
 exit=0
 ```
 
@@ -2745,7 +3573,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf785ec1ed007 (page 0xf785ec1ed000)
+PASS: si_addr of the unmapped read                         si_addr=0xfdc40e19e007 (page 0xfdc40e19e000)
 exit=0
 ```
 
@@ -2754,7 +3582,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xef9ce007 (page 0xef9ce000)
+PASS: si_addr of the unmapped read                         si_addr=0xf70bd007 (page 0xf70bd000)
 exit=0
 ```
 
@@ -2781,7 +3609,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xfe0f30610007 (page 0xfe0f30610000)
+PASS: si_addr of the unmapped read                         si_addr=0xe373624d5007 (page 0xe373624d5000)
 exit=0
 ```
 
@@ -2790,7 +3618,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf1ff34346007 (page 0xf1ff34346000)
+PASS: si_addr of the unmapped read                         si_addr=0xf859f0344007 (page 0xf859f0344000)
 exit=0
 ```
 
@@ -2817,7 +3645,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf97a8cdcb000 (page 0xf97a8cdcb000)
+PASS: si_addr of the unmapped read                         si_addr=0xe288bfbb6000 (page 0xe288bfbb6000)
 exit=0
 ```
 
@@ -2826,7 +3654,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xe64efd5ac000 (page 0xe64efd5ac000)
+PASS: si_addr of the unmapped read                         si_addr=0xf59d3df7c000 (page 0xf59d3df7c000)
 exit=0
 ```
 
@@ -2835,7 +3663,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xe4095bf64007 (page 0xe4095bf64000)
+PASS: si_addr of the unmapped read                         si_addr=0xfc896767e007 (page 0xfc896767e000)
 exit=0
 ```
 
@@ -2844,7 +3672,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf23168096007 (page 0xf23168096000)
+PASS: si_addr of the unmapped read                         si_addr=0xf65611a4e007 (page 0xf65611a4e000)
 exit=0
 ```
 
@@ -3352,14 +4180,14 @@ exit=0
 
 ### aarch64 distro
 ```
-qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf84fbd66d000}
+qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf6edc65c8000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### aarch64 master
 ```
-qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf2828c601000}
+qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf2eb00c25000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
@@ -3386,14 +4214,14 @@ exit=1
 
 ### x86_64 distro
 ```
-qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfa6ae0177000}
+qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe861271d3000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### x86_64 master
 ```
-qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfbc999a31000}
+qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe98c0075d000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
@@ -3414,28 +4242,28 @@ exit=1
 
 ### s390x distro
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xe28e4f90e000}
+qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xe45559270000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### s390x master
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xe54ace078000}
+qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf6915809a000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### riscv64 distro
 ```
-qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf871f5119000}
+qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf400730bc000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### riscv64 master
 ```
-qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf4e19cca0000}
+qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf6fb1241d000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
@@ -3451,6 +4279,556 @@ exit=1
 ```
 qemu-ppc: QEMU internal SIGSEGV {code=ACCERR, addr=0x40803000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
+exit=1
+```
+
+## sysv-ipc-struct-be
+
+### aarch64 native
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701708
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673043 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=0
+```
+
+### aarch64 distro
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701708
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673047 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=0
+```
+
+### aarch64 master
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701708
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673053 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=0
+```
+
+### arm native
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701708
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673065 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=0
+```
+
+### arm distro
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
+FAIL: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
+FAIL: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701708
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673069 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=1
+```
+
+### arm master
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
+FAIL: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
+FAIL: msgctl(IPC_STAT): msg_stime after msgsnd             stime=-286331154
+FAIL: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=3 cbytes=0 lspid=16384 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=1
+```
+
+### x86_64 distro
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673086 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=0
+```
+
+### x86_64 master
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673092 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=0
+```
+
+### i386 distro
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673104 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=0
+```
+
+### i386 master
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673110 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=0
+```
+
+### s390x distro
+```
+FAIL: semctl(IPC_STAT): mode is 0600                       mode=0
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+FAIL: msgctl(IPC_STAT): mode is 0600                       mode=0
+FAIL: shmctl(IPC_STAT): mode is 0600                       mode=0
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
+FAIL: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=0 (kernel: 1, 3, own pid)
+FAIL: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=-1 errno=13 mode=0 (kernel: 0, 640)
+exit=1
+```
+
+### s390x master
+```
+FAIL: semctl(IPC_STAT): mode is 0600                       mode=0
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+FAIL: msgctl(IPC_STAT): mode is 0600                       mode=0
+FAIL: shmctl(IPC_STAT): mode is 0600                       mode=0
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673138 (kernel: 1, 3, own pid)
+FAIL: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=-1 errno=13 mode=0 (kernel: 0, 640)
+exit=1
+```
+
+### riscv64 distro
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701710 (now 1793701710)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701710
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701710
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701710
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673149 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=0
+```
+
+### riscv64 master
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701710 (now 1793701710)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701710
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701710
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701710
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673185 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=0
+```
+
+### ppc distro
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=-286331154 (now 1793701710)
+FAIL: semctl(IPC_STAT): sem_otime after semop              otime=-286331154
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701710
+FAIL: msgctl(IPC_STAT): msg_stime after msgsnd             stime=-286331154
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673226 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=1
+```
+
+### ppc master
+```
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=-286331154 (now 1793701710)
+FAIL: semctl(IPC_STAT): sem_otime after semop              otime=-286331154
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701710
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701710
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673253 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=1
+```
+
+## sysv-stat-any
+
+### aarch64 native
+```
+PASS: semctl(SEM_STAT_ANY)                                 ret=65563 errno=0 (kernel: >= 0)
+PASS: msgctl(MSG_STAT_ANY)                                 ret=163851 errno=0
+PASS: shmctl(SHM_STAT_ANY)                                 ret=98331 errno=0
+exit=0
+```
+
+### aarch64 distro
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### aarch64 master
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### arm native
+```
+PASS: semctl(SEM_STAT_ANY)                                 ret=65566 errno=0 (kernel: >= 0)
+PASS: msgctl(MSG_STAT_ANY)                                 ret=163854 errno=0
+PASS: shmctl(SHM_STAT_ANY)                                 ret=98338 errno=0
+exit=0
+```
+
+### arm distro
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### arm master
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### x86_64 distro
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### x86_64 master
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### i386 distro
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### i386 master
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### s390x distro
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### s390x master
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### riscv64 distro
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### riscv64 master
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### ppc distro
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+### ppc master
+```
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+```
+
+## tcp-udp-options-as-int
+
+### aarch64 native
+```
+PASS: getsockopt(TCP_INFO) returns the struct              ret=0 len=280 (kernel: >= 232)
+PASS: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=16 name=cubic (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+PASS: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=0 errno=0 (kernel: 0; qemu reads "cubi")
+PASS: the congestion control is cubic again                got 'cubic'
+PASS: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=0 errno=0 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=0
+```
+
+### aarch64 distro
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=cubi (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'reno'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### aarch64 master
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=cubi (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'reno'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### arm native
+```
+PASS: getsockopt(TCP_INFO) returns the struct              ret=0 len=280 (kernel: >= 232)
+PASS: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=16 name=cubic (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+PASS: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=0 errno=0 (kernel: 0; qemu reads "cubi")
+PASS: the congestion control is cubic again                got 'cubic'
+PASS: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=0 errno=0 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=0
+```
+
+### arm distro
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=cubi (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'reno'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### arm master
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=cubi (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'reno'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### x86_64 distro
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=cubi (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'reno'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### x86_64 master
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=cubi (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'reno'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### i386 distro
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=cubi (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'reno'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### i386 master
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=cubi (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'reno'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### s390x distro
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=ibuc (kernel: 16 'cubic')
+FAIL: setsockopt(TCP_CONGESTION, "reno")                   ret=-1
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'ibuc'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### s390x master
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=ibuc (kernel: 16 'cubic')
+FAIL: setsockopt(TCP_CONGESTION, "reno")                   ret=-1
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'ibuc'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### riscv64 distro
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=cubi (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'reno'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### riscv64 master
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=cubi (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'reno'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### ppc distro
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=ibuc (kernel: 16 'cubic')
+FAIL: setsockopt(TCP_CONGESTION, "reno")                   ret=-1
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'ibuc'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+```
+
+### ppc master
+```
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=ibuc (kernel: 16 'cubic')
+FAIL: setsockopt(TCP_CONGESTION, "reno")                   ret=-1
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'ibuc'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
 exit=1
 ```
 
