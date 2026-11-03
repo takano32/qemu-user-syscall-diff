@@ -21,6 +21,12 @@
 #if defined(IOCTL) && !defined(NOLIBC)
 #error "IOCTL mode needs the freestanding build (-DNOLIBC)"
 #endif
+#if defined(BITS) || defined(PATTERN) || defined(PATHS)
+/* round 3: one argument at a time varied around a baseline of valid
+ * arguments (flag bits, buffers full of a pattern, odd paths) */
+#define VARY 1
+#define ROUND2 1
+#endif
 #ifdef NOLIBC
 /* freestanding build (kernel tools/include/nolibc plus src/nolibc-shim.h):
  * for guests that have no C library cross compiler here (ppc64le, riscv64,
@@ -135,6 +141,9 @@ static int fd_reg, fd_pipe_r, fd_pipe_w, fd_epoll, fd_event;
 static char reg_path[] = "reg";
 static char link_path[] = "link";
 static char procexe_path[] = "/proc/self/exe";
+#endif
+#ifdef VARY
+static char *longpath;   /* 5000 x 'a', NUL terminated, in its own mapping */
 #endif
 
 struct V { const char *name; unsigned long v; };
@@ -274,6 +283,20 @@ static void setup(const char *wd)
         perror("symlink");
         exit(2);
     }
+#endif
+#ifdef VARY
+    if ((symlink("loop", "loop") != 0 && errno != EEXIST) ||
+        (symlink("nothing", "dangling") != 0 && errno != EEXIST)) {
+        perror("symlink");
+        exit(2);
+    }
+    longpath = mmap(NULL, 8192, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (longpath == MAP_FAILED) {
+        perror("mmap");
+        exit(2);
+    }
+    memset(longpath, 'a', 5000);
+    longpath[5000] = 0;
 #endif
     open_fds();
     (void)sv;
@@ -631,6 +654,202 @@ static void enumerate(const struct Ent *e)
     fflush(stdout);
 }
 
+#ifdef VARY
+/* ---- round 3: vary one argument around a baseline of valid ones ------- */
+
+static void fill_pattern(unsigned char b)
+{
+    memset(scratch, b, 2048);
+    memset(scratch + 2048, 0, 64);
+    memset(scratch + 2112, 0xAA, SCRATCH - 2112);
+    memcpy(scratch_ref, scratch, SCRATCH);
+}
+
+/* the baseline: F -> the descriptor kind chosen by fdsel, P and S -> scratch
+ * (a path "reg" when pathsel is 0), L -> lval, I -> ival */
+static void baseline_args(const char *kinds, int fdsel, unsigned long lval,
+                          unsigned long ival, unsigned long *a, const char **lab)
+{
+    static const char *fdn[4] = { "REG", "SOCK", "DIR", "CWD" };
+    int n = (int)strlen(kinds), i;
+
+    for (i = 0; i < n; i++) {
+        switch (kinds[i]) {
+        case 'F':
+            a[i] = fdsel == 0 ? (unsigned long)fd_reg : fdsel == 1 ? (unsigned long)fd_sock : fdsel == 2 ? (unsigned long)fd_dir : (unsigned long)-100L;
+            lab[i] = fdn[fdsel];
+            break;
+        case 'P': a[i] = (unsigned long)scratch; lab[i] = "OK"; break;
+        case 'S': a[i] = (unsigned long)reg_path; lab[i] = "REG"; break;
+        case 'L': a[i] = lval; lab[i] = lval == 8 ? "8" : lval == 72 ? "72" : "256"; break;
+        default: a[i] = ival; lab[i] = ival == 0 ? "0" : ival == 0x1000 ? "x1000" : "x900"; break;
+        }
+    }
+}
+
+static int has_kind(const char *kinds, char k)
+{
+    return strchr(kinds, k) != NULL;
+}
+
+static void emit(const struct Ent *e, unsigned long *a, const char **lab, int n, int vi, const char *vname)
+{
+    char labels[600];
+    int i;
+
+    labels[0] = 0;
+    for (i = 0; i < n; i++) {
+        if (i) {
+            strcat(labels, ",");
+        }
+        strcat(labels, i == vi ? vname : lab[i]);
+    }
+    if (n == 0) {
+        strcpy(labels, "-");
+    }
+    run_case(e, a, labels);
+}
+
+static void enumerate_vary(const struct Ent *e)
+{
+    const char *kinds = e->kinds;
+    int n = (int)strlen(kinds), fdsel, nfd = has_kind(kinds, 'F') ? 4 : 1;
+    unsigned long a[6];
+#if defined(BITS)
+    unsigned long save;
+    char nm[40];
+#endif
+    const char *lab[6];
+
+#if defined(BITS)
+    int k, i;
+    for (fdsel = 0; fdsel < nfd; fdsel++) {
+        baseline_args(kinds, fdsel, 8, 0, a, lab);
+        emit(e, a, lab, n, -1, "");
+        for (i = 0; i < n; i++) {
+            if (kinds[i] != 'I') {
+                continue;
+            }
+            save = a[i];
+            for (k = 0; k < 64; k++) {
+                if (k > 31 && k != 32 && k != 40 && k != 63) {
+                    continue;
+                }
+                a[i] = 1UL << k;
+                snprintf(nm, sizeof(nm), "bit%d", k);
+                emit(e, a, lab, n, i, nm);
+            }
+            a[i] = 0xffffffffUL; emit(e, a, lab, n, i, "x_ffffffff");
+            a[i] = ~0UL;         emit(e, a, lab, n, i, "x_all");
+            a[i] = 0x7fffffffUL; emit(e, a, lab, n, i, "x_7fffffff");
+            a[i] = 0x55555555UL; emit(e, a, lab, n, i, "x_5555");
+            a[i] = 0xaaaaaaaaUL; emit(e, a, lab, n, i, "x_aaaa");
+            a[i] = save;
+        }
+    }
+#elif defined(PATTERN)
+    static const unsigned char pats[] = { 0xff, 0x7f, 0x80, 0x01, 0x41, 0x2f, 0x00, 0x10 };
+    static const unsigned long lens[] = { 8, 72, 256 };
+    unsigned pi, li;
+
+    for (fdsel = 0; fdsel < nfd; fdsel++) {
+        for (pi = 0; pi < sizeof(pats); pi++) {
+            fill_pattern(pats[pi]);
+            for (li = 0; li < (has_kind(kinds, 'L') ? 3u : 1u); li++) {
+                static const unsigned long ivs[] = { 0, 0x1000 };
+                unsigned ii;
+
+                for (ii = 0; ii < (has_kind(kinds, 'I') ? 2u : 1u); ii++) {
+                    char tag[48];
+                    int j;
+                    const char *l2[6];
+
+                    baseline_args(kinds, fdsel, lens[li], ivs[ii], a, lab);
+                    snprintf(tag, sizeof(tag), "pat%02x", pats[pi]);
+                    for (j = 0; j < n; j++) {
+                        l2[j] = kinds[j] == 'P' ? tag : lab[j];
+                        if (kinds[j] == 'S') {
+                            a[j] = (unsigned long)scratch;
+                            l2[j] = tag;
+                        }
+                    }
+                    emit(e, a, l2, n, -1, "");
+                }
+            }
+        }
+    }
+    fill_pattern(0);
+    memset(scratch, 0, 64);
+    memset(scratch + 64, 0xAA, SCRATCH - 64);
+    memcpy(scratch_ref, scratch, SCRATCH);
+#elif defined(PATHS)
+    static const struct { const char *n; const char *p; } paths[] = {
+        { "empty", "" }, { "reg", "reg" }, { "link", "link" }, { "regslash", "reg/" },
+        { "reg_x", "reg/x" }, { "dot", "." }, { "dotdot", ".." }, { "slash", "/" },
+        { "dslash", "//" }, { "loop", "loop" }, { "dangling", "dangling" },
+        { "nonexist", "nonexist" }, { "deep_missing", "a/b/c/d" }, { "dotslash", "./reg" },
+        { "slashdot", "reg/." }, { "trail_dots", "..." },
+        { "exe", "/proc/self/exe" }, { "fd0", "/proc/self/fd/0" }, { "fddir", "/proc/self/fd" },
+        { "maps", "/proc/self/maps" }, { "cwd", "/proc/self/cwd" }, { "root", "/proc/self/root/" },
+        { "mem", "/proc/self/mem" }, { "status", "/proc/self/status" }, { "stat", "/proc/self/stat" },
+        { "auxv", "/proc/self/auxv" }, { "cmdline", "/proc/self/cmdline" },
+        { "environ", "/proc/self/environ" }, { "comm", "/proc/self/comm" },
+        { "limits", "/proc/self/limits" }, { "mountinfo", "/proc/self/mountinfo" },
+        { "smaps", "/proc/self/smaps_rollup" }, { "task", "/proc/self/task" },
+        { "selfdir", "/proc/self" }, { "thread", "/proc/thread-self/comm" },
+        { "cpuinfo", "/proc/cpuinfo" }, { "meminfo", "/proc/meminfo" }, { "version", "/proc/version" },
+        { "sysfs_cpu", "/sys/devices/system/cpu/online" }, { "devnull", "/dev/null" },
+        { "devzero", "/dev/zero" }, { "ptmx", "/dev/ptmx" }, { "devtty", "/dev/tty" },
+        { "devfull", "/dev/full" }, { "devurandom", "/dev/urandom" },
+        { "netdev", "/proc/net/dev" }, { "pidmax", "/proc/sys/kernel/pid_max" },
+        { "ostype", "/proc/sys/kernel/ostype" }, { "stdin_ns", "/proc/self/ns/pid" },
+        { "exe_slash", "/proc/self/exe/" }, { "exe_x", "/proc/self/exe/x" },
+        { "name255", NULL }, { "name256", NULL }, { "path4095", NULL },
+        { "path4096", NULL }, { "path5000", NULL },
+    };
+    unsigned pi, ii;
+    static const unsigned long ivs[] = { 0, 0x1000, 0x900 };
+    static char buf[5200];
+
+    for (fdsel = 0; fdsel < nfd; fdsel++) {
+        for (pi = 0; pi < sizeof(paths) / sizeof(paths[0]); pi++) {
+            const char *p = paths[pi].p;
+            int j, ni = has_kind(kinds, 'I') ? 3 : 1;
+
+            if (!has_kind(kinds, 'S')) {
+                break;
+            }
+            if (!p) {
+                int len = !strcmp(paths[pi].n, "name255") ? 255 : !strcmp(paths[pi].n, "name256") ? 256 :
+                          !strcmp(paths[pi].n, "path4095") ? 4095 : !strcmp(paths[pi].n, "path4096") ? 4096 : 5000;
+                if (len == 5000) {
+                    p = longpath;
+                } else {
+                    memset(buf, 'a', (size_t)len);
+                    buf[len] = 0;
+                    p = buf;
+                }
+            }
+            for (ii = 0; ii < (unsigned)ni; ii++) {
+                const char *l2[6];
+
+                baseline_args(kinds, fdsel, 8, ivs[ii], a, lab);
+                for (j = 0; j < n; j++) {
+                    l2[j] = lab[j];
+                    if (kinds[j] == 'S') {
+                        a[j] = (unsigned long)p;
+                        l2[j] = paths[pi].n;
+                    }
+                }
+                emit(e, a, l2, n, -1, "");
+            }
+        }
+    }
+#endif
+    fflush(stdout);
+}
+#endif
+
 #ifdef IOCTL
 struct IoctlReq { const char *name; unsigned long req; };
 static const struct IoctlReq ioctl_reqs[] = {
@@ -706,7 +925,11 @@ int main(int argc, char **argv)
             }
         }
         if (want) {
+#ifdef VARY
+            enumerate_vary(&tab[i]);
+#else
             enumerate(&tab[i]);
+#endif
         }
     }
     return 0;
