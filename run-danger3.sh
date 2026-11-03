@@ -4,6 +4,9 @@
 # run-danger.sh (--network none, read-only root, 128 MB tmpfs, memory and pid
 # limits, docker's default capabilities, no --privileged).
 #   MODES="PATTERN BITS"  ARCHS="aarch64 arm"
+#   QEMU_RUNS="1 2"   how many runs of each qemu (BITS takes about 16 minutes per qemu run in the
+#                     container; QEMU_RUNS=1 runs each once and make-results3.sh then uses that file twice,
+#                     so rows that differ between two runs of the same binary cannot be dropped)
 #   QEMU_TIP_DIR  upstream master build directory (qemu-<arch> inside)
 # Output: build/sweep-out/d3-<mode>-<arch>-<native|distro|tip><n>.tsv
 set -u
@@ -26,9 +29,9 @@ for mode in ${MODES:-PATTERN BITS}; do
     bin=/b/sweepd3-$mode-$arch
     t=d3-$mode-$arch
     for i in 1 2; do [ -s $S/$t-native$i.tsv ] || box $S/$t-native$i.tsv --entrypoint $bin qusd-empty /w; done
-    for i in 1 2; do [ -s $S/$t-distro$i.tsv ] || box $S/$t-distro$i.tsv -v /usr/bin/qemu-$arch:/q:ro --entrypoint /q qusd-empty $bin /w; done
+    for i in ${QEMU_RUNS:-1 2}; do [ -s $S/$t-distro$i.tsv ] || box $S/$t-distro$i.tsv -v /usr/bin/qemu-$arch:/q:ro --entrypoint /q qusd-empty $bin /w; done
     if [ -x $TIP/qemu-$arch ]; then
-        for i in 1 2; do [ -s $S/$t-tip$i.tsv ] || box $S/$t-tip$i.tsv -v /usr:/usr:ro -v /lib:/lib:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+        for i in ${QEMU_RUNS:-1 2}; do [ -s $S/$t-tip$i.tsv ] || box $S/$t-tip$i.tsv -v /usr:/usr:ro -v /lib:/lib:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
             -v $TIP:/qm:ro --entrypoint /qm/qemu-$arch qusd-empty $bin /w; done
     fi
     wc -l $S/$t-*.tsv

@@ -14,7 +14,12 @@ for t in b3 d3; do
             [ -s $S/$t-$mode-$arch-native2.tsv ] || continue
             args=""
             for ver in distro tip; do
-                [ -s $S/$t-$mode-$arch-${ver}2.tsv ] && args="$args $ver $S/$t-$mode-$arch-${ver}1.tsv $S/$t-$mode-$arch-${ver}2.tsv"
+                if [ -s $S/$t-$mode-$arch-${ver}2.tsv ]; then
+                    args="$args $ver $S/$t-$mode-$arch-${ver}1.tsv $S/$t-$mode-$arch-${ver}2.tsv"
+                elif [ -s $S/$t-$mode-$arch-${ver}1.tsv ]; then
+                    # a single run (QEMU_RUNS=1): the same file twice
+                    args="$args $ver $S/$t-$mode-$arch-${ver}1.tsv $S/$t-$mode-$arch-${ver}1.tsv"
+                fi
             done
             python3 -I sweep-compare.py $S/$t-$mode-$arch-native1.tsv $S/$t-$mode-$arch-native2.tsv $args > results/$pre-$mode-$arch.md 2>&1
         done

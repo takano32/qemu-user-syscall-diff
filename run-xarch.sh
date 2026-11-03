@@ -6,7 +6,9 @@
 #   ARCHS="s390x ppc64le ..."   (default: aarch64 as the reference only)
 #   ROUND=2   fd kinds of round 2 (-DROUND2)
 #   QEMU_MASTER_DIR  directory holding master qemu-<arch> builds in subdirs
-#   ONLY=distro|master   run only one of the two
+#   ONLY=distro|master|tip   run only one of the three
+#   tip = upstream master head (QEMU_TIP_DIR, default ~/GitHub/qemu-tip/build; qemu-<arch> inside),
+#         output files are named tip1/tip2 so they do not mix with the older master builds
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here"
@@ -21,6 +23,7 @@ fi
 S=${SWEEP_OUT:-$here/build/sweep-out}
 mkdir -p "$S"
 QM=${QEMU_MASTER_DIR:-$HOME/GitHub/qemu}
+TIP=${QEMU_TIP_DIR:-$HOME/GitHub/qemu-tip/build}
 
 master_bin() { # arch -> path of master qemu or empty
     case $1 in
@@ -42,6 +45,11 @@ for arch in ${ARCHS:-aarch64}; do
     bin=$here/build/sweep-nolibc-$arch-r$round
     if [ "$arch" = aarch64 ] || [ "$arch" = arm ]; then
         for i in 1 2; do [ -s $S/$tag-$arch-native$i.tsv ] || run $S/$tag-$arch-native$i.tsv $bin env; done
+    fi
+    if [ "${ONLY:-}" = tip ]; then
+        for i in 1 2; do [ -s $S/$tag-$arch-tip$i.tsv ] || run $S/$tag-$arch-tip$i.tsv $bin $TIP/qemu-$arch; done
+        wc -l $S/$tag-$arch-tip*.tsv
+        continue
     fi
     if [ "${ONLY:-distro}" != master ]; then
         for i in 1 2; do [ -s $S/$tag-$arch-distro$i.tsv ] || run $S/$tag-$arch-distro$i.tsv $bin qemu-$arch; done
