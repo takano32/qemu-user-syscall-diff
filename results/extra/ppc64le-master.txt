@@ -1,0 +1,274 @@
+### alloca-more
+FAIL: recvfrom(addrlen = 0x7fffffff)                       the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_getaffinity(len = 0x7ffffff0)                  the process died of signal 11 (kernel: it returns)
+FAIL: sched_setaffinity(len = 0x10000000)                  the process died of signal 11 (kernel: it returns)
+exit=1
+### alloca-sizes
+FAIL: bind(fd, buf, 0x7fffffff)                            = killed by signal 11 (kernel: errno Invalid argument)
+FAIL: recvmsg(.., msg_controllen=0x40000000, DONTWAIT)     = killed by signal 11 (kernel: errno Resource temporarily unavailable)
+FAIL: recvmmsg: zero iovlen, then huge msg_controllen      = killed by signal 11 (kernel: errno Resource temporarily unavailable)
+exit=1
+### be-can-alg-cmsg
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+### be-sockaddr-cmsg
+PASS: getsockname reports the scope id of a link-local address bind=0 scope_id=2 (want 2)
+PASS: bind(AF_VSOCK, port 80) is refused for a normal user ret=-1 errno=13 (kernel: EACCES)
+PASS: bind(AF_VSOCK, port 0x4000) works                    ret=0 errno=0
+PASS: sendmsg with IP_TOS and IP_TTL ancillary data        ret=1 errno=0 (kernel: 1)
+exit=0
+### clock-getres-efault
+PASS: clock_getres(REALTIME, &ts)        = 0
+PASS: clock_getres(REALTIME, NULL)       = 0
+FAIL: clock_getres(REALTIME, (void *)1)  = 0 (kernel: -1 Bad address)
+FAIL: clock_getres(REALTIME, PROT_NONE page) = 0 (kernel: -1 Bad address)
+exit=1
+### clone-flags
+FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
+FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
+FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=346651 errno=0
+FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
+FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
+FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
+exit=1
+### fd-leak-on-failure
+FAIL: pipe2(bad pointer) leaves no descriptor              ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: pipe2(bad pointer, O_CLOEXEC) leaves none            leaked=2 (kernel: 0)
+FAIL: socketpair(bad pointer) leaves no descriptor         ret=-1 leaked=2 (kernel: EFAULT, 0)
+FAIL: socketpair(AF_UNSPEC) failure writes the reserved numbers ret=-1 sv=-7,-7 (kernel: EAFNOSUPPORT, numbers written)
+FAIL: recvmsg with a too small control buffer: MSG_CTRUNC  ret=1 msg_flags=0 (kernel: 1, MSG_CTRUNC set)
+FAIL: recvmsg with a too small control buffer: no descriptor kept leaked=1 (kernel: 0)
+exit=1
+### flags-dropped
+FAIL: epoll_create1(BAD)                                   = 3 (kernel: -1 Invalid argument)
+FAIL: socket(AF_UNIX, SOCK_STREAM|BAD)                     = 4 (kernel: -1 Invalid argument)
+FAIL: socketpair(AF_UNIX, SOCK_STREAM|BAD)                 = 0 (kernel: -1 Invalid argument)
+PASS: eventfd2(0, BAD)                                     = -1 Invalid argument
+FAIL: timerfd_create(MONOTONIC, BAD)                       = 7 (kernel: -1 Invalid argument)
+FAIL: inotify_init1(BAD)                                   = 8 (kernel: -1 Invalid argument)
+PASS: dup3(0, 20, BAD)                                     = -1 Invalid argument
+FAIL: pipe2(BAD)                                           = 0 (kernel: -1 Invalid argument)
+exit=1
+### futex-endian
+PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
+PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x54a5d tid=0x54a5d
+PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
+exit=0
+### getsockopt-short-int
+FAIL: getsockopt(SO_REUSEADDR, len 2): second byte written len=2 bytes=00e5 (kernel: 0000)
+FAIL: getsockopt(SO_REUSEADDR, len 3): bytes 1 and 2 written len=3 bytes=00e5e5
+PASS: getsockopt(SO_TYPE, len 8) returns 4                 len=4
+exit=1
+### getsockopt-timeo
+FAIL: getsockopt(SO_SNDTIMEO) value                        ret=0 sec=0 usec=0 len=0 (kernel: 2 250000 16)
+FAIL: getsockopt(SO_SNDTIMEO) length                       len=0
+PASS: setsockopt(SO_RCVTIMEO_NEW, 1.5 s)                   = 0
+FAIL: getsockopt(SO_RCVTIMEO_NEW) value                    ret=0 sec=0 usec=0 len=0 (kernel: 1 500000 16)
+FAIL: getsockopt(SO_RCVTIMEO_NEW) length                   len=0
+exit=1
+### ill-code
+SKIP: only arm and aarch64 report ILL_ILLOPC
+exit=0
+### ioctl-ifconf-badbuf
+qemu-ppc64le: QEMU internal SIGSEGV {code=MAPERR, addr=(nil)}
+PASS: SIOCGIFCONF with a good buffer                       len=360
+FAIL: SIOCGIFCONF with ifc_buf = 1                         the process died of a signal (kernel: EFAULT)
+exit=1
+### ioctl-termio
+FAIL: TCGETA returns 0                                     ret=-1
+FAIL: TCGETA fills c_cflag/c_lflag                         c_cflag=0xaaaa c_lflag=0xaaaa
+FAIL: TCGETA fills c_cc (VINTR = ^C)                       c_cc[0]=0xaa
+FAIL: TCSETA changes only ECHO (seen by TCGETS)            ret=-1 c_lflag=0x5cf (kernel: 0xaaa2)
+exit=1
+### iovec-partial-pipe
+FAIL: writev(pipe, [good 4, bad 4])                        ret=4 errno=0
+FAIL:   bytes in the pipe afterwards                       4 (kernel: 0)
+FAIL: readv(pipe, [good 4, bad 4]) with 10 bytes queued    ret=4 errno=0
+PASS:   bytes left in the pipe                             10 (kernel: 10)
+FAIL: sendmsg(unix stream, [good 4, bad 4])                ret=4 errno=0
+exit=1
+### kill-blocked-sync-signal
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+PASS: blocked SIGFPE sent with kill(getpid()) is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+### mips-si-code
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+### mprotect-overflow
+FAIL: mprotect(0, (size_t)-1, PROT_NONE)                   the process died of a signal (kernel: ENOMEM)
+PASS: mprotect(mapping, 2^64 - pagesize + 1, PROT_READ)    ENOMEM (kernel: ENOMEM)
+exit=1
+### mremap-assert
+FAIL: mremap(0, 8, 0, MREMAP_MAYMOVE)                      wrong result (kernel: EINVAL)
+exit=1
+### msgrcv-uninit-mtype
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 4 of 4 calls, last value 0xbd9632707 (kernel: untouched, 0)
+exit=1
+### msgsnd-size
+PASS: msgsnd(msgsz = 100 MB)                               as the kernel (kernel: EINVAL)
+exit=0
+### netlink-unsupported
+FAIL: socket(NETLINK_GENERIC)                              Protocol not supported
+FAIL: socket(NETLINK_NETFILTER)                            Protocol not supported
+FAIL: socket(NETLINK_SOCK_DIAG)                            Protocol not supported
+FAIL: send(NETLINK_ROUTE, unknown message type)            ret=-1 Operation not supported
+FAIL:   reply is NLMSG_ERROR                               n=-1
+exit=1
+### newfstatat-null-path
+PASS: newfstatat(fd, "", &st, AT_EMPTY_PATH)               = 0
+PASS: statx(fd, NULL, AT_EMPTY_PATH, ..)                   = 0
+FAIL: newfstatat(fd, NULL, &st, AT_EMPTY_PATH)             = -1 Bad address (kernel: 0)
+PASS: newfstatat(fd, NULL, &st, 0)                         = -1 Bad address
+exit=1
+### nice-return-value
+FAIL: nice(1)                                              = 19 (kernel: 0)
+FAIL: nice(0)                                              = 19 (kernel: 0)
+FAIL: nice(0x7fffffff)                                     = -1 Operation not permitted (kernel: 0)
+exit=1
+### noop-skips-fd-check
+FAIL: mq_getsetattr(/dev/null fd, NULL, NULL)              = 0 (kernel: -1 Bad file descriptor)
+FAIL: mq_getsetattr(closed fd, NULL, NULL)                 = 0 (kernel: -1 Bad file descriptor)
+FAIL: recvmmsg(/dev/null fd, vec, 0, 0, NULL)              = 0 (kernel: -1 Socket operation on non-socket)
+FAIL: recvmmsg(closed fd, vec, 0, 0, NULL)                 = 0 (kernel: -1 Bad file descriptor)
+exit=1
+### recvmmsg-timeout
+FAIL: recvmmsg(vlen 2, timeout 1 ns), two datagrams queued ret=2 (kernel: 1)
+FAIL: recvmmsg with tv_nsec = 2e9                          ret=-1 errno=11 (kernel: EINVAL)
+FAIL: recvmmsg with an unreadable timeout                  ret=-1 errno=11 (kernel: EFAULT)
+exit=1
+### reserved-va-holes
+PASS: mprotect over mapping + hole                         ret=-1 errno=12 (kernel: ENOMEM)
+PASS: msync over mapping + hole                            ret=-1 errno=12 (kernel: ENOMEM)
+PASS: mlock over mapping + hole                            ret=-1 errno=12 (kernel: ENOMEM)
+PASS: munmap of an unmapped page at 0x1000                 ret=0 errno=0 (kernel: 0)
+PASS: mremap of an unmapped page at 0x1000                 errno=14 (kernel: EFAULT)
+exit=0
+### rlimit-memory-not-applied
+PASS: setrlimit(RLIMIT_AS, 256 MB)                         ret=0
+FAIL: getrlimit(RLIMIT_AS) shows the new limit             cur=18446744073709551615
+FAIL: mmap(512 MB) fails under the 256 MB limit            mmap succeeded
+exit=1
+### segv-code
+FAIL: read of a PROT_NONE page: si_code                    si_code=1 (kernel: 2)
+FAIL: write to a read-only page: si_code                   si_code=1 (kernel: 2)
+PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
+PASS: si_addr of the unmapped read                         si_addr=0xe1434560b007 (page 0xe1434560b000)
+exit=1
+### sigaltstack-zero
+FAIL: sigaltstack(&{0, 0, 0}, NULL), none installed        = -1 Cannot allocate memory (kernel: 0)
+exit=1
+### signal-numbers
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+### signalfd-int
+PASS: signalfd: read                                       ret=128
+PASS: signalfd: ssi_int of sigqueue(sival_int 99)          ssi_int=99 ssi_ptr=0x63
+exit=0
+### sigqueue-chld-io
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+### size-arg-not-validated
+PASS: signalfd4(-1, &mask, sizemask=8, 0)                  = 5
+FAIL: signalfd4(-1, &mask, sizemask=0, 0)                  = 6 (kernel: -1 Invalid argument)
+FAIL: signalfd4(-1, &mask, sizemask=1, 0)                  = 7 (kernel: -1 Invalid argument)
+PASS: sched_getattr(0, attr, 56, 0)                        = 0
+PASS: sched_getattr(0, attr, 4096, 0)                      = 0
+FAIL: sched_getattr(0, attr, 4097, 0)                      = 0 (kernel: -1 Invalid argument)
+FAIL: sched_getattr(0, attr, 8192, 0)                      = 0 (kernel: -1 Invalid argument)
+PASS: setsockopt(SO_REUSEADDR, &one, optlen=4)             = 0
+FAIL: setsockopt(SO_REUSEADDR, &one, optlen=-1)            = 0 (kernel: -1 Invalid argument)
+FAIL: fstatfs64(fd, sz=0, buf)                             = 0 (kernel: -1 Invalid argument)
+FAIL: fstatfs64(fd, sz=1, buf)                             = 0 (kernel: -1 Invalid argument)
+FAIL: fstatfs64(fd, sz=1000, buf)                          = 0 (kernel: -1 Invalid argument)
+FAIL: signalfd(-1, &mask, sizemask=0)                      = 9 (kernel: -1 Invalid argument)
+exit=1
+### sockopt-filter-len
+qemu-ppc64le: QEMU internal SIGSEGV {code=MAPERR, addr=0xec279c6cb000}
+FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
+exit=1
+### sysv-ipc-struct-be
+PASS: semctl(IPC_STAT): mode is 0600                       mode=600
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712381 (now 1793712381)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712381
+PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712381
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712382
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=350487 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
+exit=0
+### sysv-stat-any
+FAIL: semctl(SEM_STAT_ANY)                                 ret=-1 errno=22 (kernel: >= 0)
+FAIL: msgctl(MSG_STAT_ANY)                                 ret=-1 errno=22
+FAIL: shmctl(SHM_STAT_ANY)                                 ret=-1 errno=22
+exit=1
+### tcp-udp-options-as-int
+FAIL: getsockopt(TCP_INFO) returns the struct              ret=0 len=4 (kernel: >= 232)
+FAIL: getsockopt(TCP_CONGESTION) returns the name          ret=0 len=4 name=cubi (kernel: 16 'cubic')
+PASS: setsockopt(TCP_CONGESTION, "reno")                   ret=0
+FAIL: setsockopt(TCP_CONGESTION, "cubic") (5 bytes)        ret=-1 errno=2 (kernel: 0; qemu reads "cubi")
+FAIL: the congestion control is cubic again                got 'reno'
+FAIL: setsockopt(TCP_FASTOPEN_KEY, 16 bytes)               ret=-1 errno=22 (kernel: 0)
+PASS: setsockopt(TCP_NODELAY, optlen 1) is EINVAL like the kernel ret=-1 errno=22
+exit=1
+### timer-siginfo-id
+PASS: timer_create                                         
+PASS: timer signal delivered                               n=1
+PASS: si_code is SI_TIMER                                  si_code=-2
+FAIL: si_timerid equals the timer_t timer_create returned  si_timerid=0 timer_t=0xcaf0000
+PASS: si_value passed through                              7
+exit=1
+### unimplemented-by-design
+FAIL: clone3(args, 64)                                     = -1 Function not implemented (kernel: 1)
+FAIL: process_vm_readv(self, 4 bytes)                      = -1 Function not implemented (kernel: 4)
+FAIL: process_vm_writev(self, 4 bytes)                     = -1 Function not implemented (kernel: 4)
+FAIL: get_robust_list(0, &head, &len)                      = -1 Function not implemented (kernel: 0)
+FAIL: set_robust_list(NULL, 3 pointers)                    = -1 Function not implemented (kernel: 0)
+FAIL: futex_waitv(NULL, 0, 0, NULL, 0)                     = -1 Function not implemented (kernel: -1 Invalid argument)
+FAIL: robust mutex whose owner thread died: lock           returned 110 (ETIMEDOUT; kernel: EOWNERDEAD)
+exit=1
+### zero-size-and-int-len
+FAIL: getdents64(dirfd, buf, 0)                            = -1 Cannot allocate memory (kernel: -1 Invalid argument)
+FAIL: setsockopt(SO_ATTACH_FILTER, len 0)                  = -1 Cannot allocate memory (kernel: -1 Invalid argument)
+FAIL: readlinkat(link, buf, bufsiz = -1)                   = -1 Bad address (kernel: -1 Invalid argument)
+PASS: readlinkat(link, buf, 0)                             = -1 Invalid argument
+exit=1

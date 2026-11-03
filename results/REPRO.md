@@ -280,6 +280,248 @@ FAIL: recvmmsg: zero iovlen, then huge msg_controllen      = killed by signal 11
 exit=1
 ```
 
+## be-can-alg-cmsg
+
+### aarch64 native
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### aarch64 distro
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### aarch64 master
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### arm native
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### arm distro
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### arm master
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### x86_64 distro
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### x86_64 master
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### i386 distro
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### i386 master
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### s390x distro
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+FAIL: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=-1 errno=22 (kernel: 0)
+FAIL: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=22 (kernel: ENOENT)
+FAIL: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=-22 n=0 tos=0xffffffff (kernel: 0x10)
+FAIL: sendmsg cmsg IP_TTL=33 reaches the receiver          r=-22 n=0 ttl=-1 (kernel: 33)
+FAIL: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=-19 n=0 (kernel: sent, 1 datagram; r<0 is -errno)
+FAIL: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=-22 n=0 tclass=0xffffffff (kernel: 0x20)
+FAIL: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=0 (kernel: 44)
+FAIL: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=-19 n=0 (kernel: sent, 1 datagram)
+FAIL: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=1 (kernel: 3)
+exit=1
+```
+
+### s390x master
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+FAIL: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=-1 errno=22 (kernel: 0)
+FAIL: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=22 (kernel: ENOENT)
+FAIL: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=-22 n=0 tos=0xffffffff (kernel: 0x10)
+FAIL: sendmsg cmsg IP_TTL=33 reaches the receiver          r=-22 n=0 ttl=-1 (kernel: 33)
+FAIL: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=-19 n=0 (kernel: sent, 1 datagram; r<0 is -errno)
+FAIL: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=-22 n=0 tclass=0xffffffff (kernel: 0x20)
+FAIL: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=0 (kernel: 44)
+FAIL: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=-19 n=0 (kernel: sent, 1 datagram)
+FAIL: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=1 (kernel: 3)
+exit=1
+```
+
+### riscv64 distro
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### riscv64 master
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+PASS: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=0 errno=0 (kernel: 0)
+PASS: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=2 (kernel: ENOENT)
+PASS: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=0 n=1 tos=0x10 (kernel: 0x10)
+PASS: sendmsg cmsg IP_TTL=33 reaches the receiver          r=0 n=1 ttl=33 (kernel: 33)
+PASS: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=0 n=1 (kernel: sent, 1 datagram; r<0 is -errno)
+PASS: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=0 n=1 tclass=0x20 (kernel: 0x20)
+PASS: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=44 (kernel: 44)
+PASS: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=0 n=1 (kernel: sent, 1 datagram)
+PASS: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=3 (kernel: 3)
+exit=0
+```
+
+### ppc distro
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+FAIL: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=-1 errno=22 (kernel: 0)
+FAIL: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=22 (kernel: ENOENT)
+FAIL: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=-22 n=0 tos=0xffffffff (kernel: 0x10)
+FAIL: sendmsg cmsg IP_TTL=33 reaches the receiver          r=-22 n=0 ttl=-1 (kernel: 33)
+FAIL: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=-19 n=0 (kernel: sent, 1 datagram; r<0 is -errno)
+FAIL: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=-22 n=0 tclass=0xffffffff (kernel: 0x20)
+FAIL: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=0 (kernel: 44)
+FAIL: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=-19 n=0 (kernel: sent, 1 datagram)
+FAIL: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=1 (kernel: 3)
+exit=1
+```
+
+### ppc master
+```
+SKIP: no vcan0 in this network namespace (CAN checks need one)
+FAIL: bind(AF_ALG hash sha256, feat=0 mask=0x1000)         ret=-1 errno=22 (kernel: 0)
+FAIL: bind(AF_ALG hash sha256, feat=mask=0x1000) is ENOENT ret=-1 errno=22 (kernel: ENOENT)
+FAIL: sendmsg cmsg IP_TOS=0x10 reaches the receiver        r=-22 n=0 tos=0xffffffff (kernel: 0x10)
+FAIL: sendmsg cmsg IP_TTL=33 reaches the receiver          r=-22 n=0 ttl=-1 (kernel: 33)
+FAIL: sendmsg cmsg IP_PKTINFO{ifindex=lo}                  r=-19 n=0 (kernel: sent, 1 datagram; r<0 is -errno)
+FAIL: sendmsg cmsg IPV6_TCLASS=0x20 reaches the receiver   r=-22 n=0 tclass=0xffffffff (kernel: 0x20)
+FAIL: sendmsg cmsg IPV6_HOPLIMIT=44 reaches the receiver   r=0 n=1 hoplimit=0 (kernel: 44)
+FAIL: sendmsg cmsg IPV6_PKTINFO{ifindex=lo}                r=-19 n=0 (kernel: sent, 1 datagram)
+FAIL: sendmsg cmsg UDP_SEGMENT=2 splits 6 bytes in 3       r=0 n=1 (kernel: 3)
+exit=1
+```
+
 ## be-sockaddr-cmsg
 
 ### aarch64 native
@@ -583,11 +825,11 @@ exit=1
 
 ### aarch64 native
 ```
-PASS: clone(CLONE_VM | SIGCHLD)                            ret=3666692 errno=0
-PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=3666693 errno=0
-PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=3666694 errno=0
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666695 errno=0
-PASS: clone(SIGRTMIN as exit signal)                       ret=3666696 errno=0
+PASS: clone(CLONE_VM | SIGCHLD)                            ret=451221 errno=0
+PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=451222 errno=0
+PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=451223 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451224 errno=0
+PASS: clone(SIGRTMIN as exit signal)                       ret=451225 errno=0
 PASS: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=1
 PASS: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=1
 exit=0
@@ -598,7 +840,7 @@ exit=0
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666702 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451231 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -610,7 +852,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666710 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451239 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -619,11 +861,11 @@ exit=1
 
 ### arm native
 ```
-PASS: clone(CLONE_VM | SIGCHLD)                            ret=3666722 errno=0
-PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=3666723 errno=0
-PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=3666724 errno=0
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666725 errno=0
-PASS: clone(SIGRTMIN as exit signal)                       ret=3666726 errno=0
+PASS: clone(CLONE_VM | SIGCHLD)                            ret=451251 errno=0
+PASS: clone(CLONE_PARENT | SIGCHLD)                        ret=451252 errno=0
+PASS: clone(CLONE_UNTRACED | SIGCHLD)                      ret=451253 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451254 errno=0
+PASS: clone(SIGRTMIN as exit signal)                       ret=451255 errno=0
 PASS: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=1
 PASS: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=1
 exit=0
@@ -634,7 +876,7 @@ exit=0
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666732 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451261 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -646,7 +888,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666740 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451269 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -658,7 +900,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666753 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451284 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -670,7 +912,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666761 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451292 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -682,7 +924,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666774 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451305 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -694,7 +936,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666794 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451313 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -706,7 +948,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666807 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451326 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -718,7 +960,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666815 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451334 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -730,7 +972,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666828 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451347 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -742,7 +984,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666836 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451356 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -754,7 +996,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666849 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451380 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -766,7 +1008,7 @@ exit=1
 FAIL: clone(CLONE_VM | SIGCHLD)                            ret=-1 errno=22
 FAIL: clone(CLONE_PARENT | SIGCHLD)                        ret=-1 errno=22
 FAIL: clone(CLONE_UNTRACED | SIGCHLD)                      ret=-1 errno=22
-PASS: clone(CLONE_IO | SIGCHLD)                            ret=3666857 errno=0
+PASS: clone(CLONE_IO | SIGCHLD)                            ret=451391 errno=0
 FAIL: clone(SIGRTMIN as exit signal)                       ret=-1 errno=22
 FAIL: clone(CLONE_NEWUTS | SIGCHLD) unprivileged           ret=-1 errno=22
 FAIL: clone(CLONE_NEWNET | SIGCHLD) unprivileged           ret=-1 errno=22
@@ -1167,7 +1409,7 @@ exit=1
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f509 tid=0x37f509
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e48c tid=0x6e48c
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1176,7 +1418,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f50d tid=0x37f50d
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e490 tid=0x6e490
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1185,7 +1427,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f513 tid=0x37f513
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e496 tid=0x6e496
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1194,7 +1436,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f51e tid=0x37f51e
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e4a1 tid=0x6e4a1
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1203,7 +1445,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f522 tid=0x37f522
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e4a5 tid=0x6e4a5
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1212,7 +1454,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f528 tid=0x37f528
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e4ab tid=0x6e4ab
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1221,7 +1463,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f533 tid=0x37f533
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e4b6 tid=0x6e4b6
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1230,7 +1472,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f539 tid=0x37f539
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e4bc tid=0x6e4bc
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1239,7 +1481,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f545 tid=0x37f545
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e4c7 tid=0x6e4c7
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1248,7 +1490,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f54b tid=0x37f54b
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e4cd tid=0x6e4cd
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1257,7 +1499,7 @@ exit=0
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x56f53700 tid=0x37f556
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0xd8e40600 tid=0x6e4d8
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=1
 ```
@@ -1266,7 +1508,7 @@ exit=1
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x5cf53700 tid=0x37f55c
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0xdee40600 tid=0x6e4de
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=1
 ```
@@ -1275,7 +1517,7 @@ exit=1
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f56a tid=0x37f56a
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e4e9 tid=0x6e4e9
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1284,7 +1526,7 @@ exit=0
 ```
 PASS: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1 (kernel: 0x1)
 PASS: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x8 (kernel: 0x8)
-PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x37f570 tid=0x37f570
+PASS: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x6e4ef tid=0x6e4ef
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=0
 ```
@@ -1293,7 +1535,7 @@ exit=0
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x7bf53700 tid=0x37f57b
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0xfbe40600 tid=0x6e4fb
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=1
 ```
@@ -1302,7 +1544,7 @@ exit=1
 ```
 FAIL: FUTEX_WAKE_OP OP_SET 1: *uaddr2                      ret=0 w2=0x1000000 (kernel: 0x1)
 FAIL: FUTEX_WAKE_OP OP_ADD 3 on 5: *uaddr2                 ret=0 w2=0x3000005 (kernel: 0x8)
-FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x81f53700 tid=0x37f581
+FAIL: FUTEX_LOCK_PI: word holds the owner tid              ret=0 word=0x1e50600 tid=0x6e501
 PASS: FUTEX_UNLOCK_PI by the owner                         ret=0 word=0 (kernel: 0 0)
 exit=1
 ```
@@ -2119,6 +2361,314 @@ FAIL: sendmsg(unix stream, [good 4, bad 4])                ret=4 errno=0
 exit=1
 ```
 
+## kill-blocked-sync-signal
+
+### aarch64 native
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+PASS: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+PASS: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+PASS: blocked SIGILL sent with kill(getpid()) is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+PASS: blocked SIGFPE sent with kill(getpid()) is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=0
+```
+
+### aarch64 distro
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### aarch64 master
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### arm native
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+PASS: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+PASS: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+PASS: blocked SIGILL sent with kill(getpid()) is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+PASS: blocked SIGFPE sent with kill(getpid()) is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=0
+```
+
+### arm distro
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### arm master
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+PASS: blocked SIGILL sent with kill(getpid()) is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### x86_64 distro
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### x86_64 master
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### i386 distro
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### i386 master
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### s390x distro
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+PASS: blocked SIGFPE sent with kill(getpid()) is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### s390x master
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### riscv64 distro
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### riscv64 master
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### ppc distro
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+### ppc master
+```
+PASS: control: blocked SIGUSR1 sent to self is pending and waitable ran status=0 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGSEGV sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGBUS sent with kill(getpid()) is pending and waitable ran status=0x100 (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGILL sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+FAIL: blocked SIGFPE sent with kill(getpid()) is pending and waitable killed by a signal status=0x8b (0 = pending and sigtimedwait got it; exit 1 = lost; signaled = the process died)
+exit=1
+```
+
+## mips-si-code
+
+### aarch64 native
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### aarch64 distro
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### aarch64 master
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### arm native
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### arm distro
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### arm master
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### x86_64 distro
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### x86_64 master
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### i386 distro
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### i386 master
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### s390x distro
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### s390x master
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### riscv64 distro
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### riscv64 master
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### ppc distro
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
+### ppc master
+```
+PASS: SIGEV_SIGNAL timer: si_code == SI_TIMER              r=10 si_code=-2 (SI_TIMER=-2)
+PASS: sigqueue: si_code == SI_QUEUE                        si_code=-1 (SI_QUEUE=-1)
+PASS: pidfd_send_signal(pidfd, SIGUSR1, &siginfo{si_signo = SIGUSR1}) ret=0 errno=0 (kernel: 0)
+PASS: SIGEV_THREAD timer calls the callback                called=77 (want 77)
+exit=0
+```
+
 ## mprotect-overflow
 
 ### aarch64 native
@@ -2357,13 +2907,13 @@ exit=0
 
 ### aarch64 distro
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaaac6f02 (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaaad27d5 (kernel: untouched, 0)
 exit=1
 ```
 
 ### aarch64 master
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xc2a07c41e (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xbe8337654 (kernel: untouched, 0)
 exit=1
 ```
 
@@ -2375,13 +2925,13 @@ exit=0
 
 ### arm distro
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaad4846 (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaac6dad (kernel: untouched, 0)
 exit=1
 ```
 
 ### arm master
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0x5403e068 (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0x52645b76 (kernel: untouched, 0)
 exit=1
 ```
 
@@ -2399,49 +2949,49 @@ exit=1
 
 ### i386 distro
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaadbb7b (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaadedf6 (kernel: untouched, 0)
 exit=1
 ```
 
 ### i386 master
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0x8fb4c2ec (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xcde7c9e9 (kernel: untouched, 0)
 exit=1
 ```
 
 ### s390x distro
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaaab8827 (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xaaaadc32c (kernel: untouched, 0)
 exit=1
 ```
 
 ### s390x master
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xb3c48271a (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0xc94a619b5 (kernel: untouched, 0)
 exit=1
 ```
 
 ### riscv64 distro
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 2 of 4 calls, last value 0xaaaac053a (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 2 of 4 calls, last value 0xaaaad5d99 (kernel: untouched, 0)
 exit=1
 ```
 
 ### riscv64 master
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 2 of 4 calls, last value 0xbafc6fa42 (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 2 of 4 calls, last value 0xaae1c6025 (kernel: untouched, 0)
 exit=1
 ```
 
 ### ppc distro
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 4 of 4 calls, last value 0xaaac2d81 (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 4 of 4 calls, last value 0xaaad03d2 (kernel: untouched, 0)
 exit=1
 ```
 
 ### ppc master
 ```
-FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 4 of 4 calls, last value 0x7f8217fe (kernel: untouched, 0)
+FAIL: msgrcv(ENOMSG) leaves the guest's mtype alone        mtype was overwritten in 3 of 4 calls, last value 0x547faf8a (kernel: untouched, 0)
 exit=1
 ```
 
@@ -2455,14 +3005,14 @@ exit=0
 
 ### aarch64 distro
 ```
-qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe159311f0000}
+qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe53c3e3f0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
 
 ### aarch64 master
 ```
-qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe5595eb80000}
+qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfc0688d00000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
@@ -2489,14 +3039,13 @@ exit=1
 
 ### x86_64 distro
 ```
-qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfa8997ff0000}
-FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
-exit=1
+PASS: msgsnd(msgsz = 100 MB)                               as the kernel (kernel: EINVAL)
+exit=0
 ```
 
 ### x86_64 master
 ```
-qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf5a8774d0000}
+qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe064572b0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
@@ -2517,21 +3066,20 @@ exit=1
 
 ### s390x distro
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf515331f0000}
+qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xe4bd821f0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
 
 ### s390x master
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf69f852a0000}
-FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
-exit=1
+PASS: msgsnd(msgsz = 100 MB)                               as the kernel (kernel: EINVAL)
+exit=0
 ```
 
 ### riscv64 distro
 ```
-qemu-riscv64: QEMU internal SIGSEGV {code=ACCERR, addr=0xef6e6c200000}
+qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfb3bea9f0000}
 FAIL: msgsnd(msgsz = 100 MB)                               the process died of a signal (kernel: EINVAL)
 exit=1
 ```
@@ -3555,7 +4103,7 @@ exit=1
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf97edb781007 (page 0xf97edb781000)
+PASS: si_addr of the unmapped read                         si_addr=0xe0d2e5c96007 (page 0xe0d2e5c96000)
 exit=0
 ```
 
@@ -3564,7 +4112,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf7ccdba90007 (page 0xf7ccdba90000)
+PASS: si_addr of the unmapped read                         si_addr=0xee91d7d32007 (page 0xee91d7d32000)
 exit=0
 ```
 
@@ -3573,7 +4121,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xfdc40e19e007 (page 0xfdc40e19e000)
+PASS: si_addr of the unmapped read                         si_addr=0xf8735e316007 (page 0xf8735e316000)
 exit=0
 ```
 
@@ -3582,7 +4130,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf70bd007 (page 0xf70bd000)
+PASS: si_addr of the unmapped read                         si_addr=0xf20dd007 (page 0xf20dd000)
 exit=0
 ```
 
@@ -3609,7 +4157,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xe373624d5007 (page 0xe373624d5000)
+PASS: si_addr of the unmapped read                         si_addr=0xeda3860e8007 (page 0xeda3860e8000)
 exit=0
 ```
 
@@ -3618,7 +4166,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf859f0344007 (page 0xf859f0344000)
+PASS: si_addr of the unmapped read                         si_addr=0xf1c37ffda007 (page 0xf1c37ffda000)
 exit=0
 ```
 
@@ -3645,7 +4193,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xe288bfbb6000 (page 0xe288bfbb6000)
+PASS: si_addr of the unmapped read                         si_addr=0xe269c5c09000 (page 0xe269c5c09000)
 exit=0
 ```
 
@@ -3654,7 +4202,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf59d3df7c000 (page 0xf59d3df7c000)
+PASS: si_addr of the unmapped read                         si_addr=0xe6827282a000 (page 0xe6827282a000)
 exit=0
 ```
 
@@ -3663,7 +4211,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xfc896767e007 (page 0xfc896767e000)
+PASS: si_addr of the unmapped read                         si_addr=0xf89b33676007 (page 0xf89b33676000)
 exit=0
 ```
 
@@ -3672,7 +4220,7 @@ exit=0
 PASS: read of a PROT_NONE page: si_code                    si_code=2 (kernel: 2)
 PASS: write to a read-only page: si_code                   si_code=2 (kernel: 2)
 PASS: read of an unmapped page: si_code                    si_code=1 (kernel: 1)
-PASS: si_addr of the unmapped read                         si_addr=0xf65611a4e007 (page 0xf65611a4e000)
+PASS: si_addr of the unmapped read                         si_addr=0xf2ce51373007 (page 0xf2ce51373000)
 exit=0
 ```
 
@@ -3792,6 +4340,498 @@ FAIL: sigaltstack(&{0, 0, 0}, NULL), none installed        = -1 Cannot allocate 
 exit=1
 ```
 
+## signal-numbers
+
+### aarch64 native
+```
+PASS: sigprocmask: only the blocked signal is in the mask  0 of 60 signals differ
+PASS: sigpending after kill() shows the signal             0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: signalfd: ssi_signo of kill()                        0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: sigtimedwait: return, si_signo, si_code of kill()    0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: sigqueue: si_signo, si_code, si_value                0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: tgkill                                               0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: pidfd_send_signal                                    0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: handler: signo and si_signo of kill()                0 of 60 signals differ
+PASS: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 0 of 60 signals differ
+PASS: fcntl F_SETSIG / F_GETSIG round trip                 0 of 60 signals differ
+PASS: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 0 of 60 signals differ
+PASS: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 0 of 60 signals differ
+PASS: clone(flags = sig): the child's exit signal          0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: /proc/self/status SigCgt has bit (sig-1) for a caught signal 0 of 60 signals differ
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=0
+```
+
+### aarch64 distro
+```
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### aarch64 master
+```
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### arm native
+```
+PASS: sigprocmask: only the blocked signal is in the mask  0 of 60 signals differ
+PASS: sigpending after kill() shows the signal             0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: signalfd: ssi_signo of kill()                        0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: sigtimedwait: return, si_signo, si_code of kill()    0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: sigqueue: si_signo, si_code, si_value                0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: tgkill                                               0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: pidfd_send_signal                                    0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: handler: signo and si_signo of kill()                0 of 60 signals differ
+PASS: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 0 of 60 signals differ
+PASS: fcntl F_SETSIG / F_GETSIG round trip                 0 of 60 signals differ
+PASS: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 0 of 60 signals differ
+PASS: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 0 of 60 signals differ
+PASS: clone(flags = sig): the child's exit signal          0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 0 of 60 signals differ (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+PASS: /proc/self/status SigCgt has bit (sig-1) for a caught signal 0 of 60 signals differ
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=0
+```
+
+### arm distro
+```
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### arm master
+```
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### x86_64 distro
+```
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### x86_64 master
+```
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### i386 distro
+```
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### i386 master
+```
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### s390x distro
+```
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                6 of 60 signals differ: 17 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 6 of 60 signals differ: 17 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### s390x master
+```
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                6 of 60 signals differ: 17 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 6 of 60 signals differ: 17 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### riscv64 distro
+```
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### riscv64 master
+```
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### ppc distro
+```
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 3 (Quit) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 4 (Illegal instruction) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 7 (Bus error) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 8 (Floating point exception) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
+### ppc master
+```
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 10 12 13 14 15 16 18 20 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 29 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 30 of 60 signals differ: 6 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=17 si_signo=17 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=1
+```
+
 ## signalfd-int
 
 ### aarch64 native
@@ -3904,6 +4944,136 @@ exit=0
 PASS: signalfd: read                                       ret=128
 PASS: signalfd: ssi_int of sigqueue(sival_int 99)          ssi_int=99 ssi_ptr=0x63
 exit=0
+```
+
+## sigqueue-chld-io
+
+### aarch64 native
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+PASS: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+PASS: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+exit=0
+```
+
+### aarch64 distro
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+```
+
+### aarch64 master
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+```
+
+### arm native
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+PASS: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+PASS: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+exit=0
+```
+
+### arm distro
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+```
+
+### arm master
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+```
+
+### x86_64 distro
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+```
+
+### x86_64 master
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+```
+
+### i386 distro
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+```
+
+### i386 master
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+```
+
+### s390x distro
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=0 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=0 (want 99, uid 1001)
+exit=1
+```
+
+### s390x master
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=0 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=0 (want 99, uid 1001)
+exit=1
+```
+
+### riscv64 distro
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+```
+
+### riscv64 master
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+```
+
+### ppc distro
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
+```
+
+### ppc master
+```
+PASS: control: sigqueue(SIGUSR1, 99)                       r=10 si_code=-1 si_value=99 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGCHLD, 99) keeps the value                r=17 si_code=-1 si_value=65 si_uid=1001 (want 99, uid 1001)
+FAIL: sigqueue(SIGIO, 99) keeps the value and si_uid       r=29 si_code=-1 si_value=-286331154 si_uid=99 (want 99, uid 1001)
+exit=1
 ```
 
 ## size-arg-not-validated
@@ -4180,14 +5350,14 @@ exit=0
 
 ### aarch64 distro
 ```
-qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf6edc65c8000}
+qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe6a01285b000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### aarch64 master
 ```
-qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf2eb00c25000}
+qemu-aarch64: QEMU internal SIGSEGV {code=MAPERR, addr=0xeaf672d96000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
@@ -4214,14 +5384,14 @@ exit=1
 
 ### x86_64 distro
 ```
-qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe861271d3000}
+qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xfa5f53873000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### x86_64 master
 ```
-qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe98c0075d000}
+qemu-x86_64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe997fd2ed000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
@@ -4242,28 +5412,28 @@ exit=1
 
 ### s390x distro
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xe45559270000}
+qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xfdf8f0634000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### s390x master
 ```
-qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf6915809a000}
+qemu-s390x: QEMU internal SIGSEGV {code=MAPERR, addr=0xf62161405000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### riscv64 distro
 ```
-qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf400730bc000}
+qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe5ec0b4c4000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
 
 ### riscv64 master
 ```
-qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xf6fb1241d000}
+qemu-riscv64: QEMU internal SIGSEGV {code=MAPERR, addr=0xe63d6f394000}
 FAIL: SO_ATTACH_FILTER, len 64, array ends at an unmapped page the process died of a signal (kernel: EFAULT)
 exit=1
 ```
@@ -4287,13 +5457,13 @@ exit=1
 ### aarch64 native
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712834 (now 1793712834)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712834
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701708
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673043 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712834
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712834
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461888 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=0
 ```
@@ -4301,13 +5471,13 @@ exit=0
 ### aarch64 distro
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712834 (now 1793712834)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712834
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701708
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673047 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712834
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712834
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461892 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=0
 ```
@@ -4315,13 +5485,13 @@ exit=0
 ### aarch64 master
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712834 (now 1793712834)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712834
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701708
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673053 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712834
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712834
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461898 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=0
 ```
@@ -4329,13 +5499,13 @@ exit=0
 ### arm native
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712834 (now 1793712834)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712834
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701708
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673065 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712834
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712834
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461913 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=0
 ```
@@ -4343,13 +5513,13 @@ exit=0
 ### arm distro
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
-FAIL: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712834 (now 1793712834)
+FAIL: semctl(IPC_STAT): sem_otime after semop              otime=1793712834
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
-FAIL: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701708
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673069 (kernel: 1, 3, own pid)
+FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712834
+FAIL: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712834
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461917 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=1
 ```
@@ -4357,11 +5527,11 @@ exit=1
 ### arm master
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701708 (now 1793701708)
-FAIL: semctl(IPC_STAT): sem_otime after semop              otime=1793701708
+FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712834 (now 1793712834)
+FAIL: semctl(IPC_STAT): sem_otime after semop              otime=1793712834
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701708
+FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712834
 FAIL: msgctl(IPC_STAT): msg_stime after msgsnd             stime=-286331154
 FAIL: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=3 cbytes=0 lspid=16384 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
@@ -4371,13 +5541,13 @@ exit=1
 ### x86_64 distro
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712835 (now 1793712835)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712835
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673086 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712835
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712835
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461934 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=0
 ```
@@ -4385,13 +5555,13 @@ exit=0
 ### x86_64 master
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712835 (now 1793712835)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712835
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673092 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712835
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712835
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461940 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=0
 ```
@@ -4399,13 +5569,13 @@ exit=0
 ### i386 distro
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712835 (now 1793712835)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712835
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673104 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712835
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712835
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461951 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=0
 ```
@@ -4413,13 +5583,13 @@ exit=0
 ### i386 master
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712835 (now 1793712835)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712835
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673110 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712835
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712835
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461959 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=0
 ```
@@ -4427,12 +5597,12 @@ exit=0
 ### s390x distro
 ```
 FAIL: semctl(IPC_STAT): mode is 0600                       mode=0
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712835 (now 1793712835)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712835
 FAIL: msgctl(IPC_STAT): mode is 0600                       mode=0
 FAIL: shmctl(IPC_STAT): mode is 0600                       mode=0
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712835
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712835
 FAIL: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=0 (kernel: 1, 3, own pid)
 FAIL: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=-1 errno=13 mode=0 (kernel: 0, 640)
 exit=1
@@ -4441,13 +5611,13 @@ exit=1
 ### s390x master
 ```
 FAIL: semctl(IPC_STAT): mode is 0600                       mode=0
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701709 (now 1793701709)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701709
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712835 (now 1793712835)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712835
 FAIL: msgctl(IPC_STAT): mode is 0600                       mode=0
 FAIL: shmctl(IPC_STAT): mode is 0600                       mode=0
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701709
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701709
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673138 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712835
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712835
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461976 (kernel: 1, 3, own pid)
 FAIL: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=-1 errno=13 mode=0 (kernel: 0, 640)
 exit=1
 ```
@@ -4455,13 +5625,13 @@ exit=1
 ### riscv64 distro
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701710 (now 1793701710)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701710
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712835 (now 1793712835)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712835
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701710
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701710
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673149 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712835
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712835
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461987 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=0
 ```
@@ -4469,13 +5639,13 @@ exit=0
 ### riscv64 master
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793701710 (now 1793701710)
-PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793701710
+PASS: semctl(IPC_STAT): sem_ctime is the creation time     ctime=1793712836 (now 1793712836)
+PASS: semctl(IPC_STAT): sem_otime after semop              otime=1793712836
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701710
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701710
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673185 (kernel: 1, 3, own pid)
+PASS: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712836
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712836
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=461993 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=0
 ```
@@ -4483,13 +5653,13 @@ exit=0
 ### ppc distro
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=-286331154 (now 1793701710)
+FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=-286331154 (now 1793712836)
 FAIL: semctl(IPC_STAT): sem_otime after semop              otime=-286331154
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701710
+FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712836
 FAIL: msgctl(IPC_STAT): msg_stime after msgsnd             stime=-286331154
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673226 (kernel: 1, 3, own pid)
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=462004 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=1
 ```
@@ -4497,13 +5667,13 @@ exit=1
 ### ppc master
 ```
 PASS: semctl(IPC_STAT): mode is 0600                       mode=600
-FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=-286331154 (now 1793701710)
+FAIL: semctl(IPC_STAT): sem_ctime is the creation time     ctime=-286331154 (now 1793712836)
 FAIL: semctl(IPC_STAT): sem_otime after semop              otime=-286331154
 PASS: msgctl(IPC_STAT): mode is 0600                       mode=600
 PASS: shmctl(IPC_STAT): mode is 0600                       mode=600
-FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793701710
-PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793701710
-PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=3673253 (kernel: 1, 3, own pid)
+FAIL: shmctl(IPC_STAT): shm_atime after shmat              atime=1793712836
+PASS: msgctl(IPC_STAT): msg_stime after msgsnd             stime=1793712836
+PASS: msgctl(IPC_STAT): msg_qnum is 1 and msg_cbytes is 3 after one msgsnd qnum=1 cbytes=3 lspid=462010 (kernel: 1, 3, own pid)
 PASS: shmctl(IPC_SET 0640) then IPC_STAT works for the owner ret=0 errno=0 mode=640 (kernel: 0, 640)
 exit=1
 ```
@@ -4512,9 +5682,9 @@ exit=1
 
 ### aarch64 native
 ```
-PASS: semctl(SEM_STAT_ANY)                                 ret=65563 errno=0 (kernel: >= 0)
-PASS: msgctl(MSG_STAT_ANY)                                 ret=163851 errno=0
-PASS: shmctl(SHM_STAT_ANY)                                 ret=98331 errno=0
+PASS: semctl(SEM_STAT_ANY)                                 ret=196671 errno=0 (kernel: >= 0)
+PASS: msgctl(MSG_STAT_ANY)                                 ret=491549 errno=0
+PASS: shmctl(SHM_STAT_ANY)                                 ret=327730 errno=0
 exit=0
 ```
 
@@ -4536,9 +5706,9 @@ exit=1
 
 ### arm native
 ```
-PASS: semctl(SEM_STAT_ANY)                                 ret=65566 errno=0 (kernel: >= 0)
-PASS: msgctl(MSG_STAT_ANY)                                 ret=163854 errno=0
-PASS: shmctl(SHM_STAT_ANY)                                 ret=98338 errno=0
+PASS: semctl(SEM_STAT_ANY)                                 ret=229383 errno=0 (kernel: >= 0)
+PASS: msgctl(MSG_STAT_ANY)                                 ret=491552 errno=0
+PASS: shmctl(SHM_STAT_ANY)                                 ret=327733 errno=0
 exit=0
 ```
 
