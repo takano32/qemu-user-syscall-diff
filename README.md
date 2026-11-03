@@ -23,6 +23,9 @@ qemu-user と本物のカーネルで、syscall の境界の入力（NULL、ゼ�
   - `repro/be-sockopt-structs.c`: 構造体を取る option（`ip_mreqn`、`ipv6_mreq`、`in6_pktinfo`、`SO_LINGER`）の BE の変換。`results/BE-SOCKOPT-STRUCTS.md`。
   - `run-can.sh`、`src/vcan-setup.c`: `vcan0` のある network namespace（`--cap-add NET_ADMIN` のコンテナ）で CAN と ALG と cmsg の再現を回す。`results/CAN.md`。
   - `PRIORITY.md`: 44 個の原因を upstream QEMU に報告する優先度（案）。
+- 第五弾（2026-11-03、`FINDINGS.md` の「alpha、hppa、sparc」）:
+  - `tools/build-oldabi.sh`: alpha、hppa、sparc64（と freestanding の sparc32、sparc32plus）の static な guest を、docker の使い捨て1個（debian:13-slim、arm64、`--rm`）の中の Debian cross gcc で作る（clang に alpha と hppa の backend が無い）。alpha の glibc は debian-ports から。`run-oldabi.sh` が `results/OLDABI.md` を、signal 番号の総当たりは `results/OLDABI-signal-numbers.txt`。qemu は `~/GitHub/qemu-tip/build-oldabi`（`--target-list=alpha,hppa,sparc,sparc64,sparc32plus-linux-user`）。
+  - `repro/sparc-sigemt.c`、`repro/sparc32-sigemt-nolibc.c`（N46）、`repro/sparc64-ipc-perm-mode.c`（N45）。
 - `results/`: 比較の結果。第一〜二周は `SWEEP-*.md`、`REPRO.md`（再現プログラムの結果）、`REPORT.md`。第三周は `XARCH-SUMMARY.md`（アーキを足した sweep の要約）、`XARCH-<arch>-<distro|master>.md`、`IOCTL-<arch>-*.md` と `NATIVE-nlio-*.md`（ioctl の総当たり）、`MULTI.md`（`multi.c` の比較）、`DANGER-r<N>-<arch>.md`（コンテナの中の除外 syscall）。生の結果（数十万行）は `build/sweep-out/` と `build/multi-out/` で git には入れていない（`make-results.sh` が結果ファイルを作り直す）。
 
 ```

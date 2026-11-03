@@ -2,7 +2,7 @@
 
 2026-11-03 の案。**何も送っていない**（issue もメールもパッチも出していない）。送るかどうか、どこまで送るかは takano32 が決める。
 
-対象は `FINDINGS.md` の原因 N1〜N44（44 個）。各原因の根拠（再現プログラム、ソースの行、既報の検索）は `FINDINGS.md` と `results/` にある。この文書は並べ方と、送り先・まとめ方の案だけを書く。
+対象は `FINDINGS.md` の原因 N1〜N44（44 個）。alpha、hppa、sparc を回して足した N45、N46 は表に入れず、末尾の「alpha、hppa、sparc の追加」に書いた。各原因の根拠（再現プログラム、ソースの行、既報の検索）は `FINDINGS.md` と `results/` にある。この文書は並べ方と、送り先・まとめ方の案だけを書く。
 
 ## 決めてほしいこと
 
@@ -187,5 +187,11 @@ QEMU の公式ページを読んだ（読んだのは 2026-11-03）。
 ## 確かめた範囲
 
 - **自分で走らせて確かめた**: 表の「head で再現」。head は `74f7bf4c59e6`（aarch64、arm、i386、x86_64、s390x、ppc、ppc64、riscv64、mips、mips64。mipsel、mips64el、ppc64le、loongarch64 は fa36fde7ace）。distro は 10.2.1。N8 と N39 の「退行」は、distro と head の同じ再現プログラムの結果の差。
-- **ソースを読んだだけ**: 各行の「修正の小ささ」、N33 の `host_to_target_sockaddr()` の呼び出し元のうち getsockname 以外、N42 の「ほかのプロセスから kill された場合」、alpha／sparc／hppa での N44。
+- **ソースを読んだだけ**: 各行の「修正の小ささ」、N33 の `host_to_target_sockaddr()` の呼び出し元のうち getsockname 以外、N42 の「ほかのプロセスから kill された場合」、N46 のうち sparc の tag overflow で SIGEMT を使う経路（実行していない）。alpha／sparc／hppa での N44 は実行で確かめた（`FINDINGS.md` の「alpha、hppa、sparc」）。
 - **確かめていない**: 既報の検索は gitlab の issue の全文検索と patchew の検索（件名中心）と WebSearch だけで、メーリングリストの本文の全文検索はしていない。上の「出ず」は「自分の検索では出なかった」の意味。
+
+## alpha、hppa、sparc の追加（2026-11-03）
+
+- **N44** は alpha、hppa、sparc64 でも出る（`pidfd_send_signal` に siginfo で EINVAL）。上の 3 番（MIPS のシグナル ABI）に「MIPS だけでなく alpha、hppa、sparc も」と足して、N44 を MIPS から切り離した 1 件として出すほうがよい（直し方は同じ 1 行）。**N40** は alpha、hppa、sparc では出ない（kernel の uapi が汎用の値のまま）ので、MIPS のままでよい。
+- **N45**（sparc64 の `ipc_perm.mode` が2バイト）は N37（s390x の `ipc_perm.mode`）と同じ型の誤りで、2 番の SysV IPC の issue に1行足すのが自然。重さ D、修正は極小（`abi_uint` にして `#if` に TARGET_SPARC64）。sparc64 の `semctl(IPC_STAT)` が EFAULT になる件は原因が未確認なので、報告に入れるなら「観測」とだけ書く。
+- **N46**（sparc の SIGEMT）は影響が小さい。報告するとしても、単独では出さず、シグナルの表の件にまとめるほうがよい。
