@@ -1,0 +1,132 @@
+### alpha distro
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                6 of 60 signals differ: 20 23 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 7 12 13 14 15 16 18 19 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 23 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 40 of 60 signals differ: 6 10 12 16 18 19 20 23 29 30 31 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=20 si_signo=20 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=0
+### alpha head
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                6 of 60 signals differ: 20 23 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 7 12 13 14 15 16 18 19 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 23 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 40 of 60 signals differ: 6 10 12 16 18 19 20 23 29 30 31 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=20 si_signo=20 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=0
+### hppa distro
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                6 of 60 signals differ: 18 22 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 7 12 13 14 15 16 17 19 20 21 22 23 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 22 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 46 of 60 signals differ: 6 10 12 16 17 18 19 20 21 22 23 25 26 27 28 29 30 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=18 si_signo=18 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=0
+### hppa head
+FAIL: sigprocmask: only the blocked signal is in the mask  4 of 60 signals differ: 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                6 of 60 signals differ: 18 22 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    4 of 60 signals differ: 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                4 of 60 signals differ: 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 4 of 60 signals differ: 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 4 of 60 signals differ: 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 4 of 60 signals differ: 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 7 12 13 14 15 16 17 19 20 21 22 23 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 5 of 60 signals differ: 22 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 46 of 60 signals differ: 6 10 12 16 17 18 19 20 21 22 23 25 26 27 28 29 30 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=18 si_signo=18 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=0
+### sparc64 distro
+FAIL: sigprocmask: only the blocked signal is in the mask  5 of 60 signals differ: 7 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             5 of 60 signals differ: 7 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        5 of 60 signals differ: 7 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    5 of 60 signals differ: 7 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                7 of 60 signals differ: 7 20 23 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               5 of 60 signals differ: 7 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    5 of 60 signals differ: 7 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                5 of 60 signals differ: 7 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 5 of 60 signals differ: 7 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 5 of 60 signals differ: 7 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 5 of 60 signals differ: 7 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 5 of 60 signals differ: 7 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 7 12 13 14 15 16 18 19 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 7 of 60 signals differ: 7 20 23 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 40 of 60 signals differ: 6 10 12 16 18 19 20 23 29 30 31 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=20 si_signo=20 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=0
+### sparc64 head
+FAIL: sigprocmask: only the blocked signal is in the mask  5 of 60 signals differ: 7 61 62 63 64 
+FAIL: sigpending after kill() shows the signal             5 of 60 signals differ: 7 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: signalfd: ssi_signo of kill()                        5 of 60 signals differ: 7 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigtimedwait: return, si_signo, si_code of kill()    5 of 60 signals differ: 7 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: sigqueue: si_signo, si_code, si_value                7 of 60 signals differ: 7 20 23 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: tgkill                                               5 of 60 signals differ: 7 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: pidfd_send_signal                                    5 of 60 signals differ: 7 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: handler: signo and si_signo of kill()                5 of 60 signals differ: 7 61 62 63 64 
+FAIL: prctl PR_SET_PDEATHSIG / PR_GET_PDEATHSIG round trip 5 of 60 signals differ: 7 61 62 63 64 
+FAIL: fcntl F_SETSIG / F_GETSIG round trip                 5 of 60 signals differ: 7 61 62 63 64 
+FAIL: waitpid: WIFSIGNALED / WTERMSIG of the child killed by kill() 5 of 60 signals differ: 7 61 62 63 64 
+FAIL: waitid: si_code CLD_KILLED/DUMPED and si_status == signal 5 of 60 signals differ: 7 61 62 63 64 
+FAIL: clone(flags = sig): the child's exit signal          55 of 60 signals differ: 1 2 3 5 6 7 12 13 14 15 16 18 19 21 22 23 24 25 26 27 28 29 30 31 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: timer_create(SIGEV_SIGNAL): si_signo, si_code, si_value 7 of 60 signals differ: 7 20 23 61 62 63 64  (not run for SIGILL, SIGFPE, SIGSEGV, SIGBUS)
+FAIL: /proc/self/status SigCgt has bit (sig-1) for a caught signal 40 of 60 signals differ: 6 10 12 16 18 19 20 23 29 30 31 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 
+PASS: stopped child: WSTOPSIG(SIGSTOP), WIFCONTINUED, WSTOPSIG(SIGTSTP), then killed by SIGKILL stop=1 cont=1 tstp=1 final=0x9
+PASS: SIGPIPE from a write to a pipe with no reader        hits=1 signo=13 si_signo=13 (SIGPIPE=13)
+PASS: SIGCHLD handler: signo, si_signo and WEXITSTATUS     hits=1 signo=20 si_signo=20 si_code=1 status=0x300
+PASS: SIGALRM from setitimer(ITIMER_REAL)                  hits=1 signo=14 si_signo=14 si_code=128 (SIGALRM=14)
+PASS: SIGSEGV from a store to address 16 kills the child with SIGSEGV status=0x8b (SIGSEGV=11)
+exit=0
