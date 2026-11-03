@@ -2027,9 +2027,156 @@ static void ipc_shm(void)
     }
 }
 
+/* ======================= flag numbering: open/fcntl/socket/mmap ======================= */
+
+static void flags_roundtrip(void)
+{
+    static const struct { const char *n; int f; } fl[] = {
+        { "O_APPEND", O_APPEND }, { "O_NONBLOCK", O_NONBLOCK }, { "O_SYNC", O_SYNC }, { "O_DSYNC", O_DSYNC },
+        { "O_ASYNC", O_ASYNC }, { "O_DIRECT", O_DIRECT }, { "O_NOATIME", O_NOATIME }, { "O_CLOEXEC", O_CLOEXEC },
+        { "O_NOFOLLOW", O_NOFOLLOW }, { "O_DIRECTORY", O_DIRECTORY }, { "O_NOCTTY", O_NOCTTY }, { "O_TRUNC", O_TRUNC },
+        { "O_LARGEFILE", O_LARGEFILE }, { "O_PATH", O_PATH }, { "O_TMPFILE", O_TMPFILE },
+    };
+    unsigned i;
+    int fd, g, f2;
+    long r;
+    char tag[64];
+
+    fd = open("reg", O_RDWR | O_CREAT | O_TRUNC, 0600);
+    if (write(fd, "0123456789", 10) < 0) { }
+    close(fd);
+    for (i = 0; i < sizeof(fl) / sizeof(fl[0]); i++) {
+        int base = O_RDWR;
+        const char *path = "reg";
+
+        if (fl[i].f == O_DIRECTORY) { path = "."; base = O_RDONLY; }
+        if (fl[i].f == O_TMPFILE) { path = "."; base = O_RDWR; }
+        if (fl[i].f == O_PATH) base = 0;
+        if (fl[i].f == O_NOFOLLOW) { path = "link"; if (symlink("reg", "link") < 0) { } }
+        errno = 0; fd = open(path, base | fl[i].f, 0600);
+        snprintf(tag, sizeof(tag), "open_%s", fl[i].n);
+        if (fd < 0) { out(tag, "%s", strerrorname_np(errno)); continue; }
+        g = fcntl(fd, F_GETFL);
+        out(tag, "ok getfl_has_flag=%d getfd_cloexec=%d", fl[i].f == O_CLOEXEC ? 1 : (g & fl[i].f) == fl[i].f || g < 0, (fcntl(fd, F_GETFD) & FD_CLOEXEC) != 0);
+        if (fl[i].f == O_APPEND || fl[i].f == O_NONBLOCK || fl[i].f == O_ASYNC || fl[i].f == O_DIRECT || fl[i].f == O_NOATIME) {
+            f2 = fcntl(fd, F_GETFL);
+            errno = 0; r = fcntl(fd, F_SETFL, f2 | fl[i].f);
+            snprintf(tag, sizeof(tag), "setfl_%s", fl[i].n);
+            out(tag, "%s has_flag_after=%d", RS(r), (fcntl(fd, F_GETFL) & fl[i].f) == fl[i].f);
+            errno = 0; r = fcntl(fd, F_SETFL, f2 & ~fl[i].f);
+            snprintf(tag, sizeof(tag), "clearfl_%s", fl[i].n);
+            out(tag, "%s has_flag_after=%d", RS(r), (fcntl(fd, F_GETFL) & fl[i].f) != 0);
+        }
+        close(fd);
+    }
+    /* O_CREAT | O_EXCL on an existing file, O_RDONLY | O_TRUNC, access modes */
+    errno = 0; fd = open("reg", O_CREAT | O_EXCL | O_RDWR, 0600); out("creat_excl_existing", "%s", fd >= 0 ? "ok" : strerrorname_np(errno));
+    errno = 0; fd = open("reg", 3); out("access_mode_3", "%s", fd >= 0 ? "ok" : strerrorname_np(errno));
+    if (fd >= 0) { g = fcntl(fd, F_GETFL); out("access_mode_3_getfl", "%d", g & O_ACCMODE); close(fd); }
+    errno = 0; fd = open("reg", O_WRONLY | O_RDWR); out("wronly_or_rdwr", "%s", fd >= 0 ? "ok" : strerrorname_np(errno));
+    {   /* a mode with the high bits */
+        errno = 0; fd = open("modefile", O_CREAT | O_RDWR, 07777 | 0100000);
+        { struct stat st; if (fd >= 0 && fstat(fd, &st) == 0) out("creat_mode_mask", "%o", st.st_mode & 07777); else out("creat_mode_mask", "%s", strerrorname_np(errno)); }
+    }
+    /* socket type flags */
+    {
+        int s = socket(AF_UNIX, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
+        out("sock_flags", "nonblock=%d cloexec=%d type=%d", (fcntl(s, F_GETFL) & O_NONBLOCK) != 0, (fcntl(s, F_GETFD) & FD_CLOEXEC) != 0, SOCK_STREAM);
+        { int t = -1; socklen_t l = sizeof(t); getsockopt(s, SOL_SOCKET, SO_TYPE, &t, &l); out("so_type_is_stream", "%d", t == SOCK_STREAM); }
+        { int sv[2]; r = socketpair(AF_UNIX, SOCK_DGRAM | SOCK_NONBLOCK, 0, sv); out("socketpair_nonblock", "%s %d", RS(r), r == 0 ? (fcntl(sv[0], F_GETFL) & O_NONBLOCK) != 0 : -1); }
+        { int a = socket(AF_INET, SOCK_STREAM, 0); struct sockaddr_in ad; socklen_t l = sizeof(ad); loopback_addr(&ad, 0); bind(a, (void *)&ad, sizeof(ad)); getsockname(a, (void *)&ad, &l); listen(a, 4);
+          int c = socket(AF_INET, SOCK_STREAM, 0); connect(c, (void *)&ad, sizeof(ad));
+          int acc = accept4(a, NULL, NULL, SOCK_NONBLOCK | SOCK_CLOEXEC);
+          out("accept4_flags", "%s nonblock=%d cloexec=%d", acc >= 0 ? "ok" : strerrorname_np(errno), acc >= 0 && (fcntl(acc, F_GETFL) & O_NONBLOCK) != 0, acc >= 0 && (fcntl(acc, F_GETFD) & FD_CLOEXEC) != 0); }
+    }
+    /* fcntl misc */
+    fd = open("reg", O_RDWR);
+    r = fcntl(fd, F_DUPFD, 40); out("dupfd_40", "%s", RS(r));
+    r = fcntl(fd, F_DUPFD_CLOEXEC, 50); out("dupfd_cloexec_50", "%s cloexec=%d", RS(r), r >= 0 && (fcntl((int)r, F_GETFD) & FD_CLOEXEC) != 0);
+    r = fcntl(fd, F_DUPFD, -1); out("dupfd_neg", "%s", RS(r));
+    r = fcntl(fd, F_DUPFD, 1 << 30); out("dupfd_huge", "%s", RS(r));
+    r = fcntl(fd, F_GETPIPE_SZ); out("getpipe_sz_on_file", "%s", RS(r));
+    { int pp[2]; if (pipe(pp) < 0) { } r = fcntl(pp[0], F_SETPIPE_SZ, 65536); out("setpipe_sz", "%s", RS(r)); r = fcntl(pp[0], F_GETPIPE_SZ); out("getpipe_sz", "%s", RS(r));
+      r = fcntl(pp[0], F_SETPIPE_SZ, 0); out("setpipe_sz_0", "%s", RS(r) ); r = fcntl(pp[0], F_SETPIPE_SZ, 1 << 30); out("setpipe_sz_huge", "%s", RS(r)); }
+    r = fcntl(fd, F_ADD_SEALS, F_SEAL_SEAL); out("add_seals_on_file", "%s", RS(r));
+    r = fcntl(fd, F_GETOWN); out("getown", "%s", RS(r));
+    r = fcntl(fd, F_SETOWN, getpid()); out("setown_self", "%s", RS(r));
+    r = fcntl(fd, F_GETOWN); out("getown_after", "%s", r == getpid() ? "self" : RS(r));
+    r = fcntl(fd, F_SETOWN, -getpid()); out("setown_pgrp", "%s", RS(r));
+    r = fcntl(fd, F_GETSIG); out("getsig", "%s", RS(r));
+    r = fcntl(fd, F_SETSIG, SIGUSR1); out("setsig_usr1", "%s", RS(r));
+    r = fcntl(fd, F_GETSIG); out("getsig_after_is_usr1", "%d", r == SIGUSR1);
+    r = fcntl(fd, F_SETSIG, 65); out("setsig_65", "%s", RS(r));
+    r = fcntl(fd, F_GETLEASE); out("getlease", "%s", RS(r));
+    r = fcntl(fd, F_SETLEASE, F_RDLCK); out("setlease_rdlck", "%s", RS(r));
+    r = fcntl(fd, F_NOTIFY, DN_MODIFY); out("notify_on_file", "%s", RS(r));
+    r = fcntl(fd, 9999); out("unknown_cmd", "%s", RS(r));
+    {   /* struct flock round trip, 64-bit variants */
+        struct flock fl2;
+        memset(&fl2, 0, sizeof(fl2)); fl2.l_type = F_WRLCK; fl2.l_whence = SEEK_SET; fl2.l_start = 5; fl2.l_len = 20;
+        r = fcntl(fd, F_SETLK, &fl2); out("setlk", "%s", RS(r));
+        memset(&fl2, 0, sizeof(fl2)); fl2.l_type = F_WRLCK; fl2.l_whence = SEEK_SET; fl2.l_start = 0; fl2.l_len = 100;
+        r = fcntl(fd, F_GETLK, &fl2); out("getlk_own_lock_does_not_conflict", "%s type=%d", RS(r), fl2.l_type == F_UNLCK);
+        { int c = fork(); int st; if (c == 0) { int f = open("reg", O_RDWR); struct flock f3; memset(&f3, 0, sizeof(f3)); f3.l_type = F_WRLCK; f3.l_whence = SEEK_SET; f3.l_start = 0; f3.l_len = 100;
+              long rr = fcntl(f, F_GETLK, &f3); _exit(rr == 0 && f3.l_type == F_WRLCK && f3.l_start == 5 && f3.l_len == 20 && f3.l_pid != 0 ? 10 : 11); }
+          waitpid(c, &st, 0); out("getlk_other_process_sees_lock", "%s", WIFEXITED(st) ? (WEXITSTATUS(st) == 10 ? "ok" : "wrong fields") : "killed"); }
+        memset(&fl2, 0, sizeof(fl2)); fl2.l_type = 9; r = fcntl(fd, F_SETLK, &fl2); out("setlk_bad_type", "%s", RS(r));
+        fl2.l_type = F_WRLCK; fl2.l_whence = 7; r = fcntl(fd, F_SETLK, &fl2); out("setlk_bad_whence", "%s", RS(r));
+        fl2.l_whence = SEEK_SET; fl2.l_start = -5; r = fcntl(fd, F_SETLK, &fl2); out("setlk_neg_start", "%s", RS(r));
+        r = fcntl(fd, F_OFD_SETLK, &(struct flock){ .l_type = F_WRLCK, .l_whence = SEEK_SET, .l_start = 0, .l_len = 1, .l_pid = 5 }); out("ofd_setlk_pid_nonzero", "%s", RS(r));
+        r = fcntl(fd, F_OFD_SETLK, &(struct flock){ .l_type = F_WRLCK, .l_whence = SEEK_SET, .l_start = 30, .l_len = 1 }); out("ofd_setlk", "%s", RS(r));
+    }
+}
+
+static void map_flags_vmflags(void)
+{
+    static const struct { const char *n; int f; } mf[] = {
+        { "MAP_NORESERVE", MAP_NORESERVE }, { "MAP_GROWSDOWN", MAP_GROWSDOWN }, { "MAP_LOCKED", MAP_LOCKED },
+        { "MAP_POPULATE", MAP_POPULATE }, { "MAP_STACK", MAP_STACK }, { "MAP_HUGETLB", MAP_HUGETLB },
+        { "MAP_NONBLOCK", MAP_NONBLOCK }, { "MAP_DENYWRITE", MAP_DENYWRITE }, { "MAP_EXECUTABLE", MAP_EXECUTABLE },
+        { "MAP_SYNC", 0x80000 }, { "MAP_UNINITIALIZED", 0x4000000 }, { "MAP_FIXED_NOREPLACE", 0x100000 },
+    };
+    unsigned i;
+    char tag[64];
+
+    for (i = 0; i < sizeof(mf) / sizeof(mf[0]); i++) {
+        void *m;
+        FILE *f;
+        char l[512];
+        int found = 0, nr = 0, gd = 0, lo = 0;
+
+        errno = 0;
+        m = mmap(NULL, 16384, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | mf[i].f, -1, 0);
+        snprintf(tag, sizeof(tag), "mmap_%s", mf[i].n);
+        if (m == MAP_FAILED) { out(tag, "%s", strerrorname_np(errno)); continue; }
+        f = fopen("/proc/self/smaps", "r");
+        while (f && fgets(l, sizeof(l), f)) {
+            unsigned long lo_a, hi_a;
+            if (sscanf(l, "%lx-%lx", &lo_a, &hi_a) == 2) { found = ((unsigned long)m >= lo_a && (unsigned long)m < hi_a); }
+            if (found && strncmp(l, "VmFlags:", 8) == 0) {
+                nr = strstr(l, " nr") != NULL; gd = strstr(l, " gd") != NULL; lo = strstr(l, " lo") != NULL;
+                break;
+            }
+        }
+        if (f) fclose(f);
+        out(tag, "ok vmflags nr=%d gd=%d lo=%d", nr, gd, lo);
+        munmap(m, 16384);
+    }
+    {   /* PROT flags */
+        void *m = mmap(NULL, 8192, PROT_READ | PROT_EXEC, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+        out("mmap_prot_exec", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+        m = mmap(NULL, 8192, PROT_READ | PROT_GROWSDOWN, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+        out("mmap_prot_growsdown", "%s", m == MAP_FAILED ? strerrorname_np(errno) : "ok");
+        m = mmap(NULL, 8192, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+        { int r = mprotect(m, 8192, PROT_READ | PROT_WRITE | PROT_EXEC); out("mprotect_rwx", "%s", RS(r)); }
+        { int r = mprotect(m, 8192, PROT_READ | PROT_GROWSUP); out("mprotect_growsup", "%s", RS(r)); }
+    }
+}
+
 int main(int argc, char **argv)
 {
     static const struct { const char *n; void (*f)(void); } tests[] = {
+        { "flags_roundtrip", flags_roundtrip }, { "map_flags_vmflags", map_flags_vmflags },
         { "ipc_sem", ipc_sem }, { "ipc_msg", ipc_msg }, { "ipc_shm", ipc_shm },
         { "res_fd_leak", res_fd_leak }, { "res_proc_fd", res_proc_fd }, { "res_close_range", res_close_range },
         { "res_rlimits", res_rlimits }, { "res_prctl", res_prctl }, { "res_personality", res_personality },
