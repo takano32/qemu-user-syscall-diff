@@ -7,7 +7,7 @@
 ## 決めてほしいこと
 
 1. **どこまで送るか。** 下の「報告の単位」のうち、1〜5 だけで十分に価値があると思う（退行2件、MIPS、情報の漏れ、落ちるもの）。6 以降は、手間に対して効果が小さいか、議論が要る。
-2. **AI が書いたものを送ってよいか。** QEMU は「AI が生成した内容を含む、またはそれに由来すると思われる contribution は断る」方針（head の `docs/devel/code-provenance.rst` の「Use of AI-generated content」。このファイルの最後の変更は `2f127af408e`）。「研究、静的解析、デバッグなど、出力を contribution に含めない使い方には適用しない」とも書いてある。この調査の再現プログラムと修正の見積もりは AI（私）が書いたもので、そのまま issue やパッチに貼ると方針に当たる可能性がある。**パッチは人間が自分で書き直す**のが安全で、issue の文面と再現プログラムも takano32 が自分の言葉と手で作り直す形を勧める。QEMU 側に確認する手もある（同じ文書が qemu-devel への相談を勧めている）。
+2. **AI が書いたものを送ってよいか。** QEMU の方針は upstream master の `docs/devel/llm-usage.rst`（入れたコミットは `d16faf691ce4`、2026-12-04）。小さな修正（目安は10行未満）とテストは、`Signed-off-by` の前に `AI-used-for:` を置いて開示すれば送れる（「small LLM-assisted bugfixes (as a rule of thumb, below 10 lines of code)」「are allowed with disclosure.」）。機能のコードの大部分を LLM が書くものは不可。commit message、カバーレター、レビューへの返事、issue の本文とコメントは人が書く（「The following items MUST be written by humans:」）。LLM で見つけた不具合の issue は、人が見て人が立てれば、道具の出力をそのまま貼ってよい。送る人が変更と設計の理由を説明できることが前提。この調査の再現プログラムと修正の見積もりは AI（私）が書いたもので、パッチに使うなら `AI-used-for: code` や `tests` で開示し、文面は takano32 が書く。nilkani06 側の線は `~/nilkani06/skills/qemu/ai-policy.md`。
 3. **security process に回すか。** 回さなくてよいと読んだ（根拠は下の「security process について」）。迷うなら、情報が漏れる件（報告の単位 4）だけ、GitLab の issue を confidential で立てる手がある（コストは無い）。
 
 ## 並べ方
